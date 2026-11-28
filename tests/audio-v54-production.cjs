@@ -10,7 +10,7 @@ const output=process.env.PHOENIXES_QA_DIR||path.resolve(__dirname,'..','.qa-audi
 
 function monitor(page){const report={errors:[],warnings:[],httpErrors:[],failed:[]};page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());if(m.type()==='warning')report.warnings.push(m.text())});page.on('response',r=>{if(r.status()>=400)report.httpErrors.push([r.status(),r.url()])});page.on('requestfailed',r=>report.failed.push([r.failure()?.errorText,r.url()]));return report}
 async function waitIntro(page){await page.waitForFunction(()=>!document.getElementById('intro-cover'),null,{timeout:10000})}
-async function unlock(page){await page.evaluate(()=>window.phoenixesAudio.unlock());await page.waitForFunction(()=>window.phoenixesAudio.debug().context==='running'&&window.phoenixesAudio.debug().bgmPlaying)}
+async function unlock(page){assert.equal(await page.evaluate(()=>window.phoenixesAudio.unlock()),false);await page.mouse.click(20,20);await page.waitForFunction(()=>window.phoenixesAudio.debug().context==='running'&&window.phoenixesAudio.debug().bgmPlaying)}
 function chargeEvents(debug){return debug.history.filter(item=>item.type==='sfx'&&item.id==='charge')}
 
 async function partialMouseGesture(page){
@@ -41,7 +41,7 @@ async function touchGesture(page){
   await fs.mkdir(output,{recursive:true});const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined}),result={};
   try{
     const desktop=await browser.newContext({viewport:{width:1366,height:850}}),page=await desktop.newPage(),desktopReport=monitor(page);await page.goto(url);await waitIntro(page);await unlock(page);
-    const preset=await page.evaluate(()=>window.phoenixesAudio.preset);assert.equal(await page.locator('.footer-version').textContent(),'V5.4.3');assert.deepEqual(preset,expectedPreset);
+    const preset=await page.evaluate(()=>window.phoenixesAudio.preset);assert.equal(await page.locator('.footer-version').textContent(),'V5.4.4');assert.deepEqual(preset,expectedPreset);
     const names=['intro-i','click-b','charge-f','tear-c','burst-f','flip-b','srcharge-c','sr-b','srfast-d','inspect-b','book-a','next-d'];const files=names.map(name=>`audio-lab-b3/sfx/${name}.ogg`).concat('audio-lab-b3/bgm/bgm-h.ogg',...names.map(name=>`audio-v54/fallback/sfx/${name}.m4a`),'audio-v54/fallback/bgm/bgm-h.m4a');for(const file of files){const response=await page.request.get(new URL(file,base).href);assert.equal(response.status(),200,file)}
     const partial=await partialMouseGesture(page),completed=await quickFullMouseGesture(page);await page.evaluate(()=>revealAll());await page.waitForFunction(()=>state==='done');const afterReveal=await page.evaluate(()=>window.phoenixesAudio.debug());assert(afterReveal.history.some(item=>item.id==='flip'||item.id==='srfast'));const collection=await page.evaluate(()=>({testing,ownedCount:Object.keys(owned).length,storage:localStorage.getItem('phoenixes-portable')}));assert.equal(Object.keys(JSON.parse(collection.storage||'{}')).length,4,JSON.stringify(collection));
     await page.screenshot({path:path.join(output,'desktop-v54.png'),fullPage:true});assert.deepEqual(desktopReport.errors,[]);assert.deepEqual(desktopReport.httpErrors,[]);assert.deepEqual(desktopReport.failed,[]);result.desktop={partialChargeCount:chargeEvents(partial).length,fullChargeCount:chargeEvents(completed).length,opening:await page.evaluate(()=>window.phoenixesOpeningMetrics),browser:desktopReport};await desktop.close();

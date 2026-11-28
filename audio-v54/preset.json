@@ -1,15 +1,15 @@
 {
-  "version": "V5.4.3",
+  "version": "V5.4.4",
   "productionBase": {
     "commit": "38f10f07d65b789524034436f13224eb15d68d05",
     "indexBlob": "377b890b38c4e6610eb1adbe941a7108710f484b"
   },
   "settings": {
-    "master": 100,
+    "master": 90,
     "muted": false,
     "cues": {
       "intro": {
-        "on": true,
+        "on": false,
         "volume": 40,
         "variant": "i",
         "delay": 0,
@@ -24,21 +24,21 @@
       },
       "charge": {
         "on": true,
-        "volume": 50,
+        "volume": 40,
         "variant": "f",
         "delay": 0,
         "rate": 1
       },
       "tear": {
         "on": true,
-        "volume": 60,
+        "volume": 45,
         "variant": "c",
         "delay": 0,
         "rate": 1
       },
       "burst": {
         "on": true,
-        "volume": 60,
+        "volume": 50,
         "variant": "f",
         "delay": 0,
         "rate": 1
@@ -52,7 +52,7 @@
       },
       "flip": {
         "on": true,
-        "volume": 35,
+        "volume": 30,
         "variant": "b",
         "delay": 0,
         "rate": 1
@@ -73,7 +73,7 @@
       },
       "srfast": {
         "on": true,
-        "volume": 35,
+        "volume": 30,
         "variant": "d",
         "delay": 0,
         "rate": 0.8
@@ -94,7 +94,7 @@
       },
       "next": {
         "on": true,
-        "volume": 32,
+        "volume": 25,
         "variant": "d",
         "delay": 0,
         "rate": 1
@@ -138,9 +138,43 @@
       "outputGain": 0.92
     },
     "lifecycle": {
-      "fadeOutMs": 60,
-      "suspendDelayMs": 90,
-      "fadeInMs": 90
-    }
+      "gestureRequired": true,
+      "bgmFadeInMs": 1800,
+      "fadeOutMs": 120,
+      "fadeInMs": 320,
+      "clearSfxAfterMs": 160,
+      "explicitSuspend": false
+    },
+    "targetedMobile": {
+      "charge": {
+        "lowpass": 4500,
+        "frequency": 3200,
+        "db": -4.5,
+        "q": 0.9,
+        "volume": 40
+      },
+      "tear": {
+        "lowpass": 5500,
+        "frequency": 3500,
+        "db": -5,
+        "q": 1,
+        "volume": 45
+      },
+      "burst": {
+        "lowpass": 6500,
+        "frequency": 3400,
+        "db": -4,
+        "q": 0.9,
+        "volume": 50
+      }
+    },
+    "overlapMobile": {
+      "one": 1,
+      "two": 0.78,
+      "threeOrMore": 0.62,
+      "attackMs": 18,
+      "releaseMs": 140
+    },
+    "source": "H diagnostic mode with user-approved volume values; targeted EQ and overlap only on coarse pointer/no-hover devices"
   }
 }
