@@ -8,15 +8,18 @@ const preset={
   bgm:{on:true,volume:100,variant:'h'}
 };
 const params=new URLSearchParams(location.search);
-const mode=['A','B','C','D'].includes(params.get('mode'))?params.get('mode'):'A';
+const mode=['A','B','C','D','E','F','G'].includes(params.get('mode'))?params.get('mode'):'A';
 const codec=mode==='D'||params.get('codec')==='aac'?'aac':'auto';
 window.iosLabMode={mode,codec};
+const targeted=['E','F','G'].includes(mode),balanced=mode==='F'||mode==='G',overlapControl=mode==='G';
+const targetEQ=Object.freeze({charge:{lowpass:4500,frequency:3200,db:-4.5,q:.9,volume:40},tear:{lowpass:5500,frequency:3500,db:-5,q:1,volume:45},burst:{lowpass:6500,frequency:3400,db:-4,q:.9,volume:50}});
+if(balanced)for(const id of Object.keys(targetEQ))preset.cues[id].volume=targetEQ[id].volume;
 if(mode==='D'){window.phoenixesAudio=makeNative();return}
 const base='./audio-lab-b3',fallback='./audio-v54/fallback',assetVersion='5.4.2',buffers=new Map(),loading=new Map(),active=new Set(),activeByCue=new Map(),history=[];
 const mobileMix=matchMedia('(pointer: coarse) and (hover: none)').matches;
 const originalMix=Object.freeze(mobileMix?{profile:'mobile',headroom:.75,presenceHz:3600,presenceDb:-2.2,shelfHz:4200,shelfDb:-3.5,paperHz:9000,clickHz:6800,otherHz:11000,chargeHz:8200}:{profile:'desktop',headroom:.90,presenceHz:3600,presenceDb:-.5,shelfHz:6500,shelfDb:-1.5,paperHz:11000,clickHz:8500,otherHz:12500,chargeHz:10500});
 const mix=mode==='B'?{...originalMix,profile:'soft',presenceHz:3200,presenceDb:-5,shelfHz:3700,shelfDb:-7,paperHz:6500,clickHz:5200,otherHz:7800,chargeHz:6200}:mode==='C'?{...originalMix,profile:'direct'}:originalMix;
-let ctx,master,sfxBus,bgmBus,limiter,outputGate,presence,shelf,bgmSource,bgmStarting,chargeAttempt=null,chargeGesture=false,introPlayed=false,introWindow=null,introSource=null,introStarting=null,resumeAttempts=0;
+let ctx,master,sfxBus,bgmBus,limiter,outputGate,presence,shelf,openingBus,bgmSource,bgmStarting,chargeAttempt=null,chargeGesture=false,introPlayed=false,introWindow=null,introSource=null,introStarting=null,resumeAttempts=0;
 let backgrounded=document.hidden,gateTarget=backgrounded?0:1,fadeTimer=0,lifecycleEpoch=0;
 const foreground=()=>!backgrounded&&!document.hidden;
 const candidateOrder=list=>codec==='aac'?[list[1]]:list;
@@ -33,6 +36,7 @@ function makeContext(){
   limiter.threshold.value=-2.5;limiter.knee.value=3;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.12;
   master.gain.value=preset.muted?0:preset.master/100*mix.headroom;bgmBus.gain.value=preset.bgm.volume/100*.42;outputGate.gain.value=gateTarget*.92;
   sfxBus.connect(master);bgmBus.connect(master);if(mode==='C'){master.connect(outputGate)}else{master.connect(presence);presence.connect(shelf);shelf.connect(limiter);limiter.connect(outputGate)}outputGate.connect(ctx.destination);
+  if(overlapControl){openingBus=ctx.createGain();openingBus.gain.value=1;openingBus.connect(sfxBus)}
   ctx.addEventListener?.('statechange',()=>{if(ctx.state==='running')onRunning()});return true;
 }
 async function load(key,urls){
@@ -41,17 +45,22 @@ async function load(key,urls){
   loading.set(key,promise);return promise;
 }
 function remember(type,id,node,extra={}){const item={type,id,startedAt:performance.now(),endedAt:0,...extra};history.push(item);if(history.length>120)history.shift();node.record=item;return item}
-function register(id,node){active.add(node);if(!activeByCue.has(id))activeByCue.set(id,new Set());activeByCue.get(id).add(node);node.source.onended=()=>{node.ended=true;if(node.record)node.record.endedAt=performance.now();active.delete(node);const list=activeByCue.get(id);if(list){list.delete(node);if(!list.size)activeByCue.delete(id)}}}
+function isOpeningCue(id){return Object.prototype.hasOwnProperty.call(targetEQ,id)}
+function openingCount(){return [...active].filter(n=>isOpeningCue(n.cue)&&!n.ended).length}
+let openingTarget=1;
+function rebalanceOpening(){if(!openingBus)return;const n=openingCount();const next=n>=3?.62:n===2?.78:1;if(next===openingTarget)return;openingTarget=next;rampParam(openingBus.gain,next,next<openingBus.gain.value?.018:.14)}
+function routeCue(id,input,gain){const e=targeted?targetEQ[id]:null;if(!e){input.connect(gain);return}const eq=ctx.createBiquadFilter();eq.type='peaking';eq.frequency.value=e.frequency;eq.Q.value=e.q;eq.gain.value=e.db;input.connect(eq);eq.connect(gain)}
+function register(id,node){active.add(node);if(!activeByCue.has(id))activeByCue.set(id,new Set());activeByCue.get(id).add(node);if(overlapControl&&isOpeningCue(id))rebalanceOpening();node.source.onended=()=>{node.ended=true;if(node.record)node.record.endedAt=performance.now();active.delete(node);const list=activeByCue.get(id);if(list){list.delete(node);if(!list.size)activeByCue.delete(id)}if(overlapControl&&isOpeningCue(id))rebalanceOpening()}}
 function shapeCharge(node,progress,direction){
   if(!ctx||node.ended)return;const cue=preset.cues.charge,p=Math.max(0,Math.min(1,progress)),now=ctx.currentTime;
-  const volume=cue.volume/100*(.15+.85*Math.pow(p,.72)),rate=cue.rate*(direction<0?.55+.35*p:.72+.48*p),brightness=650+(mix.chargeHz-650)*Math.pow(p,1.35);
+  const volume=cue.volume/100*(.15+.85*Math.pow(p,.72)),rate=cue.rate*(direction<0?.55+.35*p:.72+.48*p),brightness=650+((targeted?targetEQ.charge.lowpass:mix.chargeHz)-650)*Math.pow(p,1.35);
   node.gain.gain.setTargetAtTime(volume,now,.025);node.source.playbackRate.setTargetAtTime(rate,now,.025);node.filter.frequency.setTargetAtTime(brightness,now,.035);node.progress=p;node.direction=direction;
 }
 async function startCharge(attempt){
   if(!foreground()||!await unlock())return;const cue=preset.cues.charge,key=`sfx:charge:${cue.variant}`;
   try{
     const decoded=await load(key,sfxUrls('charge'));if(!foreground()||ctx.state!=='running'||attempt!==chargeAttempt)return;
-    const {buffer,url,format}=decoded,source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.loop=false;filter.type='lowpass';filter.Q.value=.707;if(mode==='C')source.connect(gain);else{source.connect(filter);filter.connect(gain)}gain.connect(sfxBus);
+    const {buffer,url,format}=decoded,source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.loop=false;filter.type='lowpass';filter.Q.value=.707;if(mode==='C')source.connect(gain);else{source.connect(filter);routeCue('charge',filter,gain)}gain.connect(openingBus||sfxBus);
     const node={source,gain,filter,cue:'charge',ended:false,progress:attempt.progress,direction:1};attempt.node=node;gain.gain.setValueAtTime(.0001,ctx.currentTime);filter.frequency.setValueAtTime(650,ctx.currentTime);shapeCharge(node,attempt.progress,attempt.direction);remember('sfx','charge',node,{loop:false,bufferDuration:buffer.duration,format,url});register('charge',node);source.start();
   }catch(error){console.warn('Charge audio unavailable',error)}
 }
@@ -69,8 +78,8 @@ async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true){
   try{
     const key=`sfx:${id}:${cue.variant}`,decoded=await load(key,sfxUrls(id));if(!foreground()||ctx.state!=='running')return false;
     const {buffer,url,format}=decoded,offsetMs=typeof offset==='function'?offset():offset,bufferOffset=Math.max(0,offsetMs/1000*cue.rate);if(!Number.isFinite(bufferOffset)||bufferOffset>=buffer.duration-.01)return false;
-    const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=Math.min(ctx.sampleRate*.45,id==='tear'||id==='flip'?mix.paperHz:id==='click'?mix.clickHz:mix.otherHz);filter.Q.value=.707;if(mode==='C')source.connect(gain);else{source.connect(filter);filter.connect(gain)}
-    let end=gain;if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(p);end=p}end.connect(sfxBus);
+    const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=Math.min(ctx.sampleRate*.45,(targeted&&isOpeningCue(id))?targetEQ[id].lowpass:id==='tear'||id==='flip'?mix.paperHz:id==='click'?mix.clickHz:mix.otherHz);filter.Q.value=.707;if(mode==='C')source.connect(gain);else{source.connect(filter);routeCue(id,filter,gain)}
+    let end=gain;if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(p);end=p}end.connect(openingBus&&isOpeningCue(id)?openingBus:sfxBus);
     const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),duration=(buffer.duration-bufferOffset)/Math.max(.01,cue.rate),volume=cue.volume/100;
     const attack=Math.min(id==='click'||id==='flip'||id==='tear'?.018:.035,duration*.18),release=Math.min(.085,duration*.35);
     gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+attack);gain.gain.setValueAtTime(volume,at+Math.max(attack,duration-release));gain.gain.linearRampToValueAtTime(0,at+duration);
@@ -112,7 +121,7 @@ async function unlock({timeout=700}={}){
   resume.then(()=>{if(ctx.state==='running')onRunning()}).catch(()=>{});
   await Promise.race([resume.catch(()=>false),wait(timeout)]);if(ctx.state==='running'&&foreground()){onRunning();return true}return false;
 }
-function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
+function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,targeted:targeted?{mode,settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
 
 window.phoenixesAudio={preset,unlock,emit,charge,releaseCharge,introStart,introEnd,debug,replayIntro(){introEnd();introPlayed=false;introStarting=null}};
 const trustedUnlock=event=>{if(event.isTrusted)unlock({timeout:1200})};
