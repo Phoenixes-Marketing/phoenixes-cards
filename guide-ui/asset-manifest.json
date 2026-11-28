@@ -5,6 +5,15 @@
     "alpha": false,
     "usage": "Title-free hero artwork; fictional duelists"
   },
+  "strategy/royal-duel.webp": {
+    "usage": "Draft 04.2 queen effect strategy splash art"
+  },
+  "strategy/change-of-control.webp": {
+    "usage": "Draft 04.2 change-of-control combo splash art"
+  },
+  "strategy/hidden-trap.webp": {
+    "usage": "Draft 04.2 hidden trap strategy splash art"
+  },
   "headers/ui-header-chapter.webp": {
     "width": 1500,
     "height": 419,
