@@ -10,6 +10,7 @@
 - 沿用既有 Phoenixes Logo 製作 180、192、512 PNG 與 512 maskable safe-zone 圖示；新增相對路徑 manifest（`id`／`start_url`／`scope` 均為 `./`、`display: browser`）。保留原 favicon、title、description、OG，不新增 service worker、standalone 強制或快取策略，`phoenixes-portable`／`phoenixes-round` 鍵及內容不變。
 - Chrome 實際瀏覽器引擎測試：允許自動播放時開場約 3298ms，intro／BGM 各一次；模擬自動播放封鎖時 resume 98ms 內返回 false，首次手機觸控後成功啟用且開場不略過、不重播。OGG 解碼失敗時 13 個正式音訊全部改用 M4A；manifest、PNG MIME／尺寸、maskable、收藏重載與無 service worker 通過，無程式／HTTP／請求錯誤。
 - 完整桌面 1366×850、手機觸控模擬 390×844、矮螢幕、低品質、reduced-motion、鍵盤、N／SR 預覽與縮放回歸通過；開包 p95 均 7ms，桌面最慢 35ms／1 慢幀，手機最慢 21ms／0 慢幀。桌面及手機各十包均取得 40 ID／37 款，刷新後收藏保留，暫態物件 0、Canvas 9、文件 1。
+- V5.4.1 程式與初版交接已由 main commit `59907b57a3cc6e1bbae6a8a2fdcaa27a0ac4606f` 部署；GitHub Pages run `46145960815`、deployment `8129549384` 均 success。正式站 `index.html` blob `d68def91073cc6abea258b573df8339c43821553`、`audio-v54/audio.js` blob `36127e2bee87a5b79efd2075e997a16cfc2a5244`、manifest blob `b13f6a1c5b5e57ca662dd7f844e0e2d86bf19995` 與提交一致；正式網址的 manifest、四張 PNG、M4A MIME 及桌面／手機相容性、音效、開包回歸再次通過。正式網路首次載入因保留素材等待，測得約 6015ms 才完成開場，仍低於 8000ms fail-open。
 - 未驗證：實體 iPhone／Android、Safari、藍牙裝置、iOS 靜音開關及真人聆聽；本機缺少 Playwright WebKit 執行檔，因此不得把 Chromium 手機模擬描述為 Safari 或實機通過。瀏覽器可合法封鎖首次無手勢音訊，V5.4.1 只保證不阻塞、首次自然操作後恢復，不保證所有裝置首次開啟必定有聲。
 
 ## V5.4｜正式音訊整合（2026-11-28，待使用者實機聆聽驗收）
