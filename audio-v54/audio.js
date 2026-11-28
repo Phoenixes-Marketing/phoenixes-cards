@@ -7,10 +7,10 @@ const preset={
   },
   bgm:{on:true,volume:100,variant:'h'}
 };
-const base='./audio-lab-b3',fallback='./audio-v54/fallback',buffers=new Map(),loading=new Map(),active=new Set(),activeByCue=new Map(),history=[];
+const base='./audio-lab-b3',fallback='./audio-v54/fallback',assetVersion='5.4.2',buffers=new Map(),loading=new Map(),active=new Set(),activeByCue=new Map(),history=[];
 let ctx,master,sfxBus,bgmBus,limiter,bgmSource,bgmStarting,chargeAttempt=null,chargeGesture=false,introPlayed=false,introWindow=null,introSource=null,introStarting=null,resumeAttempts=0;
-const sfxUrls=id=>[{url:`${base}/sfx/${id}-${preset.cues[id].variant}.ogg`,format:'ogg'},{url:`${fallback}/sfx/${id}-${preset.cues[id].variant}.m4a`,format:'m4a'}];
-const bgmUrls=()=>[{url:`${base}/bgm/bgm-${preset.bgm.variant}.ogg`,format:'ogg'},{url:`${fallback}/bgm/bgm-${preset.bgm.variant}.m4a`,format:'m4a'}];
+const sfxUrls=id=>[{url:`${base}/sfx/${id}-${preset.cues[id].variant}.ogg?v=${assetVersion}`,format:'ogg'},{url:`${fallback}/sfx/${id}-${preset.cues[id].variant}.m4a?v=${assetVersion}`,format:'m4a'}];
+const bgmUrls=()=>[{url:`${base}/bgm/bgm-${preset.bgm.variant}.ogg?v=${assetVersion}`,format:'ogg'},{url:`${fallback}/bgm/bgm-${preset.bgm.variant}.m4a?v=${assetVersion}`,format:'m4a'}];
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 function makeContext(){
@@ -54,7 +54,7 @@ async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true){
   try{
     const key=`sfx:${id}:${cue.variant}`,decoded=await load(key,sfxUrls(id));if(ctx.state!=='running')return false;
     const {buffer,url,format}=decoded,offsetMs=typeof offset==='function'?offset():offset,bufferOffset=Math.max(0,offsetMs/1000*cue.rate);if(!Number.isFinite(bufferOffset)||bufferOffset>=buffer.duration-.01)return false;
-    const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=id==='tear'||id==='flip'?11000:id==='click'?8500:12500;source.connect(filter);filter.connect(gain);
+    const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=id==='tear'||id==='flip'?13000:id==='click'?10000:16000;source.connect(filter);filter.connect(gain);
     let end=gain;if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(p);end=p}end.connect(sfxBus);
     const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),duration=(buffer.duration-bufferOffset)/Math.max(.01,cue.rate),volume=cue.volume/100;gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(.035,duration*.12));gain.gain.setValueAtTime(volume,at+Math.max(.04,duration-.07));gain.gain.linearRampToValueAtTime(.0001,at+duration);
     const node={source,gain,cue:id,ended:false};remember('sfx',id,node,{loop:false,bufferDuration:buffer.duration,playbackDuration:duration,scheduledDelay:Math.max(0,at-ctx.currentTime),offsetMs,format,url});register(id,node);source.start(at,bufferOffset);if(id==='intro')introSource=node;return true;

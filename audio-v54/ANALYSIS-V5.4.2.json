@@ -1,0 +1,357 @@
+{
+  "version": "V5.4.2",
+  "generatedAt": "2026-11-28T13:15:34.784Z",
+  "pairs": [
+    {
+      "id": "intro",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/intro-i.ogg",
+        "bytes": 72058,
+        "sha256": "a995ac640bfa1911d1a6e63038c5696fbc56ac277b5137c4cdc3560abd19239e",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 209732,
+        "durationSeconds": 2.749,
+        "integratedLufs": -18,
+        "truePeakDbfs": -4.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/intro-i.m4a",
+        "bytes": 90366,
+        "sha256": "6a2c0df554b6e4ee697a7374b33521b4b7e02976f7f0d0a19d8fd67f631b64f5",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 263020,
+        "durationSeconds": 2.749,
+        "integratedLufs": -18,
+        "truePeakDbfs": -4.6
+      }
+    },
+    {
+      "id": "click",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/click-b.ogg",
+        "bytes": 5054,
+        "sha256": "ddb542e74dbddb04910100b00d2c436e082bdf2c8531654a8680ea485b92e2ac",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitRate": 416198,
+        "durationSeconds": 0.097,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.6
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/click-b.m4a",
+        "bytes": 2361,
+        "sha256": "815fc61ce259fa7a1d947e7ebc1a55102b145fe8bfe7b51a9e46a60c92d2fbb3",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitRate": 194429,
+        "durationSeconds": 0.097,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.6
+      }
+    },
+    {
+      "id": "charge",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/charge-f.ogg",
+        "bytes": 48165,
+        "sha256": "8df4a9ba6ee01cdf12ce66e4608cc3710cb9ad20b23e0a5d64ad391231233457",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 220884,
+        "durationSeconds": 1.744,
+        "integratedLufs": -18.3,
+        "truePeakDbfs": -7.6
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/charge-f.m4a",
+        "bytes": 57924,
+        "sha256": "ee93612dd8d6f23d9a07ad7fdf22f1fd75f1331c41e2906ac698ecf49ac764f3",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 265639,
+        "durationSeconds": 1.744,
+        "integratedLufs": -18.1,
+        "truePeakDbfs": -7.2
+      }
+    },
+    {
+      "id": "tear",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/tear-c.ogg",
+        "bytes": 21533,
+        "sha256": "b12e24d2d5e26f979902413be157dd7d4baf2af2896cf29a9de656e3e7938941",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 235313,
+        "durationSeconds": 0.732,
+        "integratedLufs": -20.9,
+        "truePeakDbfs": -2.3
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/tear-c.m4a",
+        "bytes": 25855,
+        "sha256": "370074360ea38e53119a42b775f6b0f5d04fab19f00ae47840af4037b4ca2489",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 282543,
+        "durationSeconds": 0.732,
+        "integratedLufs": -20.9,
+        "truePeakDbfs": -3
+      }
+    },
+    {
+      "id": "burst",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/burst-f.ogg",
+        "bytes": 56855,
+        "sha256": "ee7db65c1c24c5a6379620e4b1b04e9311fe1b183cbd604c99c6a60ebd2811bb",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 246439,
+        "durationSeconds": 1.846,
+        "integratedLufs": -18.3,
+        "truePeakDbfs": -5.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/burst-f.m4a",
+        "bytes": 61433,
+        "sha256": "66de6809d605b0709209f47af470cdeb4ee5623575ae51ce4adc542735ad6bb9",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 266282,
+        "durationSeconds": 1.846,
+        "integratedLufs": -18.3,
+        "truePeakDbfs": -4.8
+      }
+    },
+    {
+      "id": "flip",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/flip-b.ogg",
+        "bytes": 12935,
+        "sha256": "7fccc781f7362291a65e3359e4182a8f2ce110167349d1f4037adde05c914b17",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 282925,
+        "durationSeconds": 0.366,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/flip-b.m4a",
+        "bytes": 13833,
+        "sha256": "7f383919496dc46937c187c53a6210b9e30a32ddda36f50836fc056ccb3767c1",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 302567,
+        "durationSeconds": 0.366,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.5
+      }
+    },
+    {
+      "id": "srcharge",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/srcharge-c.ogg",
+        "bytes": 80220,
+        "sha256": "d6a06ec359d2fb0e840535993180e8b11df5c461e7814a3fe478262a2edbec94",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 256550,
+        "durationSeconds": 2.502,
+        "integratedLufs": -18,
+        "truePeakDbfs": -3.4
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/srcharge-c.m4a",
+        "bytes": 82390,
+        "sha256": "84f89f9f844b19e8b3c2621702a913103d3480d1d7f15f951875d3753b2ad4f1",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 263489,
+        "durationSeconds": 2.502,
+        "integratedLufs": -18.1,
+        "truePeakDbfs": -3.3
+      }
+    },
+    {
+      "id": "sr",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/sr-b.ogg",
+        "bytes": 9287,
+        "sha256": "77a8d69d945d3ce1ea86ec3b4390026265487896f17efaf17675345a2ca9b5d3",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitRate": 107328,
+        "durationSeconds": 0.692,
+        "integratedLufs": -17.9,
+        "truePeakDbfs": -3.3
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/sr-b.m4a",
+        "bytes": 15928,
+        "sha256": "a882b3df917bc1aa5e3b077a7d2ee918ef429a03af357adf428aea185f7b1438",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitRate": 184077,
+        "durationSeconds": 0.692,
+        "integratedLufs": -18,
+        "truePeakDbfs": -3.4
+      }
+    },
+    {
+      "id": "srfast",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/srfast-d.ogg",
+        "bytes": 21444,
+        "sha256": "54bfadd3d21d9fc54e5d828d35eae815100c0376e88a59467a65779a53f8bfb1",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 536974,
+        "durationSeconds": 0.319,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/srfast-d.m4a",
+        "bytes": 11127,
+        "sha256": "f7bef7ae98da5c20b4fb295802409a5dd5fb41b89d3d5a8b72c54882bfda6c38",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 278628,
+        "durationSeconds": 0.319,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.7
+      }
+    },
+    {
+      "id": "inspect",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/inspect-b.ogg",
+        "bytes": 16915,
+        "sha256": "fb60e6d04fb82d8c3d41d842a8c1206b252abe21146b7de94127bb22e4aa1868",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 225282,
+        "durationSeconds": 0.601,
+        "integratedLufs": -26.2,
+        "truePeakDbfs": -2.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/inspect-b.m4a",
+        "bytes": 20905,
+        "sha256": "2b488e8b2777d0c254d938a72928f0e8f1bc5801d4f316c3f1d3af934f213975",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 278423,
+        "durationSeconds": 0.601,
+        "integratedLufs": -26.2,
+        "truePeakDbfs": -2.6
+      }
+    },
+    {
+      "id": "book",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/book-a.ogg",
+        "bytes": 10682,
+        "sha256": "d86419737b5393beef148a17f0561fe4e85acfcf9238da32adc17611d923a1ed",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 565697,
+        "durationSeconds": 0.151,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.5
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/book-a.m4a",
+        "bytes": 7078,
+        "sha256": "d749b967e0016fd68df006d926611a482bbed57b3db008fbe7d9daa4c7bc24ba",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 374836,
+        "durationSeconds": 0.151,
+        "integratedLufs": -70,
+        "truePeakDbfs": -2.5
+      }
+    },
+    {
+      "id": "next",
+      "ogg": {
+        "file": "audio-lab-b3/sfx/next-d.ogg",
+        "bytes": 17015,
+        "sha256": "e92bf2c2f73d38dd97a571a965b09f5e1e6946ecb29f4cef77c95a1c9950c793",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 215813,
+        "durationSeconds": 0.631,
+        "integratedLufs": -18.4,
+        "truePeakDbfs": -4.6
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/sfx/next-d.m4a",
+        "bytes": 22313,
+        "sha256": "aad561867a9fc08fa9916889b72aaed6a9d5bdd665ef46017b1efc0c75f5bb39",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 283012,
+        "durationSeconds": 0.631,
+        "integratedLufs": -18.1,
+        "truePeakDbfs": -4.3
+      }
+    },
+    {
+      "id": "bgm",
+      "ogg": {
+        "file": "audio-lab-b3/bgm/bgm-h.ogg",
+        "bytes": 1424034,
+        "sha256": "d97966547db48fe20cf8480c4cd624d981fffd29f29f2200548e58002f0351e9",
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 178562,
+        "durationSeconds": 63.8,
+        "integratedLufs": -23.6,
+        "truePeakDbfs": -9.1
+      },
+      "m4a": {
+        "file": "audio-v54/fallback/bgm/bgm-h.m4a",
+        "bytes": 2052094,
+        "sha256": "76b58b23cfd88d156cb33ab90a48e4a6506e8876b9f789675dc190af9028c7e7",
+        "codec": "aac",
+        "sampleRate": 48000,
+        "channels": 2,
+        "bitRate": 257315,
+        "durationSeconds": 63.8,
+        "integratedLufs": -23.6,
+        "truePeakDbfs": -9.2
+      }
+    }
+  ]
+}
