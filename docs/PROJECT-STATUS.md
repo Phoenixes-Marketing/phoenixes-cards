@@ -1,6 +1,6 @@
-# 現行版本狀態｜V5.4.5 FINAL COMPLETE
+# 現行版本狀態｜V5.4.6 FINAL COMPLETE
 
-> **現行正式更新候選 V5.4.6（使用者已授權部署，待實機驗收）**：新增卡牌檢視左右拖曳翻面，詳見 [INSPECTION-FLIP-V5.4.6.md](INSPECTION-FLIP-V5.4.6.md)。下方 V5.4.5 FINAL COMPLETE 是已驗收的永久基準，而非此次新功能的驗收聲明。其餘功能及音訊設定不變。
+> **使用者已驗收並確認 V5.4.6 為最終完成版。** 新增卡牌檢視雙面展示；詳見 [INSPECTION-FLIP-V5.4.6.md](INSPECTION-FLIP-V5.4.6.md)。V5.4.5 歷史完成版仍保留，音訊定案設定不變。
 
 更新：2026-11-28（台灣時間）  
 狀態：**正式完成版／使用者已實際體驗並確認定案**。後續僅細部優化或經確認的新功能；沒有排定必須完成的新功能。
@@ -10,15 +10,15 @@
 | 項目 | 已確認 |
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
-| 頁尾版本 | V5.4.5（FINAL COMPLETE 為文件及基準分支稱呼，頁尾不追加） |
-| 完成基準 | [baseline/v5.4.5-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v5.4.5-final-complete) |
-| 已驗收完整快照 commit | `d6eb243896d906206da5eacd8d8195666a821294` |
-| 快照 tree | `8f126d0dcd687387620e1e657cff222a5c85e753` |
-| 正式 index.html blob | `95332110f573ea1bd8b48273f9804c408b503e08` |
+| 頁尾版本 | V5.4.6（FINAL COMPLETE 為文件及基準分支稱呼，頁尾不追加） |
+| 完成基準 | [baseline/v5.4.6-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v5.4.6-final-complete) |
+| 已驗收完整快照 commit | `bcae55b2e0a5791105fb8c66a5511fa2d8a49379` |
+| 快照 tree | `1aaeeb224362c54847d9aa31c46bb8f7a8c00e37` |
+| 正式 index.html blob | `4456e3fae9740140d7d18926e94018b0ab0a8130` |
 | 正式 audio-v54/audio.js blob | `009ea8a9f1621e161b707fafa566d6cde68a6b2b` |
 | 正式 audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
-| 已驗收程式的 Pages 部署 | [46155316221](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46155316221)，success |
-| 上一版回復點 | V5.4.4 `5eb7dc499d1ce947f5601ce323233c481d1b9478` |
+| 已驗收程式的 Pages 部署 | [46158183700](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46158183700)，success |
+| 上一版回復點 | V5.4.5 `d6eb243896d906206da5eacd8d8195666a821294`（歷史完成基準保留） |
 
 基準分支建立在已驗收的完整快照，而不是文件整理後的 commit。基準分支為管理約定下的唯讀快照（目前未設定 GitHub branch protection）；不得覆寫、移動或刪除。文件整理後 main 的 commit 可能不同，但正式程式及資產應與快照一致。這不是一次新的遊戲版本發布。
 
@@ -29,7 +29,7 @@
 | 遊戲 | 40 張 ID（程式內部 SR 19 / N 21，視覺不顯示稀有度標籤）；每包 4 張，既有未收藏優先／循環不重複機制，收藏滿 40 張後可繼續抽；不改抽卡規則及卡牌 ID。 |
 | 開包 | 卡包旋轉、向上拖曳及回彈；按鈕蓄力 850ms，與拖曳共用開包核心；卡片飛行名義 2350ms。保留煙霧、金紫背景、能量爆發、粒子及既有卡包素材。**禁止恢復淘汰的金／紫 pack-band 色帶及 Canvas 曲線備援**；V5.4.5 已移除可觸發路徑，舊 keyframes／等待相容碼仍屬歷史殘留，不是有效特效。 |
 | 卡牌展示 | 四張卡背出場、懸浮、逐張翻面、全部揭曉；手動一般翻牌 550ms，快速翻牌 420ms／200ms 啟動間隔。人物卡金色火焰外框，其他卡銀色能量框。沿用現有 N／SR 內部分類，不在 UI 顯示稀有度。 |
-| 卡牌檢視 | 600ms 進場、450ms 離場；立即以預覽圖進入，非同步升級原圖，傾斜反光、滾輪、雙指縮放、拖移及空白處關閉。V5.4.5 外框提前（進場／SR 翻開後延遲 160ms）並以 1.2s 漸亮；不改手牌框、縮放或互動 readiness。 |
+| 卡牌檢視 | 600ms 進場、450ms 離場；立即以預覽圖進入，非同步升級原圖，傾斜反光、滾輪、雙指縮放、拖移及空白處關閉。V5.4.5 外框提前（進場／SR 翻開後延遲 160ms）並以 1.2s 漸亮；不改手牌框、縮放或互動 readiness。V5.4.6 正常尺寸水平拖曳達卡寬30%（最低48px）且水平位移大於垂直1.5倍，放手後靜音翻至另一面；外框先淡出130ms，再以210/240ms分段翻轉，於側面切換單面圖層。卡背同樣保留反光及對應外框，完成後原160ms延遲與1.2s漸亮；放大／雙指操作不翻面，重開檢視恢復正面。 |
 | 圖鑑 | 神殿背景、四邊流動光框及星塵；未解鎖問號、收藏計數、開啟 650ms／關閉 450ms；維持安全區及手機降載。 |
 | 開場 | 黑幕中央 Duel Start.；文字 0–400ms 淡入、1400–2000ms 淡出；2050–3050ms 舞台淡入，名義 3200ms 解除遮罩。素材等待上限 2800ms、lead 最多1200ms、8000ms fail-open、reduced motion 150ms。每次重新載入播放，不略過；開場音效關閉。 |
 | UI／識別 | 維持現行 Logo、金紫按鈕、左下版本、中央收藏數、右下 INTERNAL EDITION；title/description、favicon、OG、主畫面圖示與 manifest 沿用，不任意改動。 |
@@ -38,7 +38,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊版本仍為 V5.4.5，遊戲版本為 V5.4.6。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
@@ -65,13 +65,13 @@
 
 | 類型 | 狀態 |
 | --- | --- |
-| V5.4.5 正式部署 | GitHub Pages success；上述 run 為已驗收程式。 |
-| 使用者體驗 | 2026-11-28 明確確認 V5.4.5「很棒」「最終完成版」。這是本階段結案依據。 |
-| 程式檢核 | V5.4.5 JS 語法、preset 一致、舊色帶路徑移除、檢視外框時序與收藏鍵靜態檢查通過；V5.4.4 手機／桌面 Web Audio 模擬通過。 |
-| 尚未驗證 | V5.4.5 完整 Playwright 跨瀏覽器回歸、實體 Android、多裝置長時間效能及記憶體未重新量測。既有歷史測試報告不等於此版全套測試。 |
+| V5.4.6 正式部署 | GitHub Pages success；上述 run 為已驗收程式。 |
+| 使用者體驗 | 2026-11-28 明確確認 V5.4.6「讚 5.4.6才是真正的 FINAL COMPLETE」。這是本階段結案依據；V5.4.5 先前驗收歷史保留。 |
+| 程式檢核 | V5.4.5 JS 語法、preset 一致、舊色帶路徑移除、檢視外框時序與收藏鍵靜態檢查通過；V5.4.4 手機／桌面 Web Audio 模擬通過；V5.4.6 JS 語法、翻面狀態及門檻模擬、素材／音訊及收藏鍵不變比對通過。 |
+| 尚未驗證 | V5.4.6 完整 Playwright 跨瀏覽器回歸、獨立 Safari 渲染及實體 Android、多裝置長時間效能及記憶體未重新量測。既有歷史測試報告不等於此版全套測試。 |
 | 已接受的已知問題 | iPhone 進出／滑掉瀏覽器時偶有輕微「搭」聲；根因未確定，可能與 OS 音訊裝置切換有關，不宣稱是手機喇叭故障或無解。背景保持靜音音源可能增加少量耗電。 |
 | 未排入工作 | 不主動犧牲已驗收音質以追求完全消除「搭」聲；2K 桌面效能、極端 WebGL 故障等只在有具體問題及新需求時進一步量測。 |
 
 ## 5. 下一次接手
 
-從本文件及 [REPOSITORY-GUIDE](REPOSITORY-GUIDE.md) 開始，核對 main、正式部署與 baseline 快照；不要從 V5.3.3 或舊 lab 開發頁覆蓋 V5.4.5。確定單次修改範圍後由獨立分支測試，正式部署需使用者當次明確確認。日後新增功能／細部優化應保留本版完成基準，不動舊分支。
+從本文件及 [REPOSITORY-GUIDE](REPOSITORY-GUIDE.md) 開始，核對 main、正式部署與 baseline 快照；不要從 V5.3.3 或舊 lab 開發頁覆蓋 V5.4.6。確定單次修改範圍後由獨立分支測試，正式部署需使用者當次明確確認。日後新增功能／細部優化應保留本版完成基準，不動舊分支。

@@ -1,6 +1,6 @@
 # 專案結構、維護與發布指南
 
-適用基準：V5.4.5 FINAL COMPLETE。先讀 [PROJECT-STATUS.md](PROJECT-STATUS.md)。
+適用基準：V5.4.6 FINAL COMPLETE。先讀 [PROJECT-STATUS.md](PROJECT-STATUS.md)。
 
 ## 1. Repository 地圖
 
@@ -36,19 +36,20 @@
 | 分支 | 角色 |
 | --- | --- |
 | `main` | 正式 Pages 來源；僅發布已確認修改。 |
-| `baseline/v5.4.5-final-complete` | 本次新增、最新已驗收完整快照 `d6eb243896d906206da5eacd8d8195666a821294`，不得移動。 |
+| `baseline/v5.4.6-final-complete` | 最新已驗收完整快照 `bcae55b2e0a5791105fb8c66a5511fa2d8a49379`，不得移動。 |
+| `baseline/v5.4.5-final-complete` | 上一階段已驗收快照 `d6eb243896d906206da5eacd8d8195666a821294`，不得移動。 |
 | `baseline/v5.3.3-final-complete`, `baseline/v5.3.3-final`, `baseline/v5.2.5-final`, `baseline/v5.2.2-final`, `baseline/v5.0.14-final` | 歷史視覺與互動基準。 |
 | `baseline/v4.0.14-final-ui`, `baseline/v3.11.18-final-opening` 等更早 baseline | 歷史 UI／開包及特效母版。 |
 | `codex/v5.4-audio-lab`, `codex/v5.4.1-compat-fix`, `codex/v5.4.2-audio-quality`, `codex/v5.4.3-audio-refinement` | 歷史音訊實驗與回退參照。 |
 | 其餘 `codex/*`、`archive/*` | 原型與歷史保存；不視為新開發入口。 |
 
-以上為用途分類，不刪除、不改名、不移動歷史分支。新增需求以目前 main（先比對正式基準）建立如 `codex/v5.4.6-<scope>`；重大新功能可另定版本，不自動升版。完成版快照以使用者驗收的程式 commit 為準，不需重複將文件 commit 當作新版本。
+以上為用途分類，不刪除、不改名、不移動歷史分支。新增需求以目前 main（先比對正式基準）建立如 `codex/v5.4.7-<scope>`；重大新功能可另定版本，不自動升版。完成版快照以使用者驗收的程式 commit 為準，不需重複將文件 commit 當作新版本。
 
 ## 4. 本機／候選測試
 
 - 靜態預覽：從 repo 根目錄執行 `node scripts/serve-static.cjs`，**明確開啟 http://127.0.0.1:8394/index.html**。該歷史伺服器的 `/` 預設指向 B3，而非正式遊戲。不要使用 file://。
 - Playwright 需要本機已安裝 Node.js、Playwright 與瀏覽器（repo 未提供鎖定依賴的 package.json）。依測試腳本讀取 `PHOENIXES_URL`、`PLAYWRIGHT_PATH`、`CHROMIUM_PATH` 等環境變數，從候選分支與隔離瀏覽器 context 執行，避免污染正式收藏。
-- `tests/audio-v54-production.cjs`：正式音訊 preset、開包、收藏、桌面／手機；V5.4.5 版本預期已更新。 `tests/v5.4.1-compat.cjs`：首次互動、OGG/AAC、開場及圖示相容性；含歷史假設，需先檢查。 `tests/pack-opening.cjs`、`final-quality.cjs`、`smoke-rebound.cjs`、`audio-lab-b3.cjs` 為歷史專項測試，修改前先核對適用版本、舊色帶與舊開場期待。不得把存在的腳本描述為已通過最新版。
+- `tests/audio-v54-production.cjs`：正式音訊 preset、開包、收藏、桌面／手機；V5.4.6 版本預期已更新。 `tests/v5.4.1-compat.cjs`：首次互動、OGG/AAC、開場及圖示相容性；含歷史假設，需先檢查。 `tests/pack-opening.cjs`、`final-quality.cjs`、`smoke-rebound.cjs`、`audio-lab-b3.cjs` 為歷史專項測試，修改前先核對適用版本、舊色帶與舊開場期待。不得把存在的腳本描述為已通過最新版。
 - `scripts/verify-audio-v54-production.cjs` 需要 FFmpeg/FFprobe，採 Windows NUL 路徑，且會寫入歷史 `ANALYSIS-V5.4.2.json`；不要在 main 直接執行後覆蓋原始分析報告。 `scripts/build-audio-lab-b3.cjs` 綁定舊版 blob，不能用它生成目前正式頁。
 - 真實瀏覽器、手機音質及 WebGL 渲染驗收需分別記錄；語法檢查、mock、Pages success 不代表完整回歸或實際聆聽。
 
@@ -56,7 +57,7 @@
 
 1. 明確讀取目前狀態與實際程式；若新需求與已定案規則衝突，先說明影響及取得確認。
 2. 保存修改前 main SHA；建立獨立候選，限定檔案範圍，避免重新使用過時測試頁。正式與測試 localStorage 鍵、卡圖 ID、URL、品牌資產、音效素材位置不得任意變動。
-3. 做差異審查與實際可執行的測試。最低確認項目：開場不略過、首次互動後 BGM 淡入、拖曳/按鈕開包與回彈、四張卡揭曉與下一包、檢視/縮放與外框、圖鑑和收藏持久化、手機／桌面音訊設定、WebGL 正常及失敗備援（不得回復舊色帶）、reduced motion。
+3. 做差異審查與實際可執行的測試。最低確認項目：開場不略過、首次互動後 BGM 淡入、拖曳/按鈕開包與回彈、四張卡揭曉與下一包、檢視/縮放與外框、正背面翻轉（小幅反光、大幅拖曳翻面、放大／雙指不誤翻、重開正面）、圖鑑和收藏持久化、手機／桌面音訊設定、WebGL 正常及失敗備援（不得回復舊色帶）、reduced motion。
 4. 先讓使用者確認候選效果；只有當次明確授權才推送正式 main（正常 fast-forward 或合併，不強推）。只為實際遊戲變更調整頁尾版本、cache key 與相關 preset，不為純文件變更升版。
 5. 核對 Pages run 是否對應指定 commit，完成後確認正式入口及版本；未完成須標示排程中/部署中。紀錄已實測、待測及回復點。回復時用已驗收基準建立正常還原提交，不改寫 main 歷史。
 6. 更新 PROJECT-STATUS 及必要歷史紀錄，保持根 README 為唯一快速入口；不要追加一堆重複的「目前版本」文檔。新功能若跨版本，另建必要規格文件並從本索引連結，避免無索引的零散紀錄。

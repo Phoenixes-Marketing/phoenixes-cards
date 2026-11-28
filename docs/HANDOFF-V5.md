@@ -1,6 +1,6 @@
 # 封王卡牌 — V5.0 開發交接
 
-> 歷史開發紀錄（已封存為參考，不代表最新狀態）。目前正式完成版為 V5.4.5 FINAL COMPLETE；接手優先閱讀 [PROJECT-STATUS.md](PROJECT-STATUS.md) 與 [REPOSITORY-GUIDE.md](REPOSITORY-GUIDE.md)。原始段落保留，舊「現行」或「待驗收」敘述以當時情境解讀。
+> 歷史開發紀錄（已封存為參考，不代表最新狀態）。目前正式完成版為 V5.4.6 FINAL COMPLETE；接手優先閱讀 [PROJECT-STATUS.md](PROJECT-STATUS.md) 與 [REPOSITORY-GUIDE.md](REPOSITORY-GUIDE.md)。原始段落保留，舊「現行」或「待驗收」敘述以當時情境解讀。
 
 更新：2026-11-28
 
