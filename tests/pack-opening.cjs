@@ -17,9 +17,7 @@ async function start(page, random = .75) {
   await page.addInitScript(value => { Math.random = () => value; }, random);
   await page.goto(url);
   await page.waitForFunction(() => Promise.all([packReady, cardBackReady]).then(results => results.every(Boolean)));
-  const cover = page.locator('#intro-cover');
-  if (await cover.count()) await cover.click();
-  await page.waitForFunction(() => !document.getElementById('intro-cover'));
+  await page.waitForFunction(() => !document.getElementById('intro-cover'), null, { timeout: 10000 });
 }
 
 async function drag(page, device, dx, dy) {
@@ -459,7 +457,7 @@ async function checkFallbacks(browser) {
     const page = await context.newPage();
     const check = pageChecks(page);
     await start(page);
-    const pack = page.getByRole('button', { name: /向上拖動約三分之一螢幕/ });
+    const pack = page.getByRole('button', { name: /向上滑動或點擊開包/ });
     await pack.focus();
     await page.keyboard.press('Enter');
     report.keyboard = { metrics: await finishOpening(page), network: check() };

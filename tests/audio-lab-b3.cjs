@@ -21,7 +21,7 @@ function monitor(page){
   page.on('requestfailed',request=>report.failed.push([request.failure()?.errorText,request.url()]));
   return report;
 }
-async function skipIntro(page){const cover=page.locator('#intro-cover');if(await cover.count())await cover.click();await page.waitForFunction(()=>!document.getElementById('intro-cover'))}
+async function skipIntro(page){await page.waitForFunction(()=>!document.getElementById('intro-cover'),null,{timeout:10000})}
 async function openPanel(page){const panel=page.locator('#audio-lab-b3-panel');if(await panel.isHidden())await page.getByRole('button',{name:'♫ AUDIO LAB B3',exact:true}).click();await panel.waitFor({state:'visible'});return panel}
 async function enable(page){const panel=await openPanel(page);await panel.getByRole('button',{name:'啟用／恢復音訊',exact:true}).click();await page.waitForFunction(()=>/已啟用音訊|背景音樂播放中/.test(document.querySelector('[data-status]')?.textContent||''));return panel}
 
