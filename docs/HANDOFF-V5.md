@@ -1,6 +1,15 @@
 # 封王卡牌 — V5.0 開發交接
 更新：2026-11-28
 
+## V5.4.2｜行動裝置音質重製（2026-11-28）
+- 使用者明確授權修正並部署正式站；獨立分支 `codex/v5.4.2-audio-quality`，正式實作 commit `f996771d4844bfb498acd88bcb0d8bdf4d6a28ba`，修改前回復點 `72e809d944eea3840b9d31bd04066be76ea0af66`。本次沒有修改開場互動／自動播放政策、遊戲規則、收藏鍵、美術或既有音效選擇。
+- 保留 V5.4.1 全部 variant、on/off、volume、rate、delay、BGM H 與蓄力手勢。正式 12 個 SFX 和 BGM H 改由原始來源直接各自輸出 48 kHz OGG Vorbis q7 與 AAC-LC 256 kbps，不再 OGG 成品轉 AAC；28／25 Hz high-pass 清除無效超低頻，維持 SFX -18 LUFS、BGM -24 LUFS、limiter 安全餘裕。完整來源、規格及 SHA-256 在 `audio-v54/TRANSCODE-V5.4.2.md`、`audio-v54/ANALYSIS-V5.4.2.json`。
+- 正式播放端只將低通截止由 tear/flip 11→13 kHz、click 8.5→10 kHz、其餘 12.5→16 kHz，減少手機上過度暗沉；原 volume 完全不變。`audio.js` 及每個音檔使用 `v=5.4.2` 快取鍵，避免手機繼續播放 V5.4.1 舊檔。
+- 音檔驗證：13 組 OGG/AAC 全部 codec、48 kHz、時長、響度差與真峰值通過；最高真峰值仍低於 -2 dBFS。正式 preset 設定與 V5.4.1 深度比對完全相同，只有版本號更新。
+- 本機與正式站 Chrome：桌面 1366×850、手機觸控模擬 390×844 的開包、蓄力、撕包、能量、翻牌、圖鑑、收藏保存、BGM 與 console/network 回歸通過；正式開包 2980ms、p95 7ms、worst 28ms、slow frames 0。自動播放允許與阻擋、首次操作恢復、intro/BGM 不重複及 13 個 OGG 解碼失敗後全數 AAC fallback 通過。
+- GitHub Pages run `46149114739`、deployment `8129966209` 均 success。正式 `index.html` blob `a5643f47b55dfe286e0263bb9fd95430fcfd1f8e`、`audio-v54/audio.js` blob `9c6c7ff583b0da8f6fc1fa2c25b2dc1ff693eaca`，線上 intro/BGM OGG、M4A 的 bytes、SHA-256、MIME 與 commit 完全一致；正式網址 `https://phoenixes-marketing.github.io/phoenixes-cards/`。
+- 未驗證：實體 iPhone／Android、Safari、藍牙耳機及真人聆聽。Playwright WebKit 執行檔仍不可用；手機 Chrome 測試是觸控模擬，不得描述成實機。使用者將以正式站實機聆聽後回報氛圍與音色。
+
 ## V5.4.1｜開場、音訊相容性與主畫面圖示（2026-11-28）
 - 使用者已明確授權本次修正及正式部署；獨立工作分支 `codex/v5.4.1-compat-fix`，程式提交 `58438ae4ee02acb25ae215364d8096907b22be78`，修改前正式回復點 `9142692ebb49dd097c1c0cbef2e478d8c3f7d1a8`。既有 `codex/v5.4-audio-lab`、`baseline/v5.3.3-final-complete` 及其他成熟版分支未移動。
 - 開場遮罩由按鈕改為 `aria-hidden` 非互動層，移除點擊、觸控與 Escape／Enter／Space 略過；維持 V5.3.4 的 3200ms 時序、素材等待、8000ms fail-open、reduced-motion 及主畫面淡入。開場自然操作只嘗試啟用音訊，不改變時間軸或觸發主畫面動作。

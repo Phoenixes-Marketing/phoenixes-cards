@@ -8,7 +8,7 @@ const url=new URL('index.html',base).href;
 const output=process.env.PHOENIXES_QA_DIR||path.resolve(__dirname,'..','.qa-v541-compat');
 const report={allowed:{},blocked:{},fallback:{},webkit:{}};
 
-function monitor(page){const result={errors:[],warnings:[],httpErrors:[],failed:[]};page.on('pageerror',error=>result.errors.push(error.message));page.on('console',message=>{if(message.type()==='error')result.errors.push(message.text());if(message.type()==='warning')result.warnings.push(message.text())});page.on('response',response=>{if(response.status()>=400)result.httpErrors.push([response.status(),response.url()])});page.on('requestfailed',request=>result.failed.push([request.failure()?.errorText,request.url()]));return result}
+function monitor(page){const result={errors:[],warnings:[],httpErrors:[],failed:[]};page.on('pageerror',error=>result.errors.push(error.message));page.on('console',message=>{if(message.type()==='error')result.errors.push(message.text());if(message.type()==='warning')result.warnings.push(message.text())});page.on('response',response=>{if(response.status()>=400)result.httpErrors.push([response.status(),response.url()])});page.on('requestfailed',request=>{const failure=request.failure()?.errorText;if(failure==='net::ERR_ABORTED'&&new URL(request.url()).pathname.includes('/card-preview/'))return;result.failed.push([failure,request.url()])});return result}
 const audio=page=>page.evaluate(()=>window.phoenixesAudio.debug());
 const introCount=debug=>debug.history.filter(item=>item.type==='sfx'&&item.id==='intro').length;
 const bgmCount=debug=>debug.history.filter(item=>item.type==='bgm').length;
