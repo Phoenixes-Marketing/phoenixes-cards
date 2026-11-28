@@ -1,6 +1,17 @@
 # 封王卡牌 — V5.0 開發交接
 更新：2026-11-28
 
+## V5.4.1｜開場、音訊相容性與主畫面圖示（2026-11-28）
+- 使用者已明確授權本次修正及正式部署；獨立工作分支 `codex/v5.4.1-compat-fix`，程式提交 `58438ae4ee02acb25ae215364d8096907b22be78`，修改前正式回復點 `9142692ebb49dd097c1c0cbef2e478d8c3f7d1a8`。既有 `codex/v5.4-audio-lab`、`baseline/v5.3.3-final-complete` 及其他成熟版分支未移動。
+- 開場遮罩由按鈕改為 `aria-hidden` 非互動層，移除點擊、觸控與 Escape／Enter／Space 略過；維持 V5.3.4 的 3200ms 時序、素材等待、8000ms fail-open、reduced-motion 及主畫面淡入。開場自然操作只嘗試啟用音訊，不改變時間軸或觸發主畫面動作。
+- 音訊採合法 best-effort 自動 `AudioContext.resume()`；懸置的 resume 以短逾時靜默返回，不阻塞開場。首次可信 pointer／touchend／click／keydown 會再次啟用；仍在開場時只從相符進度播放剩餘 intro，開場結束後不補播。BGM 啟動加上競速鎖，visibility／pageshow 恢復不重複建立循環音源。
+- 依使用者追加決定，正式音量只改 `intro 30→40`、`click 20→35`、`inspect 20→30`；其餘 variant、on/off、音量、rate、delay、BGM H 與蓄力手勢完全不變，`audio-v54/audio.js` 與 `audio-v54/preset.json` 已同步。
+- 正式 preset 實際選中的 12 個 SFX 與 BGM H 增加 AAC-LC／M4A 備援，只在 OGG 請求或解碼失敗後載入；來源、FFmpeg 指令與 SHA-256 記錄於 `audio-v54/TRANSCODE-V5.4.1.md`。Web Audio 仍以 decoded buffer 循環 BGM，測試確認重複 resume／pageshow 不會產生第二條 BGM。
+- 沿用既有 Phoenixes Logo 製作 180、192、512 PNG 與 512 maskable safe-zone 圖示；新增相對路徑 manifest（`id`／`start_url`／`scope` 均為 `./`、`display: browser`）。保留原 favicon、title、description、OG，不新增 service worker、standalone 強制或快取策略，`phoenixes-portable`／`phoenixes-round` 鍵及內容不變。
+- Chrome 實際瀏覽器引擎測試：允許自動播放時開場約 3298ms，intro／BGM 各一次；模擬自動播放封鎖時 resume 98ms 內返回 false，首次手機觸控後成功啟用且開場不略過、不重播。OGG 解碼失敗時 13 個正式音訊全部改用 M4A；manifest、PNG MIME／尺寸、maskable、收藏重載與無 service worker 通過，無程式／HTTP／請求錯誤。
+- 完整桌面 1366×850、手機觸控模擬 390×844、矮螢幕、低品質、reduced-motion、鍵盤、N／SR 預覽與縮放回歸通過；開包 p95 均 7ms，桌面最慢 35ms／1 慢幀，手機最慢 21ms／0 慢幀。桌面及手機各十包均取得 40 ID／37 款，刷新後收藏保留，暫態物件 0、Canvas 9、文件 1。
+- 未驗證：實體 iPhone／Android、Safari、藍牙裝置、iOS 靜音開關及真人聆聽；本機缺少 Playwright WebKit 執行檔，因此不得把 Chromium 手機模擬描述為 Safari 或實機通過。瀏覽器可合法封鎖首次無手勢音訊，V5.4.1 只保證不阻塞、首次自然操作後恢復，不保證所有裝置首次開啟必定有聲。
+
 ## V5.4｜正式音訊整合（2026-11-28，待使用者實機聆聽驗收）
 - 使用者明確授權將 Audio Lab B3 目前最滿意設定整合並部署正式版。固定設定保存在 `audio-v54/preset.json`：開場 I、按鈕 B、蓄力 F、撕包 C、能量擴散 F、飛出關閉、N 翻面 B、SR 蓄力 C、SR 揭曉 B、全部揭曉 SR D、檢視 B、圖鑑 A、下一包 D、BGM H／100%；完整音量、延後與速度值以該檔為準。
 - 正式頁載入 `audio-v54/audio.js`，不顯示 Audio Lab 面板；保留正式 `phoenixes-portable`／`phoenixes-round` 收藏。Audio Lab B3 與 B1／B2 仍使用各自隔離的測試收藏及設定。
