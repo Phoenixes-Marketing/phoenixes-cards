@@ -1,6 +1,14 @@
 # 封王卡牌 — V5.0 開發交接
 更新：2026-11-28
 
+## V5.4｜正式音訊整合（2026-11-28，待使用者實機聆聽驗收）
+- 使用者明確授權將 Audio Lab B3 目前最滿意設定整合並部署正式版。固定設定保存在 `audio-v54/preset.json`：開場 I、按鈕 B、蓄力 F、撕包 C、能量擴散 F、飛出關閉、N 翻面 B、SR 蓄力 C、SR 揭曉 B、全部揭曉 SR D、檢視 B、圖鑑 A、下一包 D、BGM H／100%；完整音量、延後與速度值以該檔為準。
+- 正式頁載入 `audio-v54/audio.js`，不顯示 Audio Lab 面板；保留正式 `phoenixes-portable`／`phoenixes-round` 收藏。Audio Lab B3 與 B1／B2 仍使用各自隔離的測試收藏及設定。
+- 蓄力 F 每次手勢只從頭播放一次、不循環；音量、速度與明亮度仍隨拖曳百分比變化。停在中段直到音檔結束不會重播；快速拉滿、回彈或進入撕包都不呼叫 `stop()`，讓蓄力自然播完。其他 SFX 也不因動畫或動作結束被截斷；低於速度 1 的音效以實際播放長度安排淡出。
+- BGM H 在瀏覽器首次允許音訊的使用者操作後開始循環。初次載入的開場音效仍受瀏覽器 autoplay 規則限制，不能保證未操作前播放；沒有加入強制開聲音遮罩或改動開場視覺。
+- 保留 V5.3.4 開場時序、正式 CSS、素材、`v5Flight` 2350ms、按鈕蓄力 850ms、卡池與所有畫質。頁尾版本及字型子集更新為 V5.4；原 `baseline/v5.3.3-final-complete` 不移動。
+- Chrome 桌面 1366×850 與手機觸控模擬 390×844 已驗證中段停住不重播、快速 100% 不截斷、撕包與能量擴散完整尾韻、BGM H、飛出關閉，無 console／網路錯誤。另各跑 10 包，共 40 張／37 款並重新整理驗證正式收藏。尚未測實體 iPhone／Android、Safari、藍牙設備或真人主觀聽感。
+
 ## 現行最完整成熟版：V5.3.3 FINAL COMPLETE（2026-11-28 使用者確認）
 - 使用者確認新版網站識別效果良好，指定目前版本為最完整成熟版；主要開發階段結束，後續僅做小改動與必要修正。不另更改遊戲內版本號 V5.3.3 或 INTERNAL EDITION。
 - 最新封存分支：`baseline/v5.3.3-final-complete`，應保留完整 repository snapshot，禁止覆寫、移動或刪除。已部署且使用者確認的程式快照 commit `92cc08272698ea523a10e38c5ed8aea06cfcb2fe`，index.html blob `4c6703b750ce7b7f1c7f1b25c50b98e47284a52c`；GitHub Pages workflow [46106719797](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46106719797) 已 success。本次封存紀錄僅改文件，不改程式或素材。

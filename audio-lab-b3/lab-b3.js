@@ -31,9 +31,9 @@ const BGM=[
   {id:'j',name:'J｜Tallbeard Patreon 04（新）'}
 ];
 const KEY='phoenixes-audio-lab-b3-settings-v1';
-const DEFAULT_SELECTIONS={intro:{volume:30,variant:'a',delay:0,rate:1},click:{volume:20,variant:'b',delay:0,rate:.8},charge:{volume:60,variant:'d',delay:0,rate:.7},tear:{volume:46,variant:'c',delay:0,rate:1},burst:{volume:38,variant:'e',delay:0,rate:1.2},fly:{volume:25,variant:'b',delay:0,rate:1.3},flip:{volume:35,variant:'b',delay:0,rate:1.1},srcharge:{volume:40,variant:'c',delay:0,rate:.8},sr:{volume:15,variant:'b',delay:250,rate:.7},srfast:{volume:30,variant:'d',delay:0,rate:.8},inspect:{volume:25,variant:'b',delay:0,rate:.7},book:{volume:30,variant:'a',delay:0,rate:.7},next:{volume:32,variant:'d',delay:0,rate:.9}};
+const DEFAULT_SELECTIONS={intro:{volume:30,variant:'i',delay:0,rate:.9},click:{volume:20,variant:'b',delay:0,rate:1},charge:{volume:50,variant:'f',delay:0,rate:1},tear:{volume:60,variant:'c',delay:0,rate:1},burst:{volume:60,variant:'f',delay:0,rate:1},fly:{on:false,volume:10,variant:'b',delay:0,rate:1.35},flip:{volume:35,variant:'b',delay:0,rate:1},srcharge:{volume:40,variant:'c',delay:0,rate:1},sr:{volume:30,variant:'b',delay:250,rate:.7},srfast:{volume:35,variant:'d',delay:0,rate:.8},inspect:{volume:20,variant:'b',delay:0,rate:.7},book:{volume:30,variant:'a',delay:0,rate:.8},next:{volume:32,variant:'d',delay:0,rate:1}};
 const variantsFor=cue=>cue.variants||BASE_VARIANTS;
-const defaults=()=>({master:100,muted:false,cues:Object.fromEntries(CUES.map(c=>[c.id,{on:true,...DEFAULT_SELECTIONS[c.id]}])),bgm:{on:true,volume:70,variant:'e'}});
+const defaults=()=>({master:100,muted:false,cues:Object.fromEntries(CUES.map(c=>[c.id,{on:true,...DEFAULT_SELECTIONS[c.id]}])),bgm:{on:true,volume:100,variant:'h'}});
 let cfg=defaults();
 try{
   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -48,8 +48,8 @@ function number(value,min,max,fallback){value=Number(value);return Number.isFini
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch{}updateExport()}
 
 let ctx,master,sfxBus,bgmBus,limiter,statusEl,enablePromise;
-const buffers=new Map(),loading=new Map(),active=new Set(),activeByCue=new Map(),reversedBuffers=new WeakMap();
-let chargeSource=null,chargeProgress=0,chargeDirection=0,chargeKey='',chargeLoadingKey='',chargeDelayTimer=0,chargeDelayReady=false,bgmSource=null,bgmOffset=0,bgmStarted=0,bgmWanted=cfg.bgm.on,hiddenPause=false,replayStop=null;
+const buffers=new Map(),loading=new Map(),active=new Set(),activeByCue=new Map();
+let chargeSource=null,chargeProgress=0,chargeDirection=0,chargeGesture=false,chargeKey='',chargeLoadingKey='',chargeDelayTimer=0,chargeDelayReady=false,bgmSource=null,bgmOffset=0,bgmStarted=0,bgmWanted=cfg.bgm.on,hiddenPause=false,replayStop=null;
 
 function status(text){if(statusEl)statusEl.textContent=text}
 function setGains(){if(!ctx)return;master.gain.setTargetAtTime(cfg.muted?0:cfg.master/100,ctx.currentTime,.025);bgmBus.gain.setTargetAtTime(cfg.bgm.volume/100*.42,ctx.currentTime,.08)}
@@ -93,7 +93,7 @@ function stopNode(node,fade=.04){
   if(node===chargeSource)chargeSource=null;
 }
 function stopCue(id){for(const node of activeByCue.get(id)||[])stopNode(node)}
-function stopSfx(){for(const node of [...active])stopNode(node,.025);clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;chargeSource=null;chargeProgress=0;chargeDirection=0;chargeKey=''}
+function stopSfx(){for(const node of [...active])stopNode(node,.025);clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;chargeSource=null;chargeProgress=0;chargeDirection=0;chargeGesture=false;chargeKey=''}
 
 async function emit(id,delay=0,pan=0,preview=false,variantOverride=null){
   const cue=cfg.cues[id];if(!cue||(!cue.on&&!preview))return false;
@@ -101,20 +101,13 @@ async function emit(id,delay=0,pan=0,preview=false,variantOverride=null){
   const variant=variantOverride||cue.variant,key=`sfx:${id}:${variant}`;
   let buffer=buffers.get(key);
   if(!buffer){load(key,sfxUrl(id,variant)).catch(error=>status(`載入 ${id.toUpperCase()}-${variant.toUpperCase()} 失敗：${error.message}`));return false}
-  const poly=id==='fly'||id==='flip'||id==='srfast';if(!poly)stopCue(id);
-  const existing=activeByCue.get(id);if(existing&&existing.size>4)stopNode(existing.values().next().value,.015);
+  const existing=activeByCue.get(id);if(existing&&existing.size>=5)return false;
   const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=id==='tear'||id==='flip'?11000:id==='click'?8500:12500;source.connect(filter);filter.connect(gain);
   let end=gain;if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(p);end=p}end.connect(sfxBus);
-  const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),volume=(preview?Math.max(cue.volume,28):cue.volume)/100;
-  gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(.035,buffer.duration*.12));gain.gain.setValueAtTime(volume,at+Math.max(.04,buffer.duration-.07));gain.gain.linearRampToValueAtTime(.0001,at+buffer.duration);
+  const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),duration=buffer.duration/Math.max(.01,cue.rate),volume=(preview?Math.max(cue.volume,28):cue.volume)/100;
+  gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(.035,duration*.12));gain.gain.setValueAtTime(volume,at+Math.max(.04,duration-.07));gain.gain.linearRampToValueAtTime(.0001,at+duration);
   const node={source,gain,cue:id,stopped:false};active.add(node);if(!activeByCue.has(id))activeByCue.set(id,new Set());activeByCue.get(id).add(node);source.onended=()=>forget(node);source.start(at);
   return true;
-}
-function reversedBuffer(buffer){
-  if(reversedBuffers.has(buffer))return reversedBuffers.get(buffer);
-  const copy=ctx.createBuffer(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
-  for(let channel=0;channel<buffer.numberOfChannels;channel++){const input=buffer.getChannelData(channel),output=copy.getChannelData(channel);for(let i=0,j=input.length-1;i<input.length;i++,j--)output[i]=input[j]}
-  reversedBuffers.set(buffer,copy);return copy;
 }
 function shapeCharge(node,progress,direction){
   const cue=cfg.cues.charge,now=ctx.currentTime,p=Math.max(0,Math.min(1,progress));
@@ -122,24 +115,23 @@ function shapeCharge(node,progress,direction){
   node.gain.gain.setTargetAtTime(volume,now,.025);node.source.playbackRate.setTargetAtTime(rate,now,.025);node.filter.frequency.setTargetAtTime(brightness,now,.035);
 }
 function startCharge(buffer,key,progress,direction){
-  if(chargeSource)stopNode(chargeSource,.035);stopCue('charge');
-  const reverse=direction<0,source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter(),playback=reverse?reversedBuffer(buffer):buffer;
-  source.buffer=playback;source.loop=true;filter.type='lowpass';source.connect(filter);filter.connect(gain);gain.connect(sfxBus);
+  const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+  source.buffer=buffer;source.loop=false;filter.type='lowpass';source.connect(filter);filter.connect(gain);gain.connect(sfxBus);
   const node={source,gain,filter,cue:'charge',direction,stopped:false};chargeSource=node;chargeKey=key;active.add(node);if(!activeByCue.has('charge'))activeByCue.set('charge',new Set());activeByCue.get('charge').add(node);source.onended=()=>forget(node);
   gain.gain.setValueAtTime(.0001,ctx.currentTime);filter.frequency.setValueAtTime(500,ctx.currentTime);
-  shapeCharge(node,progress,direction);source.start(0,Math.max(0,Math.min(playback.duration-.01,(reverse?1-progress:progress)*playback.duration)));
+  shapeCharge(node,progress,direction);source.start();
 }
 function charge(progress){
   const cue=cfg.cues.charge,p=Math.max(0,Math.min(1,Number(progress)||0)),delta=p-chargeProgress;
   if(delta>.003)chargeDirection=1;else if(delta<-.003)chargeDirection=-1;chargeProgress=p;
-  if(p<.015||!cue.on||!ctx||ctx.state!=='running'){if(chargeSource)stopNode(chargeSource,.055);if(p<.015){clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;chargeProgress=0;chargeDirection=0;chargeKey=''}return}
-  if(!chargeSource&&cue.delay>0&&!chargeDelayReady){if(!chargeDelayTimer)chargeDelayTimer=setTimeout(()=>{chargeDelayTimer=0;chargeDelayReady=true;charge(chargeProgress)},cue.delay);return}
+  if(p<.015||!cue.on||!ctx||ctx.state!=='running'){if(p<.015){if(chargeSource)shapeCharge(chargeSource,0,-1);clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;chargeSource=null;chargeGesture=false;chargeProgress=0;chargeDirection=0;chargeKey=''}return}
+  if(!chargeGesture){chargeGesture=true;if(cue.delay>0&&!chargeDelayReady){if(!chargeDelayTimer)chargeDelayTimer=setTimeout(()=>{chargeDelayTimer=0;chargeDelayReady=true;charge(chargeProgress)},cue.delay);return}}
   const key=`sfx:charge:${cue.variant}`,buffer=buffers.get(key),direction=chargeDirection||1;
   if(!buffer){if(chargeLoadingKey!==key){chargeLoadingKey=key;load(key,sfxUrl('charge',cue.variant)).then(loaded=>{if(chargeProgress>=.015&&cfg.cues.charge.on&&key===`sfx:charge:${cfg.cues.charge.variant}`)startCharge(loaded,key,chargeProgress,chargeDirection||1)}).catch(error=>status(`載入互動蓄力音效失敗：${error.message}`)).finally(()=>{if(chargeLoadingKey===key)chargeLoadingKey=''})}return}
-  if(!chargeSource||chargeSource.direction!==direction||chargeKey!==key)startCharge(buffer,key,p,direction);else shapeCharge(chargeSource,p,direction);
+  if(!chargeSource&&chargeKey!==key)startCharge(buffer,key,p,direction);else if(chargeSource)shapeCharge(chargeSource,p,direction);
 }
-function endCharge(){clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;if(chargeSource)stopNode(chargeSource,.08);chargeSource=null;chargeProgress=0;chargeDirection=0;chargeKey=''}
-function chargeDebug(){return {active:!!chargeSource&&!chargeSource.stopped,progress:chargeProgress,direction:chargeDirection,looping:!!chargeSource?.source.loop,rate:chargeSource?.source.playbackRate.value||0,gain:chargeSource?.gain.gain.value||0,frequency:chargeSource?.filter.frequency.value||0}}
+function endCharge(){clearTimeout(chargeDelayTimer);chargeDelayTimer=0;chargeDelayReady=false;if(chargeSource)shapeCharge(chargeSource,1,1);chargeSource=null;chargeGesture=false;chargeProgress=0;chargeDirection=0;chargeKey=''}
+function chargeDebug(){const nodes=[...(activeByCue.get('charge')||[])];return {active:nodes.some(node=>!node.stopped),activeCount:nodes.filter(node=>!node.stopped).length,progress:chargeProgress,direction:chargeDirection,looping:nodes.some(node=>node.source.loop),rate:chargeSource?.source.playbackRate.value||0,gain:chargeSource?.gain.gain.value||0,frequency:chargeSource?.filter.frequency.value||0}}
 window.labAudio={emit,charge,endCharge,debug:chargeDebug};
 
 async function audition(id,variant){
@@ -206,7 +198,7 @@ const launch=document.createElement('button');launch.id='audio-lab-b3-launch';la
 const panel=document.createElement('aside');panel.id='audio-lab-b3-panel';panel.hidden=true;panel.setAttribute('aria-label','V5.4 Audio Lab B3 設定');
 panel.innerHTML=`
   <div class="lab-line"><strong style="color:#e6c99b;font-size:17px">V5.4 AUDIO LAB B3</strong><button data-act="close" style="margin-left:auto">關閉</button></div>
-  <p class="lab-muted">已保存目前暫定設定。蓄力音效會跟著拉動百分比升降，拉住時持續，退回時反向；開場、蓄力、能量擴散各有 10 款候選。收藏與正式站完全分開。</p>
+  <p class="lab-muted">已保存目前暫定設定。蓄力音效跟著拉動百分比變化，但每次只完整播放一次、不循環也不被動作結束截斷；開場、蓄力、能量擴散各有 10 款候選。</p>
   <div class="lab-line"><button data-act="enable">啟用／恢復音訊</button><button data-act="stop">全部停止</button><button data-act="intro">重播開場</button></div>
   <div class="lab-line"><button data-act="normal">完整流程測試 N 包</button><button data-act="sr">完整流程測試含 SR 包</button></div>
   <div class="lab-line"><label><input type="checkbox" data-master-mute> 靜音</label><span>總音量</span><input data-master type="range" min="0" max="100"><output data-master-out></output></div>

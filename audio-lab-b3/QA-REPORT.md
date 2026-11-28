@@ -7,7 +7,7 @@
 - 遠端 `main`：`38f10f07d65b789524034436f13224eb15d68d05`
 - 正式站 HTML Git blob：`377b890b38c4e6610eb1adbe941a7108710f484b`
 - 成熟版基準分支：`baseline/v5.3.3-final-complete` → `d2f32bfe820d8ba9f9cc205fe60141dc51a8a683`
-- `index.html`、`audio-lab/`、`audio-lab-v2.html`、`baseline/` 相對 `origin/main` 無差異。
+- V5.4 正式整合只在 `index.html` 加入固定音訊事件、正式音訊載入與版本顯示；`audio-lab/`、`audio-lab-v2.html`、`baseline/` 相對原正式基準無差異。
 
 ## Chrome 真實瀏覽器測試
 
@@ -17,16 +17,16 @@
 - 開場、蓄力、能量擴散各有 A–J 十個候選，其餘九項維持 A–E；80 個 SFX SHA-256 全部不同。10 個 BGM SHA-256 也全部不同。
 - 使用者暫定設定已成為恢復預設值：總音量 100%、BGM E／70%，其餘逐項數值與 `CURRENT-PRESET.json` 相同。
 - 正式頁與 B3 的核心樣式文字雜湊相同，`v5Flight` 函式雜湊相同。
-- 正式頁開包：2,982 ms、422 frames、P95 7 ms、最慢 35 ms、慢幀 1。
-- B3 指定 N 包：2,981 ms、427 frames、P95 7 ms、最慢 7 ms、慢幀 0。
+- 正式 V5.4 頁開包：2,986 ms、423 frames、P95 7 ms、最慢 42 ms、慢幀 1。
+- B3 指定 N 包：2,982 ms、427 frames、P95 7 ms、最慢 7 ms、慢幀 0。
 - 指定 N／SR 在按下後約 400 ms 均仍位於 850 ms 正式蓄力階段，之後走相同開包與卡牌飛行路徑；N 包全部 N，SR 包包含 SR。
-- 桌面滑鼠與 Chrome 手機觸控模擬皆拉到中段並停住，蓄力保持循環；放手後方向切換為反向，進度與聲音跟隨 380 ms 回彈降至 0 並停止。指定 N 包自動拉到 100% 後，蓄力停止並正常銜接撕包與能量擴散。
+- 桌面滑鼠與 Chrome 手機觸控模擬皆拉到中段並停住；蓄力只建立一個非循環聲部，音檔結束後不重播。快速拉到 100% 時，蓄力在撕包與能量擴散開始後仍自然播完；撕包 C 與擴散 F 也分別完整播放，飛出音效保持關閉。
 - 開場連續重播兩次成功；文字與黑幕依正式 3.2 秒時序。非 idle 狀態按重播時，面板不關閉並顯示「請先按下一包」。
 - BGM 播放、暫停、停止、選曲、音量與匯出設定通過。
 - 測試 N／SR 未修改正式收藏、B1 收藏、B2 收藏或 B3 測試收藏。
 - 桌機與手機模擬皆無 page error、console error／warning、HTTP 4xx／5xx 或 failed request。
 
-自動化報告與截圖保存在工作目錄旁的 `phoenixes-cards-v5.4-audio-lab-qa-interactive-charge`，不放入公開分支資產。
+Audio Lab 報告與截圖保存在工作目錄旁的 `phoenixes-cards-v5.4-audio-lab-qa-final`；正式整合測試在 `phoenixes-cards-v5.4-production-qa`；十包收藏回歸在 `phoenixes-cards-v5.4-regression-qa`。證據不放入公開分支資產。
 
 ## 音訊分析
 

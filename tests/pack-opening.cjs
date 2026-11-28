@@ -17,6 +17,9 @@ async function start(page, random = .75) {
   await page.addInitScript(value => { Math.random = () => value; }, random);
   await page.goto(url);
   await page.waitForFunction(() => Promise.all([packReady, cardBackReady]).then(results => results.every(Boolean)));
+  const cover = page.locator('#intro-cover');
+  if (await cover.count()) await cover.click();
+  await page.waitForFunction(() => !document.getElementById('intro-cover'));
 }
 
 async function drag(page, device, dx, dy) {
@@ -492,14 +495,11 @@ async function checkCollection(browser, name, options) {
         drawn.add(card.id);
         names.add(card.name);
       }
-      const rare = await page.locator('#hand .slot.sr').count();
       await action(page, '全部揭曉').click();
-      for (let i = 0; i < rare; i++) {
-        await page.locator('.scene.view-ready').waitFor();
-        await closeScene(page, name === 'mobile');
-      }
       await action(page, '下一包').waitFor();
-      assert.equal(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('phoenixes-portable'))).length), pack * 4);
+      const saved = await page.evaluate(() => ({ raw: localStorage.getItem('phoenixes-portable'), testing, state, seen: seen.size, owned: Object.keys(owned).length }));
+      assert(saved.raw, JSON.stringify(saved));
+      assert.equal(Object.keys(JSON.parse(saved.raw)).length, pack * 4, JSON.stringify(saved));
     }
     assert.equal(drawn.size, 40);
     assert.equal(names.size, 37);
@@ -522,11 +522,11 @@ async function main() {
   const results = { browser: browser.version(), devices: {}, stages: {}, previews: {} };
   try {
     if (process.env.PHOENIXES_COLLECTION === '1') {
-      const collection = Object.fromEntries(await Promise.all(sizes.map(async ([name, options]) => {
-        const result = await checkCollection(browser, name, options);
-        console.log(name, result);
-        return [name, result];
-      })));
+      const collection = {};
+      for (const [name, options] of sizes) {
+        collection[name] = await checkCollection(browser, name, options);
+        console.log(name, collection[name]);
+      }
       if (output) await fs.writeFile(path.join(output, 'collection-results.json'), JSON.stringify(collection, null, 2) + '\n');
       return;
     }

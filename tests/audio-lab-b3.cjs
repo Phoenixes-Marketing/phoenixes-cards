@@ -47,10 +47,10 @@ async function testDesktop(page){
   const pack=page.locator('#pack'),packBox=await pack.boundingBox();assert(packBox);
   const startX=packBox.x+packBox.width/2,startY=packBox.y+packBox.height*.72;
   await page.mouse.move(startX,startY);await page.mouse.down();await page.mouse.move(startX,startY-135,{steps:12});await page.waitForTimeout(180);
-  const held=await page.evaluate(()=>window.labAudio.debug());assert(held.active);assert(held.looping);assert.equal(held.direction,1);assert(held.progress>.25&&held.progress<.8);assert(held.rate>0);assert(held.gain>0);assert(held.frequency>500);
+  const held=await page.evaluate(()=>window.labAudio.debug());assert(held.active);assert.equal(held.looping,false);assert.equal(held.direction,1);assert(held.progress>.25&&held.progress<.8);assert(held.rate>0);assert(held.gain>0);assert(held.frequency>500);
   await page.waitForTimeout(320);const stillHeld=await page.evaluate(()=>window.labAudio.debug());assert(stillHeld.active);assert(Math.abs(stillHeld.progress-held.progress)<.01);
   await page.mouse.up();await page.waitForTimeout(100);const retreating=await page.evaluate(()=>window.labAudio.debug());assert(retreating.active);assert.equal(retreating.direction,-1);assert(retreating.progress<held.progress);
-  await page.waitForFunction(()=>window.phoenixesPackProgress===0&&!window.labAudio.debug().active);const released=await page.evaluate(()=>window.labAudio.debug());assert.equal(released.progress,0);assert.equal(released.direction,0);
+  await page.waitForFunction(()=>window.phoenixesPackProgress===0);const released=await page.evaluate(()=>window.labAudio.debug());assert.equal(released.progress,0);assert.equal(released.direction,0);await page.waitForFunction(()=>!window.labAudio.debug().active);
   await openPanel(page);
   await page.screenshot({path:path.join(output,'desktop-panel.png'),fullPage:true});
 
@@ -77,7 +77,7 @@ async function testDesktop(page){
   assert.deepEqual(after,before);
 
   await panel.locator('[data-bgm-on]').check();await panel.getByRole('button',{name:'暫停',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-status]').textContent.includes('已暫停'));await panel.getByRole('button',{name:'播放／繼續',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-status]').textContent.includes('背景音樂播放中'));await panel.getByRole('button',{name:'暫停',exact:true}).click();
-  await panel.getByRole('button',{name:'顯示／複製設定',exact:true}).click();const exported=await panel.locator('[data-export]').inputValue();assert(exported.includes('377b890b38c4e6610eb1adbe941a7108710f484b'));const preset=JSON.parse(exported).settings;assert.equal(preset.master,100);assert.deepEqual(preset.bgm,{on:true,volume:70,variant:'e'});assert.deepEqual(preset.cues.click,{on:true,volume:20,variant:'b',delay:0,rate:.8});assert.deepEqual(preset.cues.sr,{on:true,volume:15,variant:'b',delay:250,rate:.7});
+  await panel.getByRole('button',{name:'顯示／複製設定',exact:true}).click();const exported=await panel.locator('[data-export]').inputValue();assert(exported.includes('377b890b38c4e6610eb1adbe941a7108710f484b'));const preset=JSON.parse(exported).settings;assert.equal(preset.master,100);assert.deepEqual(preset.bgm,{on:true,volume:100,variant:'h'});assert.deepEqual(preset.cues.charge,{on:true,volume:50,variant:'f',delay:0,rate:1});assert.deepEqual(preset.cues.fly,{on:false,volume:10,variant:'b',delay:0,rate:1.35});assert.deepEqual(preset.cues.sr,{on:true,volume:30,variant:'b',delay:250,rate:.7});
   return {decoded,nMetrics,formalMetrics,productionMatch:{flightHash:await sha(production.flight),styleHash:await sha(production.styles)},formalBrowser:formalReport};
 }
 
@@ -88,8 +88,8 @@ async function testMobile(page){
   await page.screenshot({path:path.join(output,'mobile-panel.png'),fullPage:true});
   await panel.getByRole('button',{name:'關閉',exact:true}).click();const packBox=await page.locator('#pack').boundingBox();assert(packBox);const x=packBox.x+packBox.width/2,y=packBox.y+packBox.height*.72,cdp=await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});for(let i=1;i<=10;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-13.5*i,id:1}]});await page.waitForTimeout(16)}await page.waitForTimeout(180);
-  const held=await page.evaluate(()=>window.labAudio.debug());assert(held.active);assert.equal(held.direction,1);assert(held.progress>.25&&held.progress<.8);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(100);
-  const retreating=await page.evaluate(()=>window.labAudio.debug());assert(retreating.active);assert.equal(retreating.direction,-1);assert(retreating.progress<held.progress);await page.waitForFunction(()=>window.phoenixesPackProgress===0&&!window.labAudio.debug().active);
+  const held=await page.evaluate(()=>window.labAudio.debug());assert(held.active);assert.equal(held.looping,false);assert.equal(held.direction,1);assert(held.progress>.25&&held.progress<.8);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(100);
+  const retreating=await page.evaluate(()=>window.labAudio.debug());assert(retreating.active);assert.equal(retreating.direction,-1);assert(retreating.progress<held.progress);await page.waitForFunction(()=>window.phoenixesPackProgress===0);await page.waitForFunction(()=>!window.labAudio.debug().active);
   return {panel:{x:Math.round(box.x),y:Math.round(box.y),width:Math.round(box.width),height:Math.round(box.height)}};
 }
 
