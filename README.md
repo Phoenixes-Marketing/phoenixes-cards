@@ -2,7 +2,9 @@
 
 非官方二創、公司內部娛樂用途。以封王日常為靈感的抽卡收藏遊戲。
 
-**目前正式完成版：V5.4.5 FINAL COMPLETE（2026-11-28，使用者已驗收）**
+**已驗收完成基準：V5.4.5 FINAL COMPLETE（2026-11-28）**
+
+現行更新：V5.4.6 卡牌檢視雙面展示（待實機驗收），[變更紀錄](docs/INSPECTION-FLIP-V5.4.6.md)。
 
 - [正式遊戲](https://phoenixes-marketing.github.io/phoenixes-cards/)
 - [現行版本／規格／已知問題](docs/PROJECT-STATUS.md) — 接手必讀，優先於所有歷史紀錄。
