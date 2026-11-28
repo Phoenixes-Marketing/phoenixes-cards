@@ -1,5 +1,5 @@
 {
-  "version": "V5.4.2",
+  "version": "V5.4.3",
   "productionBase": {
     "commit": "38f10f07d65b789524034436f13224eb15d68d05",
     "indexBlob": "377b890b38c4e6610eb1adbe941a7108710f484b"
@@ -8,20 +8,139 @@
     "master": 100,
     "muted": false,
     "cues": {
-      "intro": { "on": true, "volume": 40, "variant": "i", "delay": 0, "rate": 0.9 },
-      "click": { "on": true, "volume": 35, "variant": "b", "delay": 0, "rate": 1 },
-      "charge": { "on": true, "volume": 50, "variant": "f", "delay": 0, "rate": 1 },
-      "tear": { "on": true, "volume": 60, "variant": "c", "delay": 0, "rate": 1 },
-      "burst": { "on": true, "volume": 60, "variant": "f", "delay": 0, "rate": 1 },
-      "fly": { "on": false, "volume": 10, "variant": "b", "delay": 0, "rate": 1.35 },
-      "flip": { "on": true, "volume": 35, "variant": "b", "delay": 0, "rate": 1 },
-      "srcharge": { "on": true, "volume": 40, "variant": "c", "delay": 0, "rate": 1 },
-      "sr": { "on": true, "volume": 30, "variant": "b", "delay": 250, "rate": 0.7 },
-      "srfast": { "on": true, "volume": 35, "variant": "d", "delay": 0, "rate": 0.8 },
-      "inspect": { "on": true, "volume": 30, "variant": "b", "delay": 0, "rate": 0.7 },
-      "book": { "on": true, "volume": 30, "variant": "a", "delay": 0, "rate": 0.8 },
-      "next": { "on": true, "volume": 32, "variant": "d", "delay": 0, "rate": 1 }
+      "intro": {
+        "on": true,
+        "volume": 40,
+        "variant": "i",
+        "delay": 0,
+        "rate": 0.9
+      },
+      "click": {
+        "on": true,
+        "volume": 35,
+        "variant": "b",
+        "delay": 0,
+        "rate": 1
+      },
+      "charge": {
+        "on": true,
+        "volume": 50,
+        "variant": "f",
+        "delay": 0,
+        "rate": 1
+      },
+      "tear": {
+        "on": true,
+        "volume": 60,
+        "variant": "c",
+        "delay": 0,
+        "rate": 1
+      },
+      "burst": {
+        "on": true,
+        "volume": 60,
+        "variant": "f",
+        "delay": 0,
+        "rate": 1
+      },
+      "fly": {
+        "on": false,
+        "volume": 10,
+        "variant": "b",
+        "delay": 0,
+        "rate": 1.35
+      },
+      "flip": {
+        "on": true,
+        "volume": 35,
+        "variant": "b",
+        "delay": 0,
+        "rate": 1
+      },
+      "srcharge": {
+        "on": true,
+        "volume": 40,
+        "variant": "c",
+        "delay": 0,
+        "rate": 1
+      },
+      "sr": {
+        "on": true,
+        "volume": 30,
+        "variant": "b",
+        "delay": 250,
+        "rate": 0.7
+      },
+      "srfast": {
+        "on": true,
+        "volume": 35,
+        "variant": "d",
+        "delay": 0,
+        "rate": 0.8
+      },
+      "inspect": {
+        "on": true,
+        "volume": 30,
+        "variant": "b",
+        "delay": 0,
+        "rate": 0.7
+      },
+      "book": {
+        "on": true,
+        "volume": 30,
+        "variant": "a",
+        "delay": 0,
+        "rate": 0.8
+      },
+      "next": {
+        "on": true,
+        "volume": 32,
+        "variant": "d",
+        "delay": 0,
+        "rate": 1
+      }
     },
-    "bgm": { "on": true, "volume": 100, "variant": "h" }
+    "bgm": {
+      "on": true,
+      "volume": 100,
+      "variant": "h"
+    }
+  },
+  "mix": {
+    "mobile": {
+      "headroom": 0.75,
+      "presenceHz": 3600,
+      "presenceDb": -2.2,
+      "shelfHz": 4200,
+      "shelfDb": -3.5,
+      "paperHz": 9000,
+      "clickHz": 6800,
+      "otherHz": 11000,
+      "chargeHz": 8200
+    },
+    "desktop": {
+      "headroom": 0.9,
+      "presenceHz": 3600,
+      "presenceDb": -0.5,
+      "shelfHz": 6500,
+      "shelfDb": -1.5,
+      "paperHz": 11000,
+      "clickHz": 8500,
+      "otherHz": 12500,
+      "chargeHz": 10500
+    },
+    "safety": {
+      "thresholdDb": -2.5,
+      "kneeDb": 3,
+      "ratio": 12,
+      "attackSeconds": 0.003,
+      "releaseSeconds": 0.12,
+      "outputGain": 0.92
+    },
+    "lifecycle": {
+      "fadeOutMs": 60,
+      "suspendDelayMs": 90,
+      "fadeInMs": 90
+    }
   }
 }
