@@ -8,10 +8,11 @@ const preset={
   bgm:{on:true,volume:100,variant:'h'}
 };
 const params=new URLSearchParams(location.search);
-const mode=['A','B','C','D','E','F','G'].includes(params.get('mode'))?params.get('mode'):'A';
+const mode=['A','B','C','D','E','F','G','H'].includes(params.get('mode'))?params.get('mode'):'A';
 const codec=mode==='D'||params.get('codec')==='aac'?'aac':'auto';
 window.iosLabMode={mode,codec};
-const targeted=['E','F','G'].includes(mode),balanced=mode==='F'||mode==='G',overlapControl=mode==='G';
+const lifecycleRefined=mode==='H',targeted=['E','F','G','H'].includes(mode),balanced=mode==='F'||mode==='G'||lifecycleRefined,overlapControl=mode==='G'||lifecycleRefined;
+if(lifecycleRefined)preset.cues.intro.on=false;
 const targetEQ=Object.freeze({charge:{lowpass:4500,frequency:3200,db:-4.5,q:.9,volume:40},tear:{lowpass:5500,frequency:3500,db:-5,q:1,volume:45},burst:{lowpass:6500,frequency:3400,db:-4,q:.9,volume:50}});
 if(balanced)for(const id of Object.keys(targetEQ))preset.cues[id].volume=targetEQ[id].volume;
 if(mode==='D'){window.phoenixesAudio=makeNative();return}
@@ -20,7 +21,8 @@ const mobileMix=matchMedia('(pointer: coarse) and (hover: none)').matches;
 const originalMix=Object.freeze(mobileMix?{profile:'mobile',headroom:.75,presenceHz:3600,presenceDb:-2.2,shelfHz:4200,shelfDb:-3.5,paperHz:9000,clickHz:6800,otherHz:11000,chargeHz:8200}:{profile:'desktop',headroom:.90,presenceHz:3600,presenceDb:-.5,shelfHz:6500,shelfDb:-1.5,paperHz:11000,clickHz:8500,otherHz:12500,chargeHz:10500});
 const mix=mode==='B'?{...originalMix,profile:'soft',presenceHz:3200,presenceDb:-5,shelfHz:3700,shelfDb:-7,paperHz:6500,clickHz:5200,otherHz:7800,chargeHz:6200}:mode==='C'?{...originalMix,profile:'direct'}:originalMix;
 let ctx,master,sfxBus,bgmBus,limiter,outputGate,presence,shelf,openingBus,bgmSource,bgmStarting,chargeAttempt=null,chargeGesture=false,introPlayed=false,introWindow=null,introSource=null,introStarting=null,resumeAttempts=0;
-let backgrounded=document.hidden,gateTarget=backgrounded?0:1,fadeTimer=0,lifecycleEpoch=0;
+let backgrounded=document.hidden,gateTarget=backgrounded||lifecycleRefined?0:1,fadeTimer=0,lifecycleEpoch=0;
+let gestureSeen=false,preloadStarted=false;const rawAudio=new Map();
 const foreground=()=>!backgrounded&&!document.hidden;
 const candidateOrder=list=>codec==='aac'?[list[1]]:list;
 const sfxUrls=id=>candidateOrder([{url:`${base}/sfx/${id}-${preset.cues[id].variant}.ogg?v=${assetVersion}`,format:'ogg'},{url:`${fallback}/sfx/${id}-${preset.cues[id].variant}.m4a?v=${assetVersion}`,format:'m4a'}]);
@@ -34,14 +36,21 @@ function makeContext(){
   shelf=ctx.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=mix.shelfHz;shelf.gain.value=mix.shelfDb;
   // Keep ordinary sounds below the compressor threshold; safety compression is not a true-peak guarantee.
   limiter.threshold.value=-2.5;limiter.knee.value=3;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.12;
-  master.gain.value=preset.muted?0:preset.master/100*mix.headroom;bgmBus.gain.value=preset.bgm.volume/100*.42;outputGate.gain.value=gateTarget*.92;
+  master.gain.value=preset.muted?0:preset.master/100*mix.headroom;bgmBus.gain.value=lifecycleRefined?0:preset.bgm.volume/100*.42;outputGate.gain.value=gateTarget*.92;
   sfxBus.connect(master);bgmBus.connect(master);if(mode==='C'){master.connect(outputGate)}else{master.connect(presence);presence.connect(shelf);shelf.connect(limiter);limiter.connect(outputGate)}outputGate.connect(ctx.destination);
   if(overlapControl){openingBus=ctx.createGain();openingBus.gain.value=1;openingBus.connect(sfxBus)}
-  ctx.addEventListener?.('statechange',()=>{if(ctx.state==='running')onRunning()});return true;
+  ctx.addEventListener?.('statechange',()=>{if(ctx.state==='running')onRunning();else if(lifecycleRefined){gateTarget=0;rampParam(outputGate.gain,0,0)}});return true;
 }
+function readAudio(url){
+  if(!lifecycleRefined)return fetch(url).then(response=>{if(!response.ok)throw new Error(url+' HTTP '+response.status);return response.arrayBuffer()});
+  if(!rawAudio.has(url)){const request=fetch(url).then(response=>{if(!response.ok)throw new Error(url+' HTTP '+response.status);return response.arrayBuffer()}).catch(error=>{rawAudio.delete(url);throw error});rawAudio.set(url,request)}
+  return rawAudio.get(url).then(data=>data.slice(0));
+}
+function selectedAudio(){return [...Object.keys(preset.cues).filter(id=>preset.cues[id].on).map(id=>({key:'sfx:'+id+':'+preset.cues[id].variant,urls:sfxUrls(id)})),{key:'bgm:'+preset.bgm.variant,urls:bgmUrls()}]}
+function preloadSelected(){if(preloadStarted)return;preloadStarted=true;Promise.allSettled(selectedAudio().map(x=>load(x.key,x.urls)))}
 async function load(key,urls){
   if(buffers.has(key))return buffers.get(key);if(loading.has(key))return loading.get(key);
-  const promise=(async()=>{let lastError;for(const candidate of urls){try{const response=await fetch(candidate.url);if(!response.ok)throw new Error(`${candidate.url} HTTP ${response.status}`);const data=await response.arrayBuffer(),buffer=await ctx.decodeAudioData(data);const decoded={buffer,url:candidate.url,format:candidate.format};buffers.set(key,decoded);return decoded}catch(error){lastError=error}}throw lastError||new Error(`${key} audio unavailable`)})().finally(()=>loading.delete(key));
+  const promise=(async()=>{let lastError;for(const candidate of urls){try{const data=await readAudio(candidate.url),buffer=await ctx.decodeAudioData(data);if(lifecycleRefined)rawAudio.delete(candidate.url);const decoded={buffer,url:candidate.url,format:candidate.format};buffers.set(key,decoded);return decoded}catch(error){lastError=error}}throw lastError||new Error(`${key} audio unavailable`)})().finally(()=>loading.delete(key));
   loading.set(key,promise);return promise;
 }
 function remember(type,id,node,extra={}){const item={type,id,startedAt:performance.now(),endedAt:0,...extra};history.push(item);if(history.length>120)history.shift();node.record=item;return item}
@@ -88,19 +97,32 @@ async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true){
 }
 const emit=(id,delay=0,pan=0)=>playCue(id,delay,pan);
 async function playBgm(){
-  if(!preset.bgm.on||bgmSource||!ctx||ctx.state!=='running'||!foreground())return false;if(bgmStarting)return bgmStarting;
-  bgmStarting=(async()=>{try{const decoded=await load(`bgm:${preset.bgm.variant}`,bgmUrls());if(bgmSource||ctx.state!=='running'||!foreground())return false;const {buffer,url,format}=decoded,source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.loopStart=0;source.loopEnd=buffer.duration;source.connect(bgmBus);source.start();bgmSource=source;source.onended=()=>{if(bgmSource===source)bgmSource=null};history.push({type:'bgm',id:preset.bgm.variant,startedAt:performance.now(),loop:true,bufferDuration:buffer.duration,format,url});return true}catch(error){console.warn('Background audio unavailable',error);return false}finally{bgmStarting=null}})();return bgmStarting;
+  if(!preset.bgm.on||(lifecycleRefined&&!gestureSeen)||bgmSource||!ctx||ctx.state!=='running'||!foreground())return false;if(bgmStarting)return bgmStarting;
+  bgmStarting=(async()=>{try{const decoded=await load(`bgm:${preset.bgm.variant}`,bgmUrls());if(bgmSource||ctx.state!=='running'||!foreground())return false;const {buffer,url,format}=decoded,source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.loopStart=0;source.loopEnd=buffer.duration;source.connect(bgmBus);if(lifecycleRefined){const now=ctx.currentTime;bgmBus.gain.cancelScheduledValues(now);bgmBus.gain.setValueAtTime(0,now);bgmBus.gain.linearRampToValueAtTime(preset.bgm.volume/100*.42,now+1.8)}source.start();bgmSource=source;source.onended=()=>{if(bgmSource===source)bgmSource=null};history.push({type:'bgm',id:preset.bgm.variant,startedAt:performance.now(),loop:true,bufferDuration:buffer.duration,format,url});return true}catch(error){console.warn('Background audio unavailable',error);return false}finally{bgmStarting=null}})();return bgmStarting;
 }
 function tryStartIntro(){
-  if(!foreground()||introPlayed||introStarting||!introWindow||!ctx||ctx.state!=='running')return false;if(performance.now()>=introWindow.end){introPlayed=true;introWindow=null;return false}
+  if(lifecycleRefined||!foreground()||introPlayed||introStarting||!introWindow||!ctx||ctx.state!=='running')return false;if(performance.now()>=introWindow.end){introPlayed=true;introWindow=null;return false}
   introStarting=playCue('intro',0,0,()=>introWindow?Math.max(0,performance.now()-introWindow.start):Infinity,false).then(started=>{if(started||!introWindow||performance.now()>=introWindow.end)introPlayed=true;return started}).finally(()=>{introStarting=null});return introStarting;
 }
-function introStart({startedAt=performance.now(),duration=3200}={}){const start=Number.isFinite(startedAt)?startedAt:performance.now();introWindow={start,end:start+Math.max(0,duration)};if(ctx?.state==='running')tryStartIntro();else unlock({timeout:450})}
+function introStart({startedAt=performance.now(),duration=3200}={}){if(lifecycleRefined){introPlayed=true;introWindow=null;return}const start=Number.isFinite(startedAt)?startedAt:performance.now();introWindow={start,end:start+Math.max(0,duration)};if(ctx?.state==='running')tryStartIntro();else unlock({timeout:450})}
 function rampParam(param,target,seconds){const now=ctx.currentTime;if(typeof param.cancelAndHoldAtTime==='function'){try{param.cancelAndHoldAtTime(now)}catch{const value=param.value;param.cancelScheduledValues(now);param.setValueAtTime(value,now)}}else{const value=param.value;param.cancelScheduledValues(now);param.setValueAtTime(value,now)}if(seconds>0)param.linearRampToValueAtTime(target,now+seconds);else param.setValueAtTime(target,now)}
 function fadeStop(node,seconds=.035){if(!node||node.ended)return;try{rampParam(node.gain.gain,0,seconds);node.source.stop(ctx.currentTime+seconds+.005)}catch{}}
 function introEnd(){introWindow=null;introPlayed=true;fadeStop(introSource);introSource=null}
-function onRunning(){if(!foreground())return;if(gateTarget!==1){gateTarget=1;rampParam(outputGate.gain,.92,.09)}playBgm();tryStartIntro()}
+function onRunning(){if(!foreground()||(lifecycleRefined&&!gestureSeen))return;if(gateTarget!==1){gateTarget=1;rampParam(outputGate.gain,.92,lifecycleRefined?.32:.09)}playBgm();tryStartIntro()}
 function setBackground(hidden){
+  if(lifecycleRefined){
+    if(hidden===backgrounded)return;
+    backgrounded=hidden;const epoch=++lifecycleEpoch;clearTimeout(fadeTimer);fadeTimer=0;if(!ctx)return;
+    if(!hidden){if(ctx.state!=='running'){gateTarget=0;rampParam(outputGate.gain,0,0)}unlock({timeout:700});return}
+    gateTarget=0;rampParam(outputGate.gain,0,ctx.state==='running'?.12:0);
+    // Do not explicitly suspend/close the audio device. OS may still interrupt/freeze it.
+    fadeTimer=setTimeout(()=>{fadeTimer=0;if(epoch!==lifecycleEpoch||foreground())return;
+      rampParam(outputGate.gain,0,0);
+      for(const node of active){try{node.source.stop()}catch{}}
+      chargeAttempt=null;chargeGesture=false;
+    },160);
+    return;
+  }
   if(hidden===backgrounded&&(!hidden||fadeTimer))return;
   backgrounded=hidden;const epoch=++lifecycleEpoch;clearTimeout(fadeTimer);fadeTimer=0;if(!ctx)return;
   if(!hidden){unlock({timeout:700});return}
@@ -116,22 +138,25 @@ function setBackground(hidden){
   },90);
 }
 async function unlock({timeout=700}={}){
-  if(!foreground()||!makeContext())return false;if(ctx.state==='running'){onRunning();return true}
+  if(!foreground()||(lifecycleRefined&&!gestureSeen)||!makeContext())return false;if(lifecycleRefined)preloadSelected();if(ctx.state==='running'){onRunning();return true}
   let resume;resumeAttempts++;try{resume=Promise.resolve(ctx.resume())}catch{return false}
   resume.then(()=>{if(ctx.state==='running')onRunning()}).catch(()=>{});
   await Promise.race([resume.catch(()=>false),wait(timeout)]);if(ctx.state==='running'&&foreground()){onRunning();return true}return false;
 }
-function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,targeted:targeted?{mode,settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
+function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,lifecycle:lifecycleRefined?{gestureSeen,contextCreated:!!ctx,fadeInSeconds:1.8,gateTarget,explicitSuspend:false}:null,targeted:targeted?{mode,settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
 
 window.phoenixesAudio={preset,unlock,emit,charge,releaseCharge,introStart,introEnd,debug,replayIntro(){introEnd();introPlayed=false;introStarting=null}};
-const trustedUnlock=event=>{if(event.isTrusted)unlock({timeout:1200})};
+const trustedUnlock=event=>{if(!event.isTrusted)return;if(lifecycleRefined){if(event.type==='pointerdown'&&event.pointerType!=='mouse')return;gestureSeen=true}unlock({timeout:1200})};
 for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,trustedUnlock,{capture:true,passive:true});
 document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.closest('#ios-audio-lab')||button.closest('.slot')||button.id==='pack')return;emit('click')},true);
 document.addEventListener('visibilitychange',()=>setBackground(document.hidden));
 window.addEventListener('pagehide',()=>setBackground(true));
 window.addEventListener('pageshow',()=>{if(backgrounded!==document.hidden)setBackground(document.hidden);else if(foreground())unlock({timeout:700})});
 
-if(makeContext()){
+if(lifecycleRefined){
+  // Download only, not decode or start any audio device before a trusted user gesture.
+  Promise.allSettled(selectedAudio().map(x=>readAudio(x.urls[0].url)));
+}else if(makeContext()){
   const selected=Object.keys(preset.cues).filter(id=>preset.cues[id].on).map(id=>load(`sfx:${id}:${preset.cues[id].variant}`,sfxUrls(id)));selected.push(load(`bgm:${preset.bgm.variant}`,bgmUrls()));Promise.allSettled(selected);
   if(window.phoenixesIntroAudioWindow)introStart(window.phoenixesIntroAudioWindow);else unlock({timeout:450});
 }
