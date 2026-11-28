@@ -298,3 +298,9 @@
 - 正式音量 master 90、BGM 100、click 35、charge 40、tear 45、burst 50、flip 30、srcharge 40、sr 30、srfast 30、inspect 30、book 30、next 25；intro/fly 關閉。所有素材、variant、播放速度及延遲不變。手機沿用 H 局部 EQ 與開包重疊控制，桌面沿用 V5.4.3 EQ/訊號路徑，兩者皆採核准音量及 H 生命週期。裝置選擇以 coarse pointer/no-hover 判斷，非實際揚聲器偵測。
 - 首次可信使用者操作後才建立 AudioContext，前置只下載音檔；BGM 1.8s 漸入，輸出閘門離開 120ms 淡出、回到 320ms 淡入；不主動 suspend/close，OS 仍可能強制中斷或導致爆音，背景靜音循環也可能略耗電。保留原本 3200ms 開場與不略過設定、卡面動畫、收藏鍵、OG、manifest 與圖示。僅頁尾版本字串、字型子集及 audio.js cache key 更新；A–H 測試頁不變。
 - 回復點 main db889294584e2cd6cd45980c28e4486a26acd4d6（正式 V5.4.3、A–H 測試頁皆在），V5.4.3 分支仍保留。程式語法與模擬測試不代表真實瀏覽器或實機驗收；實體 iPhone/Android、桌面聆聽及完整 Playwright 回歸仍待確認。舊測試腳本已更新預期，不宣稱已執行。
+
+
+## V5.4.5｜開包舊色帶移除、檢視外框漸入與音量微調（2026-11-28）
+- 使用者明確授權直接修正正式站。V5.4.4 回復點 5eb7dc499d1ce947f5601ce323233c481d1b9478。查到仍存在兩個 pack-band purple/amber DOM、charge/tear 動畫及舊 Canvas fallback 金紫曲線；移除色帶 DOM/CSS，停用曲線備援及 WebGL 煙霧未就緒時誤用爆發 shader 的分支。保留 pack-energy 的定位盒、既有光暈/煙霧/爆發光線/粒子及背景。WebGL 不可用時只保留原有其他效果，不復活舊色帶。
+- 卡牌檢視外框的 aura-ready 與操作 readiness 分離：一般檢視進場即建立初始透明樣式後觸發，延遲 160ms 後以 1.2s 漸亮（先前等 600ms 進場完成，再以銀框 650ms/火焰 850ms 漸入）；手動 SR 揭曉在翻開時觸發同樣漸亮，不提前露出背面。維持原有 600ms 進場/450ms 離場、縮放及卡面種類/框樣式，reduced-motion 不加延遲。手牌外框不改。數值為本次試調，待使用者實機驗收。
+- next 25→15、BGM 100→110（依百分點解讀，總音量 90 不變；BGM 原增益 0.42→0.462），其他 preset、H EQ/重疊、首次點擊 1.8s BGM fade、音檔及背景生命週期均不變。audio.js 和 preset.json 一致。只更新正式頁及測試版本預期，音訊診斷頁 A–H 保持原始比較設定。語法及靜態驗證通過；未實際瀏覽器渲染/聆聽，待驗收。

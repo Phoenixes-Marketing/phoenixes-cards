@@ -1,5 +1,5 @@
 {
-  "version": "V5.4.4",
+  "version": "V5.4.5",
   "productionBase": {
     "commit": "38f10f07d65b789524034436f13224eb15d68d05",
     "indexBlob": "377b890b38c4e6610eb1adbe941a7108710f484b"
@@ -94,7 +94,7 @@
       },
       "next": {
         "on": true,
-        "volume": 25,
+        "volume": 15,
         "variant": "d",
         "delay": 0,
         "rate": 1
@@ -102,7 +102,7 @@
     },
     "bgm": {
       "on": true,
-      "volume": 100,
+      "volume": 110,
       "variant": "h"
     }
   },

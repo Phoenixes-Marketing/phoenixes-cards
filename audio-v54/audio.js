@@ -90,7 +90,7 @@ const preset={
     },
     "next": {
       "on": true,
-      "volume": 25,
+      "volume": 15,
       "variant": "d",
       "delay": 0,
       "rate": 1
@@ -98,7 +98,7 @@ const preset={
   },
   "bgm": {
     "on": true,
-    "volume": 100,
+    "volume": 110,
     "variant": "h"
   }
 };
