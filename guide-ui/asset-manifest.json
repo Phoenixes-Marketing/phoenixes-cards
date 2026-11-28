@@ -1,0 +1,198 @@
+{
+  "hero/guide-hero-bg.webp": {
+    "width": 1672,
+    "height": 941,
+    "alpha": false,
+    "usage": "Title-free hero artwork; fictional duelists"
+  },
+  "headers/ui-header-chapter.webp": {
+    "width": 1500,
+    "height": 419,
+    "alpha": true,
+    "usage": "Chapter title"
+  },
+  "headers/ui-header-section.webp": {
+    "width": 1500,
+    "height": 276,
+    "alpha": true,
+    "usage": "Section title"
+  },
+  "boxes/box-info.webp": {
+    "width": 1500,
+    "height": 493,
+    "alpha": true,
+    "usage": "Wide info panel, fixed ratio; use CSS for long text"
+  },
+  "boxes/box-stat.webp": {
+    "width": 800,
+    "height": 542,
+    "alpha": true,
+    "usage": "Stat tile with top icon medallion"
+  },
+  "status/ui-phase-current.webp": {
+    "width": 960,
+    "height": 287,
+    "alpha": true,
+    "usage": "Current phase"
+  },
+  "buttons/btn-primary.webp": {
+    "width": 900,
+    "height": 262,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-primary-hover.webp": {
+    "width": 900,
+    "height": 262,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-primary-active.webp": {
+    "width": 900,
+    "height": 262,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-primary-disabled.webp": {
+    "width": 900,
+    "height": 262,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-secondary.webp": {
+    "width": 900,
+    "height": 220,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-secondary-hover.webp": {
+    "width": 900,
+    "height": 220,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-secondary-active.webp": {
+    "width": 900,
+    "height": 220,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "buttons/btn-secondary-disabled.webp": {
+    "width": 900,
+    "height": 220,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "tabs/tab-default.webp": {
+    "width": 900,
+    "height": 188,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "tabs/tab-hover.webp": {
+    "width": 900,
+    "height": 188,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "tabs/tab-active.webp": {
+    "width": 900,
+    "height": 188,
+    "alpha": true,
+    "usage": "Same geometry across states"
+  },
+  "status/ui-lp.webp": {
+    "width": 700,
+    "height": 209,
+    "alpha": true,
+    "usage": "LP numeric plaque; label/value rendered in HTML"
+  },
+  "status/ui-atk.webp": {
+    "width": 700,
+    "height": 209,
+    "alpha": true,
+    "usage": "ATK numeric plaque; label/value rendered in HTML"
+  },
+  "status/ui-def.webp": {
+    "width": 700,
+    "height": 209,
+    "alpha": true,
+    "usage": "DEF numeric plaque; label/value rendered in HTML"
+  },
+  "boxes/box-tip.webp": {
+    "width": 1200,
+    "height": 395,
+    "alpha": true,
+    "usage": "Info panel variant; semantic accent handled in HTML/CSS"
+  },
+  "boxes/box-warning.webp": {
+    "width": 1200,
+    "height": 395,
+    "alpha": true,
+    "usage": "Info panel variant; semantic accent handled in HTML/CSS"
+  },
+  "icons/icon-guide.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-deck.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-hand.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-colleague.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-battle.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-defense.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-spell.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-trap.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-info.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "icons/icon-settings.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "effects/divider-gold.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "status/phase-step-default.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "status/phase-step-active.svg": {
+    "format": "SVG",
+    "usage": "Scalable vector decoration or icon"
+  },
+  "field/field-final.webp": {
+    "usage": "Previously approved field asset; copied unchanged"
+  },
+  "field/field-background.webp": {
+    "usage": "Previously approved field asset; copied unchanged"
+  },
+  "field/field-layout.json": {
+    "usage": "Previously approved field asset; copied unchanged"
+  },
+  "field/field-overlay.png": {
+    "usage": "Previously approved field asset; copied unchanged"
+  }
+}
