@@ -1,6 +1,6 @@
 # 專案結構、維護與發布指南
 
-適用基準：V5.4.6 FINAL COMPLETE。先讀 [PROJECT-STATUS.md](PROJECT-STATUS.md)。
+適用基準：V6.0.20 FINAL COMPLETE。先讀 [PROJECT-STATUS.md](PROJECT-STATUS.md) 與 [V6.0.20 最終交接](HANDOFF-V6.0.20-FINAL.md)。歷史測試與遊戲核心仍承接 V5.4.6；本文件舊測試預期須先核對。
 
 ## 1. Repository 地圖
 
@@ -9,6 +9,7 @@
 | 路徑 | 分類 | 用途／維護規則 |
 | --- | --- | --- |
 | `index.html` | 正式 | 全部遊戲流程、視覺、互動及音訊事件。 |
+| `guide.html`、`guide-ui/`、`phoenixes-hero-v3/` | 正式 | 遊玩指南及共用資產；目前指南規格見 V6.0.20 交接。 |
 | `audio-v54/audio.js`, `preset.json`, `fallback/` | 正式 | H 音訊引擎、定案參數、AAC 相容備援。 |
 | `audio-lab-b3/sfx/`, `bgm/` | **正式共用資產** | OGG 正式播放來源及候選素材，勿移動／刪除。 |
 | `cards/`, `card-preview/` | 正式 | 卡牌原始圖及預覽圖；ID 對應、非同步解碼不得破壞。 |
@@ -36,7 +37,9 @@
 | 分支 | 角色 |
 | --- | --- |
 | `main` | 正式 Pages 來源；僅發布已確認修改。 |
-| `baseline/v5.4.6-final-complete` | 最新已驗收完整快照 `bcae55b2e0a5791105fb8c66a5511fa2d8a49379`，不得移動。 |
+| `baseline/v6.0.20-final-complete` | 使用者指定最佳完整版 `b3db20cd0e4797efdda2280231a97ffd81df339c`，不得移動；最新視覺與部署待驗證。 |
+| `baseline/v6.0-final` | 原始指南整合快照 `9380017fa95fcc6fe1832ab43b5a41eb9e883086`，不得移動。 |
+| `baseline/v5.4.6-final-complete` | 先前已驗收完整快照 `bcae55b2e0a5791105fb8c66a5511fa2d8a49379`，不得移動。 |
 | `baseline/v5.4.5-final-complete` | 上一階段已驗收快照 `d6eb243896d906206da5eacd8d8195666a821294`，不得移動。 |
 | `baseline/v5.3.3-final-complete`, `baseline/v5.3.3-final`, `baseline/v5.2.5-final`, `baseline/v5.2.2-final`, `baseline/v5.0.14-final` | 歷史視覺與互動基準。 |
 | `baseline/v4.0.14-final-ui`, `baseline/v3.11.18-final-opening` 等更早 baseline | 歷史 UI／開包及特效母版。 |
