@@ -5,32 +5,11 @@
     "alpha": false,
     "usage": "Title-free hero artwork; fictional duelists"
   },
-  "strategy/royal-duel.webp": {
-    "usage": "Draft 04.2 queen effect strategy splash art"
-  },
-  "strategy/change-of-control.webp": {
-    "usage": "Draft 04.2 change-of-control combo splash art"
-  },
-  "strategy/hidden-trap.webp": {
-    "usage": "Draft 04.2 hidden trap strategy splash art"
-  },
   "headers/ui-header-chapter.webp": {
     "width": 1500,
     "height": 419,
     "alpha": true,
     "usage": "Chapter title"
-  },
-  "headers/ui-header-section.webp": {
-    "width": 1500,
-    "height": 276,
-    "alpha": true,
-    "usage": "Section title"
-  },
-  "boxes/box-info.webp": {
-    "width": 1500,
-    "height": 493,
-    "alpha": true,
-    "usage": "Wide info panel, fixed ratio; use CSS for long text"
   },
   "boxes/box-stat.webp": {
     "width": 800,
@@ -74,24 +53,6 @@
     "alpha": true,
     "usage": "Same geometry across states"
   },
-  "buttons/btn-secondary-hover.webp": {
-    "width": 900,
-    "height": 220,
-    "alpha": true,
-    "usage": "Same geometry across states"
-  },
-  "buttons/btn-secondary-active.webp": {
-    "width": 900,
-    "height": 220,
-    "alpha": true,
-    "usage": "Same geometry across states"
-  },
-  "buttons/btn-secondary-disabled.webp": {
-    "width": 900,
-    "height": 220,
-    "alpha": true,
-    "usage": "Same geometry across states"
-  },
   "tabs/tab-default.webp": {
     "width": 900,
     "height": 188,
@@ -128,58 +89,6 @@
     "alpha": true,
     "usage": "DEF numeric plaque; label/value rendered in HTML"
   },
-  "boxes/box-tip.webp": {
-    "width": 1200,
-    "height": 395,
-    "alpha": true,
-    "usage": "Info panel variant; semantic accent handled in HTML/CSS"
-  },
-  "boxes/box-warning.webp": {
-    "width": 1200,
-    "height": 395,
-    "alpha": true,
-    "usage": "Info panel variant; semantic accent handled in HTML/CSS"
-  },
-  "icons/icon-guide.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-deck.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-hand.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-colleague.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-battle.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-defense.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-spell.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-trap.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-info.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
-  "icons/icon-settings.svg": {
-    "format": "SVG",
-    "usage": "Scalable vector decoration or icon"
-  },
   "effects/divider-gold.svg": {
     "format": "SVG",
     "usage": "Scalable vector decoration or icon"
@@ -191,17 +100,5 @@
   "status/phase-step-active.svg": {
     "format": "SVG",
     "usage": "Scalable vector decoration or icon"
-  },
-  "field/field-final.webp": {
-    "usage": "Previously approved field asset; copied unchanged"
-  },
-  "field/field-background.webp": {
-    "usage": "Previously approved field asset; copied unchanged"
-  },
-  "field/field-layout.json": {
-    "usage": "Previously approved field asset; copied unchanged"
-  },
-  "field/field-overlay.png": {
-    "usage": "Previously approved field asset; copied unchanged"
   }
 }

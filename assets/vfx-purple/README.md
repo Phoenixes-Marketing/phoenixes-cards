@@ -1,1 +1,0 @@
-Phoenixes Purple VFX Assets

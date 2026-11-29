@@ -3,7 +3,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
-const url = process.env.PHOENIXES_URL || 'http://127.0.0.1:8410/';
+const url = process.env.PHOENIXES_URL || 'http://127.0.0.1:8394/';
+const expectedVersion = process.env.PHOENIXES_VERSION || 'V6.0.30';
 const output = path.resolve(process.env.PHOENIXES_QA_DIR || 'qa-v6-release');
 const executablePath = process.env.CHROMIUM_PATH;
 const profiles = [
@@ -68,7 +69,7 @@ async function runProfile(browser, name, profile) {
   });
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForFunction(() => window.phoenixesIntroDone === true);
-  assert.equal(await page.locator('.footer-version').innerText(), 'V6.0');
+  assert.equal(await page.locator('.footer-version').innerText(), expectedVersion);
 
   const header = await page.evaluate(() => {
     const box = selector => {
@@ -101,7 +102,7 @@ async function runProfile(browser, name, profile) {
 
   const guide = await inspectGuide(frame);
   assert.equal(guide.title, '遊玩指南 — PHOENIXES V6.0');
-  assert.equal(guide.footer, 'PHOENIXES · INTERNAL EDITION · V6.0 GUIDE');
+  assert(guide.footer?.includes(expectedVersion), 'Guide footer version mismatch');
   assert.equal(guide.horizontalOverflow, 0);
   assert.deepEqual(guide.brokenImages, []);
   assert(guide.fieldGap < 32 && guide.fieldGap > -60, `Unexpected battlefield heading gap: ${guide.fieldGap}`);

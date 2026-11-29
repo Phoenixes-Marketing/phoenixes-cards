@@ -1,0 +1,987 @@
+{
+  "version": "V6.0.30",
+  "preCleanupCommit": "2bb6764710f398e8e9484b6b70bc8ae8c822e697",
+  "policy": "Includes direct references and conservative dynamic groups. Hashes are Git blob SHA-1, not file SHA-256. Update inventory when production files change.",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "assets/pack-v39/burst.webp",
+      "bytes": 20244,
+      "gitBlob": "633337dd91b89f45cc0e0c36b9083c39a08401fe"
+    },
+    {
+      "path": "assets/pack-v39/energy-gold.webp",
+      "bytes": 40266,
+      "gitBlob": "66e24934d40704c1b7260305f6c58cdf1319003f"
+    },
+    {
+      "path": "assets/pack-v39/energy-purple.webp",
+      "bytes": 41394,
+      "gitBlob": "1527e24ac0c8f5e41c4ca4cc38fdb5c4ed98a380"
+    },
+    {
+      "path": "assets/pack-v39/foil-bump.webp",
+      "bytes": 269912,
+      "gitBlob": "25ee7992cf6760852328e62ff375d2c517c5353a"
+    },
+    {
+      "path": "assets/pack-v39/foil-mask.webp",
+      "bytes": 217936,
+      "gitBlob": "7eb4b2748738893deaa07cae677f77742679db7a"
+    },
+    {
+      "path": "assets/pack-v39/inner-foil.webp",
+      "bytes": 85852,
+      "gitBlob": "38014627b726293ac93acfe1fcdefd2154905299"
+    },
+    {
+      "path": "assets/pack-v39/pack-back.webp",
+      "bytes": 622490,
+      "gitBlob": "43fb5c84d9be19ef115ff46737ecb5957a42c002"
+    },
+    {
+      "path": "assets/pack-v39/pack-front.webp",
+      "bytes": 650412,
+      "gitBlob": "19eb2211d8f249fee6eeaa11a342cce93431790a"
+    },
+    {
+      "path": "assets/pack-v39/pack-open-body.webp",
+      "bytes": 563134,
+      "gitBlob": "cc0f1a94c59a880460e10acbc1aa45ffb67e8142"
+    },
+    {
+      "path": "assets/pack-v39/particles.webp",
+      "bytes": 6700,
+      "gitBlob": "5e5b50c42f106d570a2504712169bb74223a230b"
+    },
+    {
+      "path": "assets/pack-v39/rays.webp",
+      "bytes": 21924,
+      "gitBlob": "769986c0febe3af4943c230f6ccd8040387cb679"
+    },
+    {
+      "path": "assets/pack-v39/tear-left.webp",
+      "bytes": 45966,
+      "gitBlob": "6b1f928dbbba953a3b16f28d9393da5107aeaa22"
+    },
+    {
+      "path": "assets/pack-v39/tear-right.webp",
+      "bytes": 46388,
+      "gitBlob": "faf619f19a91bf5ac3cf54f9287890422de3ed2e"
+    },
+    {
+      "path": "assets/ui-v4/backgrounds/collection-temple.webp",
+      "bytes": 1748204,
+      "gitBlob": "28133bba411a25fa0697062cbc1bc349580692b4"
+    },
+    {
+      "path": "assets/ui-v4/buttons/hero-glass-clean-v14.webp",
+      "bytes": 1622930,
+      "gitBlob": "e478710d934dfa99f7cb24a96f4e8d9c03400a9e"
+    },
+    {
+      "path": "assets/ui-v4/buttons/long-dark.webp",
+      "bytes": 38722,
+      "gitBlob": "0dbafab4d4bc791ef8f5443fa2cbc6f2da87d53c"
+    },
+    {
+      "path": "assets/ui/apple-touch-icon-180.png",
+      "bytes": 22302,
+      "gitBlob": "027afa5ff15115e5d4ca9e13d37d612930901200"
+    },
+    {
+      "path": "assets/ui/icon-192.png",
+      "bytes": 25414,
+      "gitBlob": "fd51c304eb00bd1d27d53c4a66d42a49631c34e6"
+    },
+    {
+      "path": "assets/ui/icon-512.png",
+      "bytes": 147280,
+      "gitBlob": "b4425f413fd4a2b903b9c2ce73b244218d5f37dd"
+    },
+    {
+      "path": "assets/ui/icon-maskable-512.png",
+      "bytes": 87082,
+      "gitBlob": "5e336e83ac707611f0232bbcdba46e41f56b2be3"
+    },
+    {
+      "path": "assets/ui/og-cover-v2.jpg",
+      "bytes": 446314,
+      "gitBlob": "2837b481338c2c06a16ce14b9193a653da5613df"
+    },
+    {
+      "path": "assets/ui/phoenixes-favicon-v1.svg",
+      "bytes": 40646,
+      "gitBlob": "5f56b6a60ea3dd2697de58d883a51be7900d0ce5"
+    },
+    {
+      "path": "assets/ui/phoenixes-logo.webp",
+      "bytes": 30268,
+      "gitBlob": "a2a4a4217dedad189bec6fc934b463b9eb4b14c6"
+    },
+    {
+      "path": "assets/ui/sr-flame-v3.webp",
+      "bytes": 134796,
+      "gitBlob": "51fe1d3c4a791e1155c78d8bd8ce6d30fd201d5e"
+    },
+    {
+      "path": "assets/vfx-purple/background.webp",
+      "bytes": 170592,
+      "gitBlob": "d16da55948f84f34c79b8d3d415125c8e45e2124"
+    },
+    {
+      "path": "assets/vfx-purple/flare.webp",
+      "bytes": 10906,
+      "gitBlob": "f4e471aaf2ab3a4c9a755ac6acf3b5810e791696"
+    },
+    {
+      "path": "assets/vfx-purple/flow-a.webp",
+      "bytes": 109748,
+      "gitBlob": "ef65b5e6501bb4e97f300fb1336cdf24b8ccd0f0"
+    },
+    {
+      "path": "assets/vfx-purple/flow-b.webp",
+      "bytes": 100484,
+      "gitBlob": "675a8e40bd04dc4c440665c3595414d7185df2cb"
+    },
+    {
+      "path": "assets/vfx-purple/flow-c.webp",
+      "bytes": 112002,
+      "gitBlob": "9be07650f3e6d4db58fbcbcadb2b7d70da8080a0"
+    },
+    {
+      "path": "assets/vfx-purple/mist.webp",
+      "bytes": 116288,
+      "gitBlob": "3fc5e32d07a77652f5c8e0daa8c49a19b601523f"
+    },
+    {
+      "path": "assets/vfx-purple/particles.webp",
+      "bytes": 41554,
+      "gitBlob": "db209bc479fe12e58e5a297bb6c61809c31da2b6"
+    },
+    {
+      "path": "audio-lab-b3/bgm/bgm-h.ogg",
+      "bytes": 1424034,
+      "gitBlob": "3206e737008e779646daec530369644d3b802404"
+    },
+    {
+      "path": "audio-lab-b3/sfx/book-a.ogg",
+      "bytes": 10682,
+      "gitBlob": "441d714f925b04e8299184815163b9186ab3217c"
+    },
+    {
+      "path": "audio-lab-b3/sfx/burst-f.ogg",
+      "bytes": 56855,
+      "gitBlob": "54d9aab0d0af9b1ef48f9d229785978a08363ffc"
+    },
+    {
+      "path": "audio-lab-b3/sfx/charge-f.ogg",
+      "bytes": 48165,
+      "gitBlob": "12c0c5282ee097e77fed3d26348bedcaca426ef1"
+    },
+    {
+      "path": "audio-lab-b3/sfx/click-b.ogg",
+      "bytes": 5054,
+      "gitBlob": "0a58d5e4720bc983a0f3a5e9b2206554ba26deaf"
+    },
+    {
+      "path": "audio-lab-b3/sfx/flip-b.ogg",
+      "bytes": 12935,
+      "gitBlob": "6d22d3cefa06bbf6f811dc23a7482dcd70432c8f"
+    },
+    {
+      "path": "audio-lab-b3/sfx/fly-b.ogg",
+      "bytes": 8436,
+      "gitBlob": "13e9e1a61c7167f01596ea4ee4214edbd98e0e9d"
+    },
+    {
+      "path": "audio-lab-b3/sfx/inspect-b.ogg",
+      "bytes": 16915,
+      "gitBlob": "5ce7a203b5754fc48f947931a95fd53c2c8c4ae6"
+    },
+    {
+      "path": "audio-lab-b3/sfx/intro-i.ogg",
+      "bytes": 72058,
+      "gitBlob": "33c77bfd76efc8db09bfad77b32fddf8a2d31581"
+    },
+    {
+      "path": "audio-lab-b3/sfx/next-d.ogg",
+      "bytes": 17015,
+      "gitBlob": "8668f187a4a39c2e05d3b20941de86d4b03d2156"
+    },
+    {
+      "path": "audio-lab-b3/sfx/sr-b.ogg",
+      "bytes": 9287,
+      "gitBlob": "a1ed457bd39b7815edb45f5c9b74d221dcb51e04"
+    },
+    {
+      "path": "audio-lab-b3/sfx/srcharge-c.ogg",
+      "bytes": 80220,
+      "gitBlob": "f93fcfa77bef983b930d9f7ece622ef698e3750d"
+    },
+    {
+      "path": "audio-lab-b3/sfx/srfast-d.ogg",
+      "bytes": 21444,
+      "gitBlob": "277cfa6bb9bc7d83e9c2f3efee4617a28be5c127"
+    },
+    {
+      "path": "audio-lab-b3/sfx/tear-c.ogg",
+      "bytes": 21533,
+      "gitBlob": "5113f117aa490badb5045f34a900cab497e5f2bd"
+    },
+    {
+      "path": "audio-v54/audio.js",
+      "bytes": 19300,
+      "gitBlob": "ca3f025d657908810a946569ab9c44df46fbb232"
+    },
+    {
+      "path": "audio-v54/fallback/bgm/bgm-h.m4a",
+      "bytes": 2052094,
+      "gitBlob": "d4563a63fdd1812caa97e23f4bb8623eb800128a"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/book-a.m4a",
+      "bytes": 7078,
+      "gitBlob": "fd98cfa94da53c60307fff43e4aca67f9f4ea7e0"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/burst-f.m4a",
+      "bytes": 61433,
+      "gitBlob": "8dc75a95990fb5ecc4bbadaac28440913183e374"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/charge-f.m4a",
+      "bytes": 57924,
+      "gitBlob": "16f725f0b9c5973ac4b4ec9b42e89fe3021538f9"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/click-b.m4a",
+      "bytes": 2361,
+      "gitBlob": "2c8788200bf3cdc903ed94cb242d263ed5222f39"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/flip-b.m4a",
+      "bytes": 13833,
+      "gitBlob": "c52a44fac66676b33055f44cabf80dab8530293f"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/inspect-b.m4a",
+      "bytes": 20905,
+      "gitBlob": "e6721a80c7242b7d9426c2c039effa5355fe16c7"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/intro-i.m4a",
+      "bytes": 90366,
+      "gitBlob": "c1a7a92fc6421e918c26531a739a6afca8acf3a0"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/next-d.m4a",
+      "bytes": 22313,
+      "gitBlob": "0cfef11c13c45e6a015a21a747329dec1b9a708d"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/sr-b.m4a",
+      "bytes": 15928,
+      "gitBlob": "24057ff11cd5c99a9f987bde4b7899a7900b1b56"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/srcharge-c.m4a",
+      "bytes": 82390,
+      "gitBlob": "b56a25884e6891c5c3ae6a72b32d8853fdb1d58b"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/srfast-d.m4a",
+      "bytes": 11127,
+      "gitBlob": "9ff631b2bc93cf8da3ca011be2a797e69b93ea3d"
+    },
+    {
+      "path": "audio-v54/fallback/sfx/tear-c.m4a",
+      "bytes": 25855,
+      "gitBlob": "4feee387a4edb36510a3b4a3788d29d556c12b3c"
+    },
+    {
+      "path": "audio-v54/preset.json",
+      "bytes": 3597,
+      "gitBlob": "43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3"
+    },
+    {
+      "path": "card-combination.webp",
+      "bytes": 99090,
+      "gitBlob": "883ab8d66061bc973968d98ec80e3441122bcd28"
+    },
+    {
+      "path": "card-preview/00.webp",
+      "bytes": 76786,
+      "gitBlob": "6c118a998d836838882fdf87ee682b1400ea8310"
+    },
+    {
+      "path": "card-preview/01.webp",
+      "bytes": 51712,
+      "gitBlob": "e8a781d0572b164fe1030b4cb6f8618f8720a4e2"
+    },
+    {
+      "path": "card-preview/02.webp",
+      "bytes": 38206,
+      "gitBlob": "74942df661229c18da4e66f6ee5c8897c4e57d92"
+    },
+    {
+      "path": "card-preview/03.webp",
+      "bytes": 55700,
+      "gitBlob": "f4035e6855668e69e47f542197e81e3943b30b8d"
+    },
+    {
+      "path": "card-preview/04.webp",
+      "bytes": 42052,
+      "gitBlob": "5819001fd8c7227d5a6a66ec13b1acebf92aa8fa"
+    },
+    {
+      "path": "card-preview/05.webp",
+      "bytes": 44956,
+      "gitBlob": "c9a585495950814cac552f340f0533e24b9b831d"
+    },
+    {
+      "path": "card-preview/06.webp",
+      "bytes": 37396,
+      "gitBlob": "003816e505afbc23d5777c0e8ced9602c910fd54"
+    },
+    {
+      "path": "card-preview/07.webp",
+      "bytes": 57228,
+      "gitBlob": "e96b0f840c15e01c8ac572b9b1dc4b052e4d2b8a"
+    },
+    {
+      "path": "card-preview/08.webp",
+      "bytes": 46774,
+      "gitBlob": "f44f1150fe8639cc3fb0ad4b9b7bee9c5a27a893"
+    },
+    {
+      "path": "card-preview/09.webp",
+      "bytes": 46670,
+      "gitBlob": "b2e200e3bde2c7a6175bb2a80b8b37f7341d0e47"
+    },
+    {
+      "path": "card-preview/10.webp",
+      "bytes": 50774,
+      "gitBlob": "345a22f5efdca7258e197c4353120a7320b4d9ea"
+    },
+    {
+      "path": "card-preview/11.webp",
+      "bytes": 35342,
+      "gitBlob": "40a7ac494829a31c7c0b1bc59f60dcb1614d6c00"
+    },
+    {
+      "path": "card-preview/12.webp",
+      "bytes": 49736,
+      "gitBlob": "d26a3f69ed5f40ee83864fa61fb02cf3968e7b21"
+    },
+    {
+      "path": "card-preview/13.webp",
+      "bytes": 49742,
+      "gitBlob": "2bee72418b0396d96c3374c2c51261b0e4046c32"
+    },
+    {
+      "path": "card-preview/14.webp",
+      "bytes": 49736,
+      "gitBlob": "d26a3f69ed5f40ee83864fa61fb02cf3968e7b21"
+    },
+    {
+      "path": "card-preview/15.webp",
+      "bytes": 41778,
+      "gitBlob": "c4ed6477306cde00cb4e3e2005e6e126e2bbb190"
+    },
+    {
+      "path": "card-preview/16.webp",
+      "bytes": 58376,
+      "gitBlob": "406439e2d351e747a2f1fdf945233f07ea742ca7"
+    },
+    {
+      "path": "card-preview/17.webp",
+      "bytes": 40538,
+      "gitBlob": "0f579f1cb48486b1c5c480fc42635e7d5d10fa67"
+    },
+    {
+      "path": "card-preview/18.webp",
+      "bytes": 50412,
+      "gitBlob": "1b176deed98b22b3e603e52b075c8d16d84756f8"
+    },
+    {
+      "path": "card-preview/19.webp",
+      "bytes": 56050,
+      "gitBlob": "6fe4123ea205c7392ceb4dae2b52aa70dd15df2e"
+    },
+    {
+      "path": "card-preview/20.webp",
+      "bytes": 51846,
+      "gitBlob": "1fc285a7df76af90a50c4e4da82f0cdf768be022"
+    },
+    {
+      "path": "card-preview/21.webp",
+      "bytes": 40088,
+      "gitBlob": "dec1dba495bcc33dbd2ae2372e9208c5c7b369cd"
+    },
+    {
+      "path": "card-preview/22.webp",
+      "bytes": 38002,
+      "gitBlob": "21c6f8dd98056b43f486f116f69a6c32c24dcbf0"
+    },
+    {
+      "path": "card-preview/23.webp",
+      "bytes": 33802,
+      "gitBlob": "167c5c9ffd75959ce9bc9e911887ced3085591f5"
+    },
+    {
+      "path": "card-preview/24.webp",
+      "bytes": 47098,
+      "gitBlob": "7a4646c65a0b611c79e4ea5fbe0f60cccbd872e5"
+    },
+    {
+      "path": "card-preview/25.webp",
+      "bytes": 49696,
+      "gitBlob": "a3ea828cb47b4035438b19ecacae66262276338a"
+    },
+    {
+      "path": "card-preview/26.webp",
+      "bytes": 44072,
+      "gitBlob": "0eba03ea5d28e4188d9176cb2b73d16cc689d156"
+    },
+    {
+      "path": "card-preview/27.webp",
+      "bytes": 54470,
+      "gitBlob": "5061ffd87f025a250bfa0a40e28a0c0e315fbf07"
+    },
+    {
+      "path": "card-preview/28.webp",
+      "bytes": 47848,
+      "gitBlob": "7fd97611ef0b1b9f70332abf1c37180b56f6eb51"
+    },
+    {
+      "path": "card-preview/29.webp",
+      "bytes": 53508,
+      "gitBlob": "ac1c708b7b2a3859ffcbbbf4d78feb847046b7da"
+    },
+    {
+      "path": "card-preview/30.webp",
+      "bytes": 46058,
+      "gitBlob": "fd3c2282f8cd6f17d00b6ced74f9b91b205d80fc"
+    },
+    {
+      "path": "card-preview/31.webp",
+      "bytes": 49058,
+      "gitBlob": "3242948212c61d7b9e4d55ebd63687ab89fe73ed"
+    },
+    {
+      "path": "card-preview/32.webp",
+      "bytes": 56346,
+      "gitBlob": "9cd2331e6a3768a14f76ff3e1662b17ce26b517a"
+    },
+    {
+      "path": "card-preview/33.webp",
+      "bytes": 54128,
+      "gitBlob": "6d251f97665adc2c7798a65d10c484c43d830baf"
+    },
+    {
+      "path": "card-preview/34.webp",
+      "bytes": 43428,
+      "gitBlob": "83f5ee43d8f536d5c239d0c19918ac1860d70eaa"
+    },
+    {
+      "path": "card-preview/35.webp",
+      "bytes": 49030,
+      "gitBlob": "f9b68a87ab82027b4b4e446b3633b75f8ca4e6c6"
+    },
+    {
+      "path": "card-preview/36.webp",
+      "bytes": 44418,
+      "gitBlob": "8c391ec55cfd73528f49e634cb556a5250ce58ac"
+    },
+    {
+      "path": "card-preview/37.webp",
+      "bytes": 44418,
+      "gitBlob": "8c391ec55cfd73528f49e634cb556a5250ce58ac"
+    },
+    {
+      "path": "card-preview/38.webp",
+      "bytes": 54850,
+      "gitBlob": "a45b86ad9589d898e8f5e0bd30fefef6c3b4b238"
+    },
+    {
+      "path": "card-preview/39.webp",
+      "bytes": 45170,
+      "gitBlob": "a633e2124cbf6e55a456353a759560170b18e1bc"
+    },
+    {
+      "path": "card-preview/40.webp",
+      "bytes": 54362,
+      "gitBlob": "4c283713e22e49480681f715d35fa8046deaa673"
+    },
+    {
+      "path": "cards/00.png",
+      "bytes": 2299140,
+      "gitBlob": "3c3bc755b7fe44e2ab3391635114f97283b8ef1e"
+    },
+    {
+      "path": "cards/01.png",
+      "bytes": 1845825,
+      "gitBlob": "5f2e78645eab93b12767c4d32ca8f63b5a6cfaa2"
+    },
+    {
+      "path": "cards/02.png",
+      "bytes": 1501227,
+      "gitBlob": "b2673cd55e84e39420a17f80cab8665dbbd5573f"
+    },
+    {
+      "path": "cards/03.png",
+      "bytes": 1935048,
+      "gitBlob": "2d1db681e54399b02eee8dbac4a9648ef4d8cc86"
+    },
+    {
+      "path": "cards/04.png",
+      "bytes": 1634097,
+      "gitBlob": "0c26c455a279e4d727066ad6bb850f7ad5566b27"
+    },
+    {
+      "path": "cards/05.png",
+      "bytes": 1681181,
+      "gitBlob": "5c649a462ee6f4f9634a3d808d63f29a1ceb4171"
+    },
+    {
+      "path": "cards/06.png",
+      "bytes": 1480299,
+      "gitBlob": "0490349c662ea4890835c82ca661ef85873e5214"
+    },
+    {
+      "path": "cards/07.png",
+      "bytes": 1938267,
+      "gitBlob": "197833eed1751525ef818022adbe37d4a0637c57"
+    },
+    {
+      "path": "cards/08.png",
+      "bytes": 1781024,
+      "gitBlob": "cc53eea03eb4313dde4d57770f4b1ee08fc353c0"
+    },
+    {
+      "path": "cards/09.png",
+      "bytes": 1688223,
+      "gitBlob": "662dc67d82a990ecd88106cc832859986469e29a"
+    },
+    {
+      "path": "cards/10.png",
+      "bytes": 1816949,
+      "gitBlob": "91b5cab76cd97dc23b2a610847542c63b21d7f07"
+    },
+    {
+      "path": "cards/11.png",
+      "bytes": 1493485,
+      "gitBlob": "430d1c6e4ad1a2ad21b0e0cbe9437f768d75f1e7"
+    },
+    {
+      "path": "cards/12.png",
+      "bytes": 1841373,
+      "gitBlob": "1e0c30756a92ba0f54ff9bc088840414d1d16837"
+    },
+    {
+      "path": "cards/13.png",
+      "bytes": 1841862,
+      "gitBlob": "d207fdc159aebb49a683b9f64f874c136656a7eb"
+    },
+    {
+      "path": "cards/14.png",
+      "bytes": 1841373,
+      "gitBlob": "1e0c30756a92ba0f54ff9bc088840414d1d16837"
+    },
+    {
+      "path": "cards/15.png",
+      "bytes": 1614947,
+      "gitBlob": "97d63725ce85f4b72647a7acd8f1e2ff5f5edf6a"
+    },
+    {
+      "path": "cards/16.png",
+      "bytes": 2014341,
+      "gitBlob": "73e1403180426224189bd2c59c7681015ba2708f"
+    },
+    {
+      "path": "cards/17.png",
+      "bytes": 1589890,
+      "gitBlob": "eb3080cacf5b5d87b0d6fdba82fed65bae2ff48c"
+    },
+    {
+      "path": "cards/18.png",
+      "bytes": 1846558,
+      "gitBlob": "ebbcdd84ee1770293b76795b80c304a11660b9e9"
+    },
+    {
+      "path": "cards/19.png",
+      "bytes": 1925400,
+      "gitBlob": "72f9e359cda6654b1f1be2281b4093c07f9c8325"
+    },
+    {
+      "path": "cards/20.png",
+      "bytes": 1892083,
+      "gitBlob": "10fcb312fa6422b866b7f93f3e0454d801bd9c13"
+    },
+    {
+      "path": "cards/21.png",
+      "bytes": 1678694,
+      "gitBlob": "80f97e09c6de749b363fc94c53837bfca12d9ca6"
+    },
+    {
+      "path": "cards/22.png",
+      "bytes": 1633933,
+      "gitBlob": "72714fedbbc833618922e0aeb1108187722d9e4a"
+    },
+    {
+      "path": "cards/23.png",
+      "bytes": 1550912,
+      "gitBlob": "66ecb7021d1428c224c5e51dfe85f13e56eea8a2"
+    },
+    {
+      "path": "cards/24.png",
+      "bytes": 1770882,
+      "gitBlob": "3f72934f2accc7143dccbe59c2033bb1c596629c"
+    },
+    {
+      "path": "cards/25.png",
+      "bytes": 1924479,
+      "gitBlob": "c357d503034d2b5d5a32b6408a3d5fff37f81834"
+    },
+    {
+      "path": "cards/26.png",
+      "bytes": 1648612,
+      "gitBlob": "b8c0b3dbb9482204758816d51865ea13e8aa8d59"
+    },
+    {
+      "path": "cards/27.png",
+      "bytes": 1943393,
+      "gitBlob": "43ccd01cb13107000d1eff96a1dc4d4a3eb3d127"
+    },
+    {
+      "path": "cards/28.png",
+      "bytes": 1785287,
+      "gitBlob": "cecf928704613550e7a5ce6a3d6b062bc3e731ed"
+    },
+    {
+      "path": "cards/29.png",
+      "bytes": 1930267,
+      "gitBlob": "56834a425ad05a406bbcec34c00fcf198fdcb8ba"
+    },
+    {
+      "path": "cards/30.png",
+      "bytes": 1758466,
+      "gitBlob": "cd787aba9b192e09fb696a30f75649cdc9dc1948"
+    },
+    {
+      "path": "cards/31.png",
+      "bytes": 1852405,
+      "gitBlob": "2335471b0e0e7fbecfb42cc9eea7954f6d654f0c"
+    },
+    {
+      "path": "cards/32.png",
+      "bytes": 1931455,
+      "gitBlob": "fc03f70354a550863403d339f183c369341caa7e"
+    },
+    {
+      "path": "cards/33.png",
+      "bytes": 1978009,
+      "gitBlob": "fa4b8f229c1b13dad78af990756b257815fdec07"
+    },
+    {
+      "path": "cards/34.png",
+      "bytes": 1657146,
+      "gitBlob": "c23f81428a723e48334c24b1672ac99dac2b5872"
+    },
+    {
+      "path": "cards/35.png",
+      "bytes": 1777765,
+      "gitBlob": "0f59c10d7452c5b9fc13853dda02ba165409b557"
+    },
+    {
+      "path": "cards/36.png",
+      "bytes": 1724869,
+      "gitBlob": "840e96f56b2a1c7be0785960514e980eb15390e0"
+    },
+    {
+      "path": "cards/37.png",
+      "bytes": 1724869,
+      "gitBlob": "840e96f56b2a1c7be0785960514e980eb15390e0"
+    },
+    {
+      "path": "cards/38.png",
+      "bytes": 1909844,
+      "gitBlob": "925c9167336111c823b5f44ba1a8d0595b1b9de9"
+    },
+    {
+      "path": "cards/39.png",
+      "bytes": 1723469,
+      "gitBlob": "fe2d8abe588f22160cd58206c564fe2ab95c4bc9"
+    },
+    {
+      "path": "cards/40.png",
+      "bytes": 1796166,
+      "gitBlob": "5cc0c1f69e393cb0951eea6e46108e14c53d8217"
+    },
+    {
+      "path": "comeback.webp",
+      "bytes": 93504,
+      "gitBlob": "f992e2d6faf87fef6bf18919072f7c899ad8b880"
+    },
+    {
+      "path": "guide-ui/boxes/box-stat.webp",
+      "bytes": 85040,
+      "gitBlob": "192feb197e9f4a91c5e99520f01ff21e8ef00fe1"
+    },
+    {
+      "path": "guide-ui/buttons/btn-primary-active.webp",
+      "bytes": 86360,
+      "gitBlob": "76779bc23187a961de0fd6912e11ec50bdaeb224"
+    },
+    {
+      "path": "guide-ui/buttons/btn-primary-disabled.webp",
+      "bytes": 69596,
+      "gitBlob": "7a8153f60b036dfc8cc01e2a973b773f2d004ad3"
+    },
+    {
+      "path": "guide-ui/buttons/btn-primary-hover.webp",
+      "bytes": 83562,
+      "gitBlob": "b0a9263af8a37afc1cf6e557bb8d69b5a3929679"
+    },
+    {
+      "path": "guide-ui/buttons/btn-primary.webp",
+      "bytes": 76868,
+      "gitBlob": "a4437268b36338d968b8ba3c6acc9d640b315cbf"
+    },
+    {
+      "path": "guide-ui/buttons/btn-secondary.webp",
+      "bytes": 39126,
+      "gitBlob": "1748e0934445b9e5c5d7a9ddc5d3df6a0a38db33"
+    },
+    {
+      "path": "guide-ui/duel-steps/01-draw.webp",
+      "bytes": 71288,
+      "gitBlob": "1ca64cf58be4125022b11df92ae1d4ca4ee2e72d"
+    },
+    {
+      "path": "guide-ui/duel-steps/02-deploy.webp",
+      "bytes": 98954,
+      "gitBlob": "4e4e952e4d01bbf7bb89db0f56e264b98b5a3a63"
+    },
+    {
+      "path": "guide-ui/duel-steps/03-battle.webp",
+      "bytes": 83696,
+      "gitBlob": "ec00727ef49ccc882a93a7d41da52809aca1f92d"
+    },
+    {
+      "path": "guide-ui/duel-steps/04-end.webp",
+      "bytes": 76566,
+      "gitBlob": "77e09b175375edd2ae4261aed83a621232bd731f"
+    },
+    {
+      "path": "guide-ui/effects/divider-gold.svg",
+      "bytes": 323,
+      "gitBlob": "8b259af557209bc137d6849d45de6c890724ff59"
+    },
+    {
+      "path": "guide-ui/field/field-background-v2.webp",
+      "bytes": 108210,
+      "gitBlob": "454de2046524be4bbdc7973532cadcced0c85739"
+    },
+    {
+      "path": "guide-ui/headers/ui-header-chapter.webp",
+      "bytes": 117840,
+      "gitBlob": "7bf284d1bfb85cf7722e786b2cee135b5099020b"
+    },
+    {
+      "path": "guide-ui/hero/guide-hero-bg.webp",
+      "bytes": 351408,
+      "gitBlob": "4ce90227b206dd5ad02703ac1978c75e662ab2d1"
+    },
+    {
+      "path": "guide-ui/status/phase-step-active.svg",
+      "bytes": 254,
+      "gitBlob": "58313c5dc6be083a90561151c2d1d640beadd4a2"
+    },
+    {
+      "path": "guide-ui/status/phase-step-default.svg",
+      "bytes": 254,
+      "gitBlob": "5d84582898f5c5ef45104d7b6825bf99ac780630"
+    },
+    {
+      "path": "guide-ui/status/ui-atk.webp",
+      "bytes": 51598,
+      "gitBlob": "a91927e6e0e952b5a7c162b2f5a6860047fc96e1"
+    },
+    {
+      "path": "guide-ui/status/ui-def.webp",
+      "bytes": 51598,
+      "gitBlob": "a91927e6e0e952b5a7c162b2f5a6860047fc96e1"
+    },
+    {
+      "path": "guide-ui/status/ui-lp.webp",
+      "bytes": 51598,
+      "gitBlob": "a91927e6e0e952b5a7c162b2f5a6860047fc96e1"
+    },
+    {
+      "path": "guide-ui/status/ui-phase-current.webp",
+      "bytes": 75580,
+      "gitBlob": "a974210bc53e07a225aa3097a8b823c02efca3d9"
+    },
+    {
+      "path": "guide-ui/tabs/tab-active.webp",
+      "bytes": 38342,
+      "gitBlob": "9f95d04fafffe23872cc19aceaa0542e9f823077"
+    },
+    {
+      "path": "guide-ui/tabs/tab-default.webp",
+      "bytes": 31616,
+      "gitBlob": "e0fac2d0c6e3a66c640ec5e44ae1fafb6d65bd20"
+    },
+    {
+      "path": "guide-ui/tabs/tab-hover.webp",
+      "bytes": 36478,
+      "gitBlob": "b326e5f3a988ba483ed2046541bb446ea19eedb6"
+    },
+    {
+      "path": "guide.html",
+      "bytes": 169801,
+      "gitBlob": "d05346cfd8a06aa1c24fc169336e1f2c1721fba0"
+    },
+    {
+      "path": "index.html",
+      "bytes": 177817,
+      "gitBlob": "d1b24759fdc503a329be798e7e84c46243dfdf4f"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 653,
+      "gitBlob": "b13f6a1c5b5e57ca662dd7f844e0e2d86bf19995"
+    },
+    {
+      "path": "mind-game.webp",
+      "bytes": 69702,
+      "gitBlob": "1233954a472d7cc581144d02e652aba450ccddf2"
+    },
+    {
+      "path": "phoenixes-hero-v3/background/gallery-starfield.webp",
+      "bytes": 1692324,
+      "gitBlob": "e548d5df1b4cfffefe5c8954d67a282ed90174de"
+    },
+    {
+      "path": "phoenixes-hero-v3/effects/gold-violet-halo.webp",
+      "bytes": 16272,
+      "gitBlob": "0826fdd1d78f125199c51107aaddc17387c160f7"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/card-back.webp",
+      "bytes": 33230,
+      "gitBlob": "d2c32b355a8f55f51b3242eda372b493b3125b2e"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/king.webp",
+      "bytes": 107716,
+      "gitBlob": "acd0773a95abed952f3b16d1c5a557b53911e311"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/north-glasses-male.webp",
+      "bytes": 120894,
+      "gitBlob": "f1901636fbc73535172e9861c0d356c137b6c8a0"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/north-mask-male.webp",
+      "bytes": 109000,
+      "gitBlob": "40fd37095da384cc6cf3288a5917cc5de0f9198d"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/north.webp",
+      "bytes": 115356,
+      "gitBlob": "928a95496a732939f4579c09351ac2e18b638dc8"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/queen-hat-male-open-shirt.webp",
+      "bytes": 107788,
+      "gitBlob": "1c2f520d74d3c494de7c3ff86b75ada847c6ff24"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/queen-middle-male.webp",
+      "bytes": 99516,
+      "gitBlob": "eb73ea10d5ceb1b40c848dfe5caff9a1c607313c"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/characters/queen.webp",
+      "bytes": 106850,
+      "gitBlob": "98b45ecd69fe2becdea172ebf03380ecc89a12c9"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/effects/gold-star-glints.webp",
+      "bytes": 88374,
+      "gitBlob": "783fde2777a95516fa90a090e25e7b9d5cdbd335"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/effects/light-ribbons-red-blue.webp",
+      "bytes": 129494,
+      "gitBlob": "e35ce12b567ecfbd0e8c467eb3862e55eeeba179"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/desktop/gallery-starfield.webp",
+      "bytes": 144954,
+      "gitBlob": "202114a2f0063a35e140ef6b6da1cb300840b162"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/card-back.webp",
+      "bytes": 14244,
+      "gitBlob": "470086e2a2697702aa7d3ead664dce4846b19ad6"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/king.webp",
+      "bytes": 47366,
+      "gitBlob": "68955cd0b0e354dcff146f2aa1be75030927d2d1"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/north-glasses-male.webp",
+      "bytes": 52590,
+      "gitBlob": "de8a5c0ded69796e5e3bc912c539ac97ec91b6d6"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/north-mask-male.webp",
+      "bytes": 49462,
+      "gitBlob": "daf1ae8a901ea3e28461e67c0e9d02dea0a3d1d4"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/north.webp",
+      "bytes": 53414,
+      "gitBlob": "7834707bd2352f38a8f827519d75e94f52fcdaf0"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/queen-hat-male-open-shirt.webp",
+      "bytes": 50796,
+      "gitBlob": "7fa5af5d55652df85f10c58181a1158e64e0c331"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/queen-middle-male.webp",
+      "bytes": 45816,
+      "gitBlob": "ff4d0cbdc80bbfa687f3ad8b849be3ae2a250875"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/characters/queen.webp",
+      "bytes": 49744,
+      "gitBlob": "b20f41406899efc25ef1b96b3df19080d79fb0b4"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/effects/gold-star-glints.webp",
+      "bytes": 36814,
+      "gitBlob": "fccc3617bf17a662c879af4fafd7a900e27a8b6b"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/effects/light-ribbons-red-blue.webp",
+      "bytes": 55020,
+      "gitBlob": "f896d59de614081a2a700eacc239328fdefe149b"
+    },
+    {
+      "path": "phoenixes-hero-v3/optimized/mobile/gallery-starfield.webp",
+      "bytes": 72780,
+      "gitBlob": "dd82342278a4cf7f9c5bbcf0c48c0f3d49deff19"
+    }
+  ]
+}
