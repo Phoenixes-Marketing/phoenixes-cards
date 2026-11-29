@@ -13,3 +13,6 @@ Hero group composition, staged fade, lightweight WebP, no hero light ribbons, fi
 
 ## Next phase — Draft 06.0
 Quick start: inspect existing guide.html sections start, cards, field, turn, battle before editing. Proposed sequence: 準備決鬥、認識卡牌、決鬥場地、回合流程、基本戰鬥. Keep two identical 40-card decks, 8000 LP, five opening cards, first player draws but cannot battle on first turn. Preserve confirmed vocabulary 同仁、出勤、休假區、辭退、工作區、魔陷區. Prefer concise static illustrations and text, mobile readability and low load; use actual card effects and verify examples. Current feature combination illustration depicts 葉 controlled whereas card sequence depicts 明啊 controlled then 葉 tribute summoned; discrepancy remains to review if needed. No production deployment without explicit authorization. Do not alter completed hero/features unnecessarily. No browser QA claimed for 05.10.
+
+## Draft 05.11 — superseding checkpoint
+Guide commit e280e396c84000af9166c885dcf76f86858e5805. User uploaded replacement card-combination.webp depicting 善後哥. Card sequence now 25 → 10 → 02; image alt updated and cache version added. Previous illustration mismatch superseded. Binary visual verification pending; no production changes.
