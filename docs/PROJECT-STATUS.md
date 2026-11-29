@@ -1,9 +1,20 @@
-# 現行版本狀態｜V6.0.21（V6.0.20 FINAL COMPLETE 基準）
+# 現行版本狀態｜V6.0.22（V6.0.20 FINAL COMPLETE 基準）
 
 > **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.22｜手機指南縮放穩定性修正（2026-11-29）
+
+- 使用者回報指南上方立繪雙指放大時整頁閃退、重載破圖。已檢視實際程式及 WebP 標頭：王者手機立繪 460×690、桌面 760×1140；原 srcset 可能依高 DPR 選到桌面素材。圖層、Canvas、底層抽卡舞台共同造成渲染／記憶體壓力為推論，未取得 iOS crash log，不能確認單一根因。
+- 15 個角色／漂浮卡背 img 改以手機來源為預設，桌面依裝置判斷切回既有桌面檔；高 DPR 手機不自動升級這些素材。星光 picture 增加粗指標裝置判斷；不修改原圖檔及構圖。
+- 原生雙指縮放仍允許：子頁 touch/gesture 與父頁 visualViewport 協調，在多指手勢期間或 scale > 1.04 時進入低負載狀態，停止立繪呼吸、卡背漂浮、Canvas 與前景粒子；卡背暫用平面變形及取消陰影。縮回正常大小後恢復。
+- 進入指南時隱藏底層 main 的繪製並暫停 CSS 動畫，保留原幾何及既有 stage paused 機制；退出恢復。不是銷毀 WebGL／圖片或保證回收全部 GPU 記憶體。iframe 若單獨重載，在 ready 時重新同步可見狀態。
+- 手機 hero 解碼依兩張一組排程，等待有時間上限，避免每次進入重新解碼；Canvas 寬高均有上限，尺寸未變不重建，縮放時不重新分配。四張決鬥流程圖改 lazy loading（初次滑至該區可能短暫等待）。同源 img 載入失敗最多重新請求一次，裝飾性 hero 圖仍失敗則隱藏，避免破圖符號；不是無限重試或保證原圖恢復。
+- 正式分支版本 index/guide V6.0.22；guide iframe 快取隨版本更新。音訊引擎 V6.0.21 保持 blob `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`，音效、收藏、卡牌資料不改。
+- 程式 commit `97d29f00801ddecc7b07761e488d639d31b267d8`；index blob `36d7931b9d71eff7d22045161341f754efd22dfa`；guide blob `8e45826abac096c580bfdbc1391f57eaa17e4a6b`，已讀回核對。修改前程式回復點 V6.0.21 `cc35e1a7f0a7b95e395e963cdcc0723841763f16`；原 V6.0.20 FINAL COMPLETE baseline 保留。
+- 本次檢查範圍：來源、15 個 hero img、4 個流程圖、版本／快取、導航與音訊引用的靜態核對；尚未實際 iOS pinch zoom、瀏覽器回歸、GPU 量測或 Pages 部署驗證。使用者需測試連續放大／縮小、直橫轉向、指南進出、立繪與插畫、聲音。若仍閃退，下一階段考慮手機靜態合成主視覺，需另行驗證，不先改正式美術。
 
 ## V6.0.21｜iOS 靜音模式相容性修正（2026-11-29）
 
@@ -22,11 +33,11 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.21 |
+| main 程式頁尾版本 | V6.0.22 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `98c6358cfd78189d8b9d1efd115e4c8dc6fdc28a` |
-| 正式分支 guide.html blob | `06b72e655dc7d780c48265e2f73b0b68fa774d89` |
+| 正式分支 index.html blob | `36d7931b9d71eff7d22045161341f754efd22dfa` |
+| 正式分支 guide.html blob | `8e45826abac096c580bfdbc1391f57eaa17e4a6b` |
 | audio-v54/audio.js blob | `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`（V6.0.21 iOS 相容性修正） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
@@ -57,7 +68,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；遊戲正式分支版本為 V6.0.21。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；遊戲正式分支版本為 V6.0.22。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
