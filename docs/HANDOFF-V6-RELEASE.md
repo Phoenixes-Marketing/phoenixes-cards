@@ -1,6 +1,6 @@
 # Phoenixes Cards — V6.0 Release Handoff
 日期：2026-11-29
-狀態：V6.0 整合與本機驗收完成，等待正式部署驗證。
+狀態：V6.0 正式整合、部署與正式站驗收完成。
 
 ## 基準與範圍
 - Repo: Phoenixes-Marketing/phoenixes-cards
@@ -34,5 +34,12 @@ Draft 08.3 已將決鬥準備、認識卡牌、認識戰場、開始決鬥統一
 - V6.0 通過測試後建立 `baseline/v6.0-final`，不得移動、覆寫或刪除。
 - 若 V6.0 上線後需完整回退，在最新 main 建新回復分支，對 V6.0 整合 merge commit 執行 `git revert -m 1`，再以正常 push 發布；不得 force-push 或移動任何 baseline。
 
+## 正式部署結果
+- V6.0 整合／正式基準 commit：`9380017fa95fcc6fe1832ab43b5a41eb9e883086`；`main`、`codex/v6.0-release`、`baseline/v6.0-final` 已同步指向此提交。舊 `baseline/v5.4.6-final-complete` 仍指向 `bcae55b2e0a5791105fb8c66a5511fa2d8a49379`。
+- GitHub Pages workflow [46250338972](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46250338972) success；deployment `8143419676` success。
+- 正式網址：https://phoenixes-marketing.github.io/phoenixes-cards/ ；指南：https://phoenixes-marketing.github.io/phoenixes-cards/guide.html 。兩者 HTTP 200，場地 WebP HTTP 200／`image/webp`。
+- 正式 index.html blob `4f63febe2be70ad1c4204b7afcb4c08fd9637bb3`、guide.html blob `bf52b381b341ffe0fabf630c1115a445d88eb018`，均和 release commit 完全一致。
+- 正式站再跑 `tests/v6-release.cjs` 五尺寸全部通過：無破圖、404、console/page error 或橫向溢出；指南互動、返回、收藏保留及單一 BGM 正常。
+
 ## 接手方式
-Work/Codex 先讀本文件及 repo 既有 HANDOFF 文件。正式部署後應在本文件補上 V6.0 commit、Pages workflow／deployment、正式 URL 驗證與精確回復指令。
+Work/Codex 先讀本文件及 repo 既有 HANDOFF 文件。V6.0 後續變更一律從 `baseline/v6.0-final` 或更新後的 main 開新分支，既有 baseline 不移動。

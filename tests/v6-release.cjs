@@ -86,6 +86,7 @@ async function runProfile(browser, name, profile) {
   await page.getByRole('button', { name: '遊玩指南', exact: true }).click();
   const frameElement = page.locator('#guide-frame');
   await frameElement.waitFor({ state: 'visible' });
+  await page.waitForFunction(() => document.getElementById('guide-frame').contentDocument?.title === '遊玩指南 — PHOENIXES V6.0');
   const frame = page.frames().find(item => /guide\.html/.test(item.url()));
   assert(frame, 'Guide iframe did not load');
   await frame.waitForLoadState('load');

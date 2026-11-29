@@ -1,26 +1,27 @@
-# 現行版本狀態｜V5.4.6 FINAL COMPLETE
+# 現行版本狀態｜V6.0
 
-> **使用者已驗收並確認 V5.4.6 為最終完成版。** 新增卡牌檢視雙面展示；詳見 [INSPECTION-FLIP-V5.4.6.md](INSPECTION-FLIP-V5.4.6.md)。V5.4.5 歷史完成版仍保留，音訊定案設定不變。
+> **V6.0 已完成正式部署與 Chrome 桌面／手機模擬驗收。** 遊戲主體沿用使用者已驗收的 V5.4.6 FINAL COMPLETE；本版新增正式遊玩指南與主頁入口，沒有修改抽卡規則、卡牌、收藏鍵或 H 音訊定案。
 
-更新：2026-11-28（台灣時間）  
-狀態：**正式完成版／使用者已實際體驗並確認定案**。後續僅細部優化或經確認的新功能；沒有排定必須完成的新功能。
+更新：2026-11-29（台灣時間）
+狀態：**V6.0 正式部署完成／等待使用者實際體驗確認**。V5.4.6 的使用者驗收結論仍保留。
 
 ## 1. 版本識別與恢復依據
 
 | 項目 | 已確認 |
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
-| 頁尾版本 | V5.4.6（FINAL COMPLETE 為文件及基準分支稱呼，頁尾不追加） |
-| 完成基準 | [baseline/v5.4.6-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v5.4.6-final-complete) |
-| 已驗收完整快照 commit | `bcae55b2e0a5791105fb8c66a5511fa2d8a49379` |
-| 快照 tree | `1aaeeb224362c54847d9aa31c46bb8f7a8c00e37` |
-| 正式 index.html blob | `4456e3fae9740140d7d18926e94018b0ab0a8130` |
+| 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
+| 頁尾版本 | V6.0 |
+| 正式基準 | [baseline/v6.0-final](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0-final) |
+| 正式整合 commit | `9380017fa95fcc6fe1832ab43b5a41eb9e883086` |
+| 正式 index.html blob | `4f63febe2be70ad1c4204b7afcb4c08fd9637bb3` |
+| 正式 guide.html blob | `bf52b381b341ffe0fabf630c1115a445d88eb018` |
 | 正式 audio-v54/audio.js blob | `009ea8a9f1621e161b707fafa566d6cde68a6b2b` |
 | 正式 audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
-| 已驗收程式的 Pages 部署 | [46158183700](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46158183700)，success |
-| 上一版回復點 | V5.4.5 `d6eb243896d906206da5eacd8d8195666a821294`（歷史完成基準保留） |
+| Pages 部署 | [46250338972](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46250338972)，success；deployment `8143419676` |
+| 上一版回復點 | `baseline/v5.4.6-final-complete` → `bcae55b2e0a5791105fb8c66a5511fa2d8a49379` |
 
-基準分支建立在已驗收的完整快照，而不是文件整理後的 commit。基準分支為管理約定下的唯讀快照（目前未設定 GitHub branch protection）；不得覆寫、移動或刪除。文件整理後 main 的 commit 可能不同，但正式程式及資產應與快照一致。這不是一次新的遊戲版本發布。
+`baseline/v6.0-final` 與既有基準分支皆為管理約定下的唯讀快照（目前未設定 GitHub branch protection）；不得覆寫、移動或刪除。正式 Pages 的 index.html 與 guide.html 已以 Git blob 比對，和 V6.0 整合 commit 一致。
 
 ## 2. 已驗收的遊戲功能與視覺
 
@@ -33,6 +34,7 @@
 | 圖鑑 | 神殿背景、四邊流動光框及星塵；未解鎖問號、收藏計數、開啟 650ms／關閉 450ms；維持安全區及手機降載。 |
 | 開場 | 黑幕中央 Duel Start.；文字 0–400ms 淡入、1400–2000ms 淡出；2050–3050ms 舞台淡入，名義 3200ms 解除遮罩。素材等待上限 2800ms、lead 最多1200ms、8000ms fail-open、reduced motion 150ms。每次重新載入播放，不略過；開場音效關閉。 |
 | UI／識別 | 維持現行 Logo、金紫按鈕、左下版本、中央收藏數、右下 INTERNAL EDITION；title/description、favicon、OG、主畫面圖示與 manifest 沿用，不任意改動。 |
+| 遊玩指南 | 主頁收藏圖鑑旁新增入口，以同頁全螢幕層開啟 `guide.html`；返回時不重載遊戲，收藏與抽卡狀態保留。背景音樂使用父頁既有音訊生命週期，不重播或重複建立。指南亦可直接開啟並返回抽卡頁。 |
 
 收藏資料為同源瀏覽器的 localStorage：`phoenixes-portable`（收藏計數）與 `phoenixes-round`（循環紀錄）。不可刪除、換鍵或由測試頁讀寫正式收藏；不宣稱有跨裝置同步或帳號後端。
 
