@@ -1,4 +1,4 @@
-# 專案結構與維護手冊｜V6.0.30
+# 專案結構與維護手冊｜V6.0.35
 
 唯一正式工作入口：`main`。先讀 [PROJECT-STATUS](PROJECT-STATUS.md)，核對 main 與最新 Pages run；歷史資料只作追溯。
 
@@ -25,12 +25,16 @@
 
 - 從 repo 根目錄執行 `node scripts/serve-static.cjs`；正式入口 http://127.0.0.1:8394/ ，不得以 file:// 或舊 lab 當正式入口。
 - `node tests/verify-production.cjs`：使用 Node 內建模組，檢查資產清單、直接引用、動態卡牌／音效、版本與內嵌 JS 語法。
-- `node tests/verify-production.cjs --baseline`：另比對 V6.0.30 原 Git blob SHA-1。修改後需更新資產清單與版本。
+- `node tests/verify-production.cjs --baseline`：另比對現行資產索引的 Git blob SHA-1。修改後需更新資產清單與版本。
 - `node tests/v6-release.cjs`、`node tests/audio-v54-production.cjs`：既有測試衍生候選（調整已知版本與入口，其餘歷史斷言可能需調整，**尚未重跑**）。另需 Node、Playwright、Chromium、伺服器；可用 PHOENIXES_URL、PHOENIXES_VERSION、PLAYWRIGHT_PATH、CHROMIUM_PATH、PHOENIXES_QA_DIR。
 - 本機測試產物與 node_modules 不提交。保留正式網址、卡牌 ID、localStorage、音檔格式與素材相對路徑。
 - 舊測試頁 URL 不再保證可用；從封存另建測試分支。實驗性素材不要回灌 main。
 
-## 3. 發布與回復流程
+## 3. 特效維護原則
+
+開口冒煙已正式移除，勿恢復任何煙霧 CPU 重建、紋理上傳或手勢逐幀煙霧運算。背景底部霧與光流仍需 `assets/vfx-purple/` 完整素材。`.pack-energy` 是原始卡包嘴部光線及粒子的幾何定位錨點，不能刪除該空容器或調整尺寸。開包 WebGL 只在 `.tear` 觸發，原始光線配色／曲線不變，無法使用 WebGL 時以既有 rays.webp 備援。調整畫質先核對像素預算與更新頻率，不改原始美術或卡包版面。不得將模擬流程測試寫成真實 GPU 或實機驗收。
+
+## 4. 發布與回復流程
 
 1. 確認需求與影響；讀現行規格與原程式，記錄 main SHA；以獨立候選分支進行。
 2. 檢查差異，避免跨範圍重構；依賴、語法、版本、素材、preset 與收藏鍵核對。以隔離 browser context 執行。
@@ -39,6 +43,6 @@
 5. 核對 Pages run 對應 commit 及結論，確認正式網站版本；部署成功與實機驗收分開記錄。
 6. 使用者定案時建立 `baseline/vX.Y.Z-final-complete`，不移動歷史基準。回復使用正常新提交，先比對差異，避免強推或覆蓋其他工作。
 
-## 4. 清理政策
+## 5. 清理政策
 
 正式依賴按實際引用及動態路徑保留；不可單憑名稱判斷。保留原卡、預覽、選定 OGG、既有 AAC、來源／授權、必要裝置素材。舊原型、測試頁、候選音檔、未引用 UI／美術原檔、過期測試與交接資料封存，不永久刪除、不 force-push、不重寫 Git history、不擅自清空收藏。唯一現行規格為 PROJECT-STATUS；歷史集中 HISTORY。減少 main 檔案不會使 public repo 舊檔變成私密，也不代表 Git 儲存配額下降。

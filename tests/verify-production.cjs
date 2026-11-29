@@ -22,6 +22,9 @@ for(const e of inventory.files){
 const index=read('index.html'),guide=read('guide.html'),audio=read('audio-v54/audio.js'),preset=JSON.parse(read('audio-v54/preset.json'));
 assert(index.includes(expected),'Main version missing');
 assert(guide.includes(expected),'Guide version missing');
+// V6.0.35: prevent reintroduction of removed pack-mouth smoke; retain background mist and ray burst.
+for(const token of ['phoenixesWakeSmoke','phoenixesFlowReady','phoenixesSmokeState','openingSmoke2d','smokeAlpha','requestPackEnergy','goldFlow','purpleFlow','id="packEnergy"']) assert(!index.includes(token),'Removed mouth smoke/legacy canvas reintroduced: '+token);
+for(const token of ['assets/vfx-purple/mist.webp','phoenixesMouthBurst','vfx-rays-fallback','premultipliedAlpha:true','status.rayFrames++','class="pack-energy"']) assert(index.includes(token),'Missing VFX compatibility/anchor: '+token);
 for(const key of ['phoenixes-portable','phoenixes-round']) assert(index.includes(key),'Collection key missing: '+key);
 const direct=/(?<![\w-])(?:assets|guide-ui|phoenixes-hero-v3|cards|card-preview|audio-v54|audio-lab-b3)\/[a-zA-Z0-9_.\/-]+\.(?:webp|png|jpg|jpeg|svg|js|json|ogg|m4a)\b/g;
 for(const match of [index,guide,audio,read('manifest.webmanifest')].join('\n').matchAll(direct)){

@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
 const url = process.env.PHOENIXES_URL || 'http://127.0.0.1:8394/';
-const expectedVersion = process.env.PHOENIXES_VERSION || 'V6.0.30';
+const expectedVersion = process.env.PHOENIXES_VERSION || 'V6.0.35';
 const output = path.resolve(process.env.PHOENIXES_QA_DIR || 'qa-v6-release');
 const executablePath = process.env.CHROMIUM_PATH;
 const profiles = [

@@ -350,7 +350,7 @@ html body :is(.zone-tabs button,#battle .battle-calc-tabs button){font-family:"C
 <div class="q61-divider major-unified" aria-hidden="true"><i></i></div><section id="win"><div class="heading"><span class="number">07</span><div><small>VICTORY</small><h2>決定勝負</h2></div></div><div class="victory-conditions"><div class="victory-condition"><div class="victory-value"><small>LIFE POINTS</small><b>0</b></div><strong>生命值歸零</strong><p>使對方生命值降至 0</p></div><div class="victory-condition"><div class="victory-value"><small>DECK</small><b class="deck-out">OUT</b></div><strong>牌組耗盡</strong><p>對方必須抽牌時，無牌可抽</p></div></div><p class="victory-outcome">達成任一條件，即獲得勝利。</p></section>
 <div class="q61-divider major-unified" aria-hidden="true"><i></i></div><div class="ending victory-finale"><h2>DUEL START.</h2><p class="finale-tagline">收藏只是序章，決鬥才是開始。</p><div class="finale-invite"><p>想體驗實體卡牌對戰？</p><p>歡迎向製作者索取卡牌圖檔，自行印製專屬牌組。</p></div><p class="finale-note">本企劃為非官方二創，僅供內部娛樂交流。</p><a class="gold-button" href="#top">回到頂端 ↑</a></div>
 </main><dialog id="card-view" aria-label="卡牌放大檢視"><button id="close-card" aria-label="關閉卡牌">×</button><img id="large-card" alt=""><div id="large-name"></div></dialog>
-<footer class="guide-footer"><span>Phoenixes: Internal edition | V6.0.30</span></footer>
+<footer class="guide-footer"><span>Phoenixes: Internal edition | V6.0.35</span></footer>
 <script>
 const phases=[['抽牌階段','從自己的牌組抽 1 張牌。先攻的第一回合也要抽。'],['準備階段','處理指定在準備階段發動或處理的效果。'],['主要階段一','出勤或蓋放同仁、發動魔法、蓋放陷阱，或使用符合條件的效果。'],['戰鬥階段','使用攻擊表示的同仁攻擊對方。先攻首回合不能進入。'],['主要階段二','戰鬥後可再進行主要階段操作，但不會多獲得一次通常出勤。'],['結束階段','處理結束階段的效果；手牌超過 6 張時捨棄到 6 張，換對方回合。']];
 const phaseButtons=[...document.querySelectorAll('.phase')];

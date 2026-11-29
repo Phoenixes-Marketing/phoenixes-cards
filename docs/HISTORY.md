@@ -17,6 +17,8 @@
 | V6.0.21–28 | iOS 音訊試驗後回復預設、手機縮放／旋轉保護、Book A 手機10%。[V6.0.28 FINAL COMPLETE](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.28-final-complete) |
 | V6.0.29 | 極簡光曜 UI、Button Lab 1–3；未採用，實驗成果封存。 |
 | V6.0.30 | 恢復金框、統一按鈕宋體；使用者定案 FINAL COMPLETE；整理主分支與資產，不改遊戲功能。 |
+| V6.0.31–34 | iPad Pro 回報特效破圖；預乘 Alpha 改善破圖，煙霧備援／原著色器合成試驗未達原始質感，測試分支保留不合併。 |
+| V6.0.35 | 使用者決定移除卡包開口冒煙；保留背景霧、光流、蓄力、粒子與原始爆發光線，改用 burst-only 路徑及相容備援。授權正式發布，待實機驗收。 |
 
 既有 baseline、codex、archive 分支全部保留；舊分支不是現行開發入口。
 

@@ -1,28 +1,33 @@
-# Phoenixes Cards｜V6.0.30 FINAL COMPLETE
+# Phoenixes Cards｜V6.0.35 跨裝置穩定性優化版
 
 日期：2026-11-30（台灣時間）
-狀態：使用者正式定案此版本，並授權整理專案。此為定案里程碑，不等同本次已重新執行完整跨瀏覽器或實機測試。
+狀態：使用者授權直接發布 V6.0.35 供實機驗收；尚未指定本版 FINAL COMPLETE。V6.0.30 為可回復的已定案完成版。
 
 ## 1. 現行版本與回復點
 
 | 項目 | 依據 |
 | --- | --- |
 | 正式入口 | [抽卡](https://phoenixes-marketing.github.io/phoenixes-cards/) ／ [指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| 現行程式 | V6.0.30 |
-| 完成版快照 | [baseline/v6.0.30-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) |
+| 現行程式 | V6.0.35 |
+| 上一個完成版快照 | [baseline/v6.0.30-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) |
 | 清理前完整封存 | [archive/v6.0.30-pre-cleanup](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/archive/v6.0.30-pre-cleanup) → `2bb6764710f398e8e9484b6b70bc8ae8c822e697` |
 | V6.0.30 程式修改 commit | `fd26e5f291226a24ef75dadc39fb4d39d9ab294e` |
-| index.html blob | `d1b24759fdc503a329be798e7e84c46243dfdf4f` |
-| guide.html blob | `d05346cfd8a06aa1c24fc169336e1f2c1721fba0` |
+| index.html blob | `316804087505e0f22cbfebcd31ada04f54690d59` |
+| guide.html blob | `fcb29b3b789429ea609157b08f1485e7bb47647f` |
 | audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232` |
 | preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
 | 清理前 Pages | [成功 run 46282267157](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46282267157) |
-| 清理後 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
+| V6.0.35 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
 | 正式資產與檢查 | [PRODUCTION-ASSETS.json](PRODUCTION-ASSETS.json)、[維護指南](REPOSITORY-GUIDE.md) |
 
 完成版及 archive 分支按管理約定保留不動，未宣稱已設定 branch protection。舊版本 V6.0.28、V6.0.20、V5.4.6 等全部保留，見 [HISTORY](HISTORY.md)。
 
-## 2. 最新定案內容
+## 2. 最新變更與既有定案
+
+- V6.0.35：依使用者決策徹底移除**卡包開口冒出的金紫煙霧**（著色器分支、專用紋理上傳、逐幀進度及消散運算、舊空畫布與回呼）；不再新增煙霧備援，不恢復淘汰色帶。**背景底部煙霧及三道光流保留**。
+- 背景採 V6.0.31 已由使用者回報改善破圖的預乘 Alpha 路徑，優先 highp；沿用 V6.0.32 時鐘與輪替更新修正、平板獨立像素預算；裝置降載優先調整更新頻率。背景素材、原始版面 CSS 不變。
+- 開包爆發光線獨立成 burst-only WebGL；保留 V6.0.30 原始光線著色公式與固定種子紋理，僅在 tear 期間繪製，預計算縱向紋理因子；預乘 Alpha/highp 優先，無法建立或失去 WebGL 時使用既有 rays.webp 動畫備援。保留蓄力光芒、粒子、尺寸、飛卡、指南、收藏與音訊。V6.0.31–34 煙霧實驗未採用。
+- V6.0.35 是正式發布驗收版；實機畫質、iPad/Android/Safari/桌機流暢度及首次載入改善幅度仍待驗證。
 
 - V6.0.30：撤回 V6.0.29 極簡光曜及 23 款 Button Lab；恢復 V6.0.28 金框按鈕與橫幅、指南回到頂端按鈕。暫停改按鈕外觀。
 - 主要操作與導航使用指南 Cinzel / Noto Serif TC 600，桌機 15px、手機 13px／小螢幕 12px、開包 15–18px、字距 .05–.08em；戰場及戰鬥計算按鈕 500、.035em。維持原外框、功能與 serif fallback。
@@ -34,7 +39,7 @@
 | 系統 | 維護基準 |
 | --- | --- |
 | 抽卡 | 40 張 ID，內部分類 SR 19 / N 21；UI 不顯示稀有度。每包 4 張，未收藏優先及循環不重複，收滿 40 張仍可繼續抽。 |
-| 開包 | 卡包待機、向上拖曳蓄力、門檻與回彈、按鈕共用開包核心；按鈕蓄力 850ms、飛行名義 2350ms。保留金紫能量、粒子、煙霧；禁止恢復淘汰的金／紫 pack-band 色帶及 Canvas 曲線備援。 |
+| 開包 | 卡包待機、向上拖曳蓄力、門檻與回彈、按鈕共用開包核心；按鈕蓄力 850ms、飛行名義 2350ms。保留蓄力光芒、金紫爆發光線與粒子；移除開口冒煙，保留背景煙霧。禁止恢復淘汰的金／紫 pack-band 色帶及 Canvas 曲線備援。 |
 | 卡牌展示 | 四張卡背依序出場、懸浮、逐張翻面／全部揭曉；手動翻牌 550ms，快速 420ms／200ms 啟動間隔。人物卡火焰框、其他卡銀色能量框，效果就位後顯示。 |
 | 檢視 | 600ms 進場、450ms 離場；先顯示預覽圖、非同步升級原圖，傾斜反光、滾輪與雙指縮放、拖移。正常尺寸水平拖曳達卡寬30%（至少48px）且水平位移大於垂直1.5倍，放手後靜音翻面；外框130ms淡出，210/240ms分段翻轉，側面換圖，160ms 延遲及1.2s漸亮。背面保留反光與外框；縮放或雙指不誤翻，重開回正面。 |
 | 圖鑑 | 神殿背景、四邊流動光框、星塵；未解鎖問號、收藏數，開啟650ms／關閉450ms，手機降載。 |
@@ -79,7 +84,7 @@
 
 ## 6. 驗收與限制
 
-- 使用者定案 V6.0.30；清理前 Pages 成功。本次以正式依賴盤點、Git blob 比對、保留動態群組與選定音檔做靜態檢查。清理後實際 Pages run、畫面、字型、Safari、實機旋轉／縮放／音訊與 2K 效能另行驗證。
+- V6.0.30 已定案；V6.0.35 經授權直接發布供驗收。V6.0.35 原始素材及音訊不變，靜態差異及內嵌 JavaScript 語法已檢查。Pages run 以實際 commit 核對；實際 WebGL 著色器編譯、Safari、實機旋轉／縮放／音訊、平板與 2K 畫質／效能另行驗證。
 - 舊 V5.4.6／V6.0 的歷史測試證據保存在封存，不可推定最新版重新通過。
 - 已知限制：iPhone 進出／滑掉瀏覽器偶有輕微「搭」聲，根因未確定；iOS 旋轉、極端縮放及長時間效能未完整實機回歸。暫不為此犧牲已定案音質或視覺。
 - 修改前先讀本文件、維護指南及實際程式；建立候選、檢查及經使用者當次確認後發布。回復採正常新提交，不 force-push、不移動完成版／封存分支。
