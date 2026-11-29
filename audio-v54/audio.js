@@ -168,7 +168,7 @@ function charge(progress){
 }
 function releaseCharge(){const attempt=chargeAttempt;if(attempt?.node)shapeCharge(attempt.node,1,1);chargeAttempt=null;chargeGesture=false}
 
-async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true,volumeOverride=null){
+async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true){
   const cue=preset.cues[id];if(!foreground()||!cue?.on||(needsUnlock&&!await unlock()))return false;
   const list=activeByCue.get(id);if(list?.size>=5)return false;
   try{
@@ -176,15 +176,13 @@ async function playCue(id,delay=0,pan=0,offset=0,needsUnlock=true,volumeOverride
     const {buffer,url,format}=decoded,offsetMs=typeof offset==='function'?offset():offset,bufferOffset=Math.max(0,offsetMs/1000*cue.rate);if(!Number.isFinite(bufferOffset)||bufferOffset>=buffer.duration-.01)return false;
     const source=ctx.createBufferSource(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();source.buffer=buffer;source.playbackRate.value=cue.rate;filter.type='lowpass';filter.frequency.value=Math.min(ctx.sampleRate*.45,(targeted&&isOpeningCue(id))?targetEQ[id].lowpass:id==='tear'||id==='flip'?mix.paperHz:id==='click'?mix.clickHz:mix.otherHz);filter.Q.value=.707;source.connect(filter);routeCue(id,filter,gain);
     let end=gain;if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));gain.connect(p);end=p}end.connect(openingBus&&isOpeningCue(id)?openingBus:sfxBus);
-    const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),duration=(buffer.duration-bufferOffset)/Math.max(.01,cue.rate),volume=(volumeOverride??cue.volume)/100;
+    const at=ctx.currentTime+Math.max(0,(delay+cue.delay)/1000),duration=(buffer.duration-bufferOffset)/Math.max(.01,cue.rate),volume=(id==='book'&&mobileMix?20:cue.volume)/100;
     const attack=Math.min(id==='click'||id==='flip'||id==='tear'?.018:.035,duration*.18),release=Math.min(.085,duration*.35);
     gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+attack);gain.gain.setValueAtTime(volume,at+Math.max(attack,duration-release));gain.gain.linearRampToValueAtTime(0,at+duration);
     const node={source,gain,cue:id,ended:false};remember('sfx',id,node,{loop:false,bufferDuration:buffer.duration,playbackDuration:duration,scheduledDelay:Math.max(0,at-ctx.currentTime),offsetMs,format,url});register(id,node);source.start(at,bufferOffset);if(id==='intro')introSource=node;return true;
   }catch(error){console.warn(`${id} audio unavailable`,error);return false}
 }
 const emit=(id,delay=0,pan=0)=>playCue(id,delay,pan);
-// V6.0.26: same Book A cue; independent guide-control level for the existing mobile mix.
-const emitGuideControl=()=>playCue('book',0,0,0,true,mobileMix?20:30);
 async function playBgm(){
   if(!preset.bgm.on||(lifecycleRefined&&!gestureSeen)||bgmSource||!ctx||ctx.state!=='running'||!foreground())return false;if(bgmStarting)return bgmStarting;
   bgmStarting=(async()=>{try{const decoded=await load(`bgm:${preset.bgm.variant}`,bgmUrls());if(bgmSource||ctx.state!=='running'||!foreground())return false;const {buffer,url,format}=decoded,source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.loopStart=0;source.loopEnd=buffer.duration;source.connect(bgmBus);if(lifecycleRefined){const now=ctx.currentTime;bgmBus.gain.cancelScheduledValues(now);bgmBus.gain.setValueAtTime(0,now);bgmBus.gain.linearRampToValueAtTime(preset.bgm.volume/100*.42,now+1.8)}source.start();bgmSource=source;source.onended=()=>{if(bgmSource===source)bgmSource=null};history.push({type:'bgm',id:preset.bgm.variant,startedAt:performance.now(),loop:true,bufferDuration:buffer.duration,format,url});return true}catch(error){console.warn('Background audio unavailable',error);return false}finally{bgmStarting=null}})();return bgmStarting;
@@ -232,23 +230,10 @@ async function unlock({timeout=700}={}){
   resume.then(()=>{if(ctx.state==='running')onRunning()}).catch(()=>{});
   await Promise.race([resume.catch(()=>false),wait(timeout)]);if(ctx.state==='running'&&foreground()){onRunning();return true}return false;
 }
-function debug(){return {context:ctx?.state||'missing',audioSessionStatus,preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,lifecycle:lifecycleRefined?{gestureSeen,contextCreated:!!ctx,fadeInSeconds:1.8,gateTarget,explicitSuspend:false}:null,targeted:targeted?{mode:'H',settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
+function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,lifecycle:lifecycleRefined?{gestureSeen,contextCreated:!!ctx,fadeInSeconds:1.8,gateTarget,explicitSuspend:false}:null,targeted:targeted?{mode:'H',settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
 
-window.phoenixesAudio={preset,unlock,emit,emitGuideControl,charge,releaseCharge,introStart,introEnd,debug};
-let audioSessionStatus='not-attempted';
-// V6.0.21: only on a trusted iOS gesture, before creating/resuming Web Audio.
-function configureIOSPlayback(nav){
-  if(audioSessionStatus!=='not-attempted')return;
-  try{
-    const ios=/iPhone|iPad|iPod/i.test(nav.userAgent)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
-    if(!ios){audioSessionStatus='not-ios';return}
-    const session=nav.audioSession;
-    if(!session){audioSessionStatus='unsupported';return}
-    session.type='playback';
-    audioSessionStatus=session.type==='playback'?'playback':'not-applied';
-  }catch{audioSessionStatus='failed'}
-}
-const trustedUnlock=event=>{if(!event.isTrusted)return;if(lifecycleRefined){if(event.type==='pointerdown'&&event.pointerType!=='mouse')return;gestureSeen=true;if(foreground())configureIOSPlayback(navigator)}unlock({timeout:1200})};
+window.phoenixesAudio={preset,unlock,emit,charge,releaseCharge,introStart,introEnd,debug};
+const trustedUnlock=event=>{if(!event.isTrusted)return;if(lifecycleRefined){if(event.type==='pointerdown'&&event.pointerType!=='mouse')return;gestureSeen=true}unlock({timeout:1200})};
 for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,trustedUnlock,{capture:true,passive:true});
 document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.closest('.slot')||button.id==='pack')return;emit('click')},true);
 document.addEventListener('visibilitychange',()=>setBackground(document.hidden));
