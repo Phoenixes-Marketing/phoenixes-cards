@@ -1,9 +1,17 @@
-# 現行版本狀態｜V6.0.24（V6.0.20 FINAL COMPLETE 基準）
+# 現行版本狀態｜V6.0.25（V6.0.20 FINAL COMPLETE 基準）
 
 > **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.25｜指南操作與頁面切換音效統一（2026-11-29）
+
+- 使用者回報 V6.0.24 指南 Click B 即使提高至 80%，手機仍偏小聲，要求與頁面切換音效及音量一致。
+- 指南操作改用與頁面切換相同的 `emit('book')`，直接沿用 H preset Book A、30%、播放速率 0.8、延遲 0；同一音效素材、EQ 及播放路徑。移除 V6.0.24 獨立音量覆寫，audio.js 恢復至 V6.0.23 完全相同內容，保留 iOS playback 修正。
+- 普通 Click B 仍 35%，Master 90、BGM 110，其他音效及前版縮放、橫向修正均不變。音訊 script cache key、index/guide 版本更新至 V6.0.25；音檔與 preset.json 不變。
+- 程式 commit `06ed8498444a13588f26a22c593d3c6e2c93c397`；audio.js blob `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`；index blob `8d2d55a515dd33a5c661385f5d251487b45d5cc8`；guide blob `823701db6d588491589f8cc2dbe0f087869a20ac`。已讀回核對，實際手機聽感與 Pages 部署尚待驗證。
+- 回復點 V6.0.24 `0776979fd0c025ea61183ebf17481edc2c464515`；V6.0.20 FINAL COMPLETE 保留。
 
 ## V6.0.24｜指南點擊音量調整（2026-11-29）
 
@@ -51,12 +59,12 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.24 |
+| main 程式頁尾版本 | V6.0.25 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `1cdfbe55ab049dae7582518e2eef8f47311c9e36` |
-| 正式分支 guide.html blob | `1e22a9d911c41c8ecdbd78e31930498ba6618e2b` |
-| audio-v54/audio.js blob | `85b96c4d8de10f29fad7fa0c23a42920e36156a0`（V6.0.24 指南獨立音量，保留 iOS 相容性修正） |
+| 正式分支 index.html blob | `8d2d55a515dd33a5c661385f5d251487b45d5cc8` |
+| 正式分支 guide.html blob | `823701db6d588491589f8cc2dbe0f087869a20ac` |
+| audio-v54/audio.js blob | `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`（V6.0.25 恢復 V6.0.23 音訊引擎，保留 iOS 相容性修正） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
 | 修改前 V6.0.19 | `8824ef55cca8ffbc6ea3a455e957a31068d117c8` |
@@ -86,7 +94,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；V6.0.24 指南 Click B 使用獨立 80% 播放覆寫，H preset 的普通 Click 仍 35%。遊戲正式分支版本為 V6.0.24。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；V6.0.25 指南操作與頁面切換共用 Book A 30%，取消 V6.0.24 80% 覆寫；普通 Click 仍 35%。遊戲正式分支版本為 V6.0.25。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
