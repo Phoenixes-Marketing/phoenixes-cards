@@ -16,3 +16,6 @@ Quick start: inspect existing guide.html sections start, cards, field, turn, bat
 
 ## Draft 05.11 — superseding checkpoint
 Guide commit e280e396c84000af9166c885dcf76f86858e5805. User uploaded replacement card-combination.webp depicting 善後哥. Card sequence now 25 → 10 → 02; image alt updated and cache version added. Previous illustration mismatch superseded. Binary visual verification pending; no production changes.
+
+## Draft 05.12 — accepted final feature baseline
+User confirmed perfect on 2026-11-29. Guide commit 819ce6f9b3d3c25e1090bf4056b5b891e3086a6a. Static gilded energy arrows, feathered translucent navigation gradient, mobile opacity retained. Freeze hero/features and navigation appearance. Next phase Draft 06.0 quick start. Production untouched.
