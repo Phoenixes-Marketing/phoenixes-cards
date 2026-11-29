@@ -1,35 +1,38 @@
-# Phoenixes Cards｜V6.0.36 背景特效流暢度優化版
+# Phoenixes Cards｜V6.0.37 翻牌與指南桌機主視覺修正版
 
 日期：2026-11-30（台灣時間）
-狀態：使用者回報 V6.0.35 整體可接受，但飛卡時背景降幀明顯；授權直接發布 V6.0.36 供實機驗收，尚未指定本版 FINAL COMPLETE。V6.0.30 為可回復的已定案完成版。
+狀態：使用者回報 V6.0.36 整體可接受，提出翻牌最窄處黑色殘影及桌機指南立繪過小；授權直接發布 V6.0.37 供實機驗收，尚未指定本版 FINAL COMPLETE。V6.0.30 為可回復的已定案完成版。
 
 ## 1. 現行版本與回復點
 
 | 項目 | 依據 |
 | --- | --- |
 | 正式入口 | [抽卡](https://phoenixes-marketing.github.io/phoenixes-cards/) ／ [指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| 現行程式 | V6.0.36 |
+| 現行程式 | V6.0.37 |
 | 上一個完成版快照 | [baseline/v6.0.30-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) |
 | 清理前完整封存 | [archive/v6.0.30-pre-cleanup](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/archive/v6.0.30-pre-cleanup) → `2bb6764710f398e8e9484b6b70bc8ae8c822e697` |
 | V6.0.30 程式修改 commit | `fd26e5f291226a24ef75dadc39fb4d39d9ab294e` |
-| index.html blob | `50b6ed38aa4f9a367cf9fd1198c58caef0b8f0ff` |
-| guide.html blob | `1f0f635467d06a8fea0faa71e57289049a607b1e` |
+| index.html blob | `9aeaba81c079b8fc3873934cf3a81eaff5a8bdb6` |
+| guide.html blob | `c7b1f6e3f6656c0148b29bef8a41a1be51356b9b` |
 | audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232` |
 | preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
 | 清理前 Pages | [成功 run 46282267157](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46282267157) |
-| V6.0.36 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
+| V6.0.37 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
 | 正式資產與檢查 | [PRODUCTION-ASSETS.json](PRODUCTION-ASSETS.json)、[維護指南](REPOSITORY-GUIDE.md) |
 
 完成版及 archive 分支按管理約定保留不動，未宣稱已設定 branch protection。舊版本 V6.0.28、V6.0.20、V5.4.6 等全部保留，見 [HISTORY](HISTORY.md)。
 
 ## 2. 最新變更與既有定案
 
+- V6.0.37：一般／快速翻牌、SR 特寫初次揭曉與檢視正背面切換採單面、透明最窄交界切換。桌機保留兩段 3D 旋轉（最窄 ±87°，避免精確 90°），手機維持單面 scaleX；原 550／420ms、檢視 130ms 外框淡出與 210／240ms 旋轉、音效及收藏觸發不變。半段最後與次段起始透明，避免雙面合成黑色殘影；SR 外框於正面切換後開始原漸亮時序。已模擬四種翻牌時長及單面交界，真實瀏覽器合成仍待驗收。
+- 指南：寬度 ≥1280px 的細指標、hover 桌機主視覺獨立於 1220px 閱讀欄，依 viewport 寬高等比例成長，寬度最多 2880px，保留七立繪原始比例及相對位置、光暈／漂浮卡牌。略放大主視覺標題與副標；下方教學及手機、平板規則不變。無觸控滑鼠桌機不因初始小視窗被永久判為 mobile，保持桌機高解析圖層。驗證 CSS 尺寸公式，尚無實機／瀏覽器截圖驗收。V6.0.36 背景排程、爆發光線、卡包及素材不改。
+
 - V6.0.36：只調整背景 WebGL 排程，移除開包／飛卡固定降幀與輪替繪製。五個可見圖層同步繪製；保留高／中／低基準間隔 60／90／130ms。以 rAF 畫格間隔、慢幀比例及 CPU 提交耗時，每約 500ms 估算負載；連續兩個過載視窗（或單次嚴重過載）加一級，連續三個健康視窗逐級恢復。額外間隔 0／20／40／70ms，總間隔上限 190ms。此非 GPU 精確計時；實際流暢度仍需裝置驗證。隱藏、圖鑑與檢視暫停；恢復不補繪錯過畫格。所有 CSS、解析度公式、紋理、著色器、開包爆發光線、音效及收藏皆不變。模擬測試已驗證各畫質同步、過載降頻、恢復及暫停／恢復。診斷見 window.phoenixesVfxStatus。
 
 - V6.0.35：依使用者決策徹底移除**卡包開口冒出的金紫煙霧**（著色器分支、專用紋理上傳、逐幀進度及消散運算、舊空畫布與回呼）；不再新增煙霧備援，不恢復淘汰色帶。**背景底部煙霧及三道光流保留**。
 - 背景採 V6.0.31 已由使用者回報改善破圖的預乘 Alpha 路徑，優先 highp；沿用 V6.0.32 時鐘與輪替更新修正、平板獨立像素預算；裝置降載優先調整更新頻率。背景素材、原始版面 CSS 不變。
 - 開包爆發光線獨立成 burst-only WebGL；保留 V6.0.30 原始光線著色公式與固定種子紋理，僅在 tear 期間繪製，預計算縱向紋理因子；預乘 Alpha/highp 優先，無法建立或失去 WebGL 時使用既有 rays.webp 動畫備援。保留蓄力光芒、粒子、尺寸、飛卡、指南、收藏與音訊。V6.0.31–34 煙霧實驗未採用。
-- V6.0.35 移除開口冒煙後使用者回報整體可接受；V6.0.36 為後續正式發布驗收版，實機畫質、iPad/Android/Safari/桌機飛卡與背景流暢度仍待確認。
+- V6.0.35 移除開口冒煙後使用者回報整體可接受，V6.0.36 背景流暢度回報可接受；V6.0.37 翻牌及桌機指南待實機驗收。
 
 - V6.0.30：撤回 V6.0.29 極簡光曜及 23 款 Button Lab；恢復 V6.0.28 金框按鈕與橫幅、指南回到頂端按鈕。暫停改按鈕外觀。
 - 主要操作與導航使用指南 Cinzel / Noto Serif TC 600，桌機 15px、手機 13px／小螢幕 12px、開包 15–18px、字距 .05–.08em；戰場及戰鬥計算按鈕 500、.035em。維持原外框、功能與 serif fallback。

@@ -22,6 +22,8 @@ for(const e of inventory.files){
 const index=read('index.html'),guide=read('guide.html'),audio=read('audio-v54/audio.js'),preset=JSON.parse(read('audio-v54/preset.json'));
 assert(index.includes(expected),'Main version missing');
 assert(guide.includes(expected),'Guide version missing');
+assert(index.includes('flipSingleFace(slot,')&&index.includes('flipSingleFace(hero,')&&index.includes('flipHalfFrames(false,true,side)'),'Single-plane flip regression');
+assert(guide.includes('id="v6037-desktop-hero-fit"')&&guide.includes('--guide-hero-width:min('),'Desktop guide responsive hero regression');
 assert(!index.includes('openingTurn')&&!index.includes('if(opening&&i>1'),'Fixed opening-time background throttling reintroduced');
 assert(index.includes('status.backgroundCadenceMs')&&index.includes('measureLoad(now)'),'Adaptive synchronized background scheduler missing');
 // V6.0.35: prevent reintroduction of removed pack-mouth smoke; retain background mist and ray burst.

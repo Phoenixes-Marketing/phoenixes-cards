@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script id="v6022-guide-image-recovery">
-(()=>{const root=document.documentElement;const mobile=matchMedia('(max-width:720px), (pointer:coarse) and (hover:none)').matches;root.classList.toggle('guide-mobile',mobile);window.phoenixesGuideMobile=mobile;
+(()=>{const root=document.documentElement;const mouseDesktop=matchMedia('(hover:hover) and (pointer:fine)').matches&&!(navigator.maxTouchPoints>0);const mobile=!mouseDesktop&&matchMedia('(max-width:720px), (pointer:coarse) and (hover:none)').matches;root.classList.toggle('guide-mobile',mobile);window.phoenixesGuideMobile=mobile;
 const retried=new WeakMap();
 document.addEventListener('error',event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.complete||img.naturalWidth)return;
 try{const raw=img.currentSrc||img.getAttribute('src');if(!raw)return;const url=new URL(raw,location.href);if(url.origin!==location.origin)return;const attempt=url.searchParams.has('guide-retry')||retried.get(img)===url.pathname;
@@ -339,6 +339,21 @@ html body :is(.zone-tabs button,#battle .battle-calc-tabs button){font-family:"C
 @media(max-width:420px){
  html body header .guide-nav-actions .return-draw{font-size:12px;letter-spacing:.05em;padding-inline:8px}
 }
+</style><style id="v6037-desktop-hero-fit">
+/* Only the cinematic hero breaks out of the 1220px reading column.
+   Preserve the desktop composition's approximately 1220:690 aspect and mobile/touch rules. */
+@media(min-width:1280px) and (hover:hover) and (pointer:fine){
+ html:not(.guide-mobile) main>.hero.hero-v3{
+  --guide-hero-width:min(calc(100vw - 40px),2880px,max(1220px,calc(180vh - 80px)));
+  width:var(--guide-hero-width);max-width:none;
+  height:calc(var(--guide-hero-width) * .56557377);
+  margin-inline:calc((100% - var(--guide-hero-width)) / 2);
+ }
+ html:not(.guide-mobile) main>.hero.hero-v3 .v3-scene{inset:calc(var(--guide-hero-width) * .057377) 0 13%}
+ html:not(.guide-mobile) main>.hero.hero-v3 .v3-person[src*="/north.webp"]{top:calc(10% - var(--guide-hero-width) * .019672)}
+ html:not(.guide-mobile) main>.hero.hero-v3 .hero-copy h1{font-size:clamp(56px,calc(var(--guide-hero-width) * .0459),88px)}
+ html:not(.guide-mobile) main>.hero.hero-v3 .hero-copy p{font-size:clamp(16px,calc(var(--guide-hero-width) * .0131),22px)}
+}
 </style></head>
 <body id="top">
 <header><div class="top"><img class="logo" src="./assets/ui/phoenixes-logo.webp" alt="封王 Phoenixes"><div class="guide-nav-actions"><a class="return-draw" href="./index.html?collection=1" data-guide-collection>收藏圖鑑</a><a class="return-draw" href="./index.html" data-guide-close>返回抽卡</a></div></div></header>
@@ -350,7 +365,7 @@ html body :is(.zone-tabs button,#battle .battle-calc-tabs button){font-family:"C
 <div class="q61-divider major-unified" aria-hidden="true"><i></i></div><section id="win"><div class="heading"><span class="number">07</span><div><small>VICTORY</small><h2>決定勝負</h2></div></div><div class="victory-conditions"><div class="victory-condition"><div class="victory-value"><small>LIFE POINTS</small><b>0</b></div><strong>生命值歸零</strong><p>使對方生命值降至 0</p></div><div class="victory-condition"><div class="victory-value"><small>DECK</small><b class="deck-out">OUT</b></div><strong>牌組耗盡</strong><p>對方必須抽牌時，無牌可抽</p></div></div><p class="victory-outcome">達成任一條件，即獲得勝利。</p></section>
 <div class="q61-divider major-unified" aria-hidden="true"><i></i></div><div class="ending victory-finale"><h2>DUEL START.</h2><p class="finale-tagline">收藏只是序章，決鬥才是開始。</p><div class="finale-invite"><p>想體驗實體卡牌對戰？</p><p>歡迎向製作者索取卡牌圖檔，自行印製專屬牌組。</p></div><p class="finale-note">本企劃為非官方二創，僅供內部娛樂交流。</p><a class="gold-button" href="#top">回到頂端 ↑</a></div>
 </main><dialog id="card-view" aria-label="卡牌放大檢視"><button id="close-card" aria-label="關閉卡牌">×</button><img id="large-card" alt=""><div id="large-name"></div></dialog>
-<footer class="guide-footer"><span>Phoenixes: Internal edition | V6.0.36</span></footer>
+<footer class="guide-footer"><span>Phoenixes: Internal edition | V6.0.37</span></footer>
 <script>
 const phases=[['抽牌階段','從自己的牌組抽 1 張牌。先攻的第一回合也要抽。'],['準備階段','處理指定在準備階段發動或處理的效果。'],['主要階段一','出勤或蓋放同仁、發動魔法、蓋放陷阱，或使用符合條件的效果。'],['戰鬥階段','使用攻擊表示的同仁攻擊對方。先攻首回合不能進入。'],['主要階段二','戰鬥後可再進行主要階段操作，但不會多獲得一次通常出勤。'],['結束階段','處理結束階段的效果；手牌超過 6 張時捨棄到 6 張，換對方回合。']];
 const phaseButtons=[...document.querySelectorAll('.phase')];
