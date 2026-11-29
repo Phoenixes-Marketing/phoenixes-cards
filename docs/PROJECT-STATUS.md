@@ -1,9 +1,16 @@
-# 現行版本狀態｜V6.0.29（V6.0.28 FINAL COMPLETE 基準）
+# 現行版本狀態｜V6.0.30（V6.0.28 FINAL COMPLETE 基準）
 
 > **使用者最新指定 V6.0.28 為目前最佳完整版。** 原 V6.0.20 基準亦完整保留。 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
-更新：2026-11-29（台灣時間）
+更新：2026-11-30（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.30｜恢復原金框與指南宋體按鈕文字（2026-11-30）
+
+- 使用者不採用 V6.0.29 極簡光曜及 Button Lab 1–3 候選外觀，要求恢復原金框素材，暫停按鈕造型改版。兩頁移除 V6.0.29 專用 CSS，回到 V6.0.28 原按鈕、橫幅、指南回到頂端按鈕樣式；不改原始圖片。
+- 新增兩頁 `v6030-guide-serif-buttons` 字體樣式。主要導航與操作按鈕沿用指南的 Cinzel / Noto Serif TC 字體組合，字重 600；導航桌機 15px、手機 13px／小螢幕 12px，開包 15–18px，字距 .05–.08em，適度調整水平內距、維持原按鈕外框尺寸與功能。指南戰場區域與戰鬥計算文字按鈕維持較輕的 500 字重，字距 .035em，原字級保留；圖示、圓點不修改。主頁另加 Noto Serif TC 600 字形子集（涵蓋動態按鈕標籤），既有頁尾 500 字重及指南字型載入不變。外部字型未載入時採 serif fallback。
+- Button Lab 3 保留於 `button-lab.html`，共 23 款，未套用至正式版。所有測試頁成果、V6.0.28 FINAL COMPLETE 基準及 V6.0.20 舊基準均保留。V6.0.29 正式外觀回復點 `c84c8cf89aad609ed8d1a192646877996747e572`。
+- 程式 commit `fd26e5f291226a24ef75dadc39fb4d39d9ab294e`；index blob `d1b24759fdc503a329be798e7e84c46243dfdf4f`；guide blob `d05346cfd8a06aa1c24fc169336e1f2c1721fba0`；audio.js blob `ca3f025d657908810a946569ab9c44df46fbb232`（V6.0.28 不變）。已比對確認 index/guide 所有原 JavaScript 完全不變；相對 V6.0.28 僅新增字體 CSS、主頁字型子集與更新兩頁版本。音訊、抽卡、指南縮放與旋轉保護均保留；實際字型載入、手機顯示及 Pages 部署待驗收。
 
 ## V6.0.29｜A 極簡光曜按鈕與橫幅（2026-11-29）
 
@@ -86,11 +93,11 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.29 |
+| main 程式頁尾版本 | V6.0.30 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `257f662e98a992157325d7ef54ace685409229e7` |
-| 正式分支 guide.html blob | `7eb46cf306f547b0743edba5c0a97db56d0139b0` |
+| 正式分支 index.html blob | `d1b24759fdc503a329be798e7e84c46243dfdf4f` |
+| 正式分支 guide.html blob | `d05346cfd8a06aa1c24fc169336e1f2c1721fba0` |
 | audio-v54/audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232`（V6.0.28 手機 Book A 10%） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
@@ -121,7 +128,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.27 取消 V6.0.21 強制 Playback，恢復原本預設 Web Audio 模式；V6.0.28 所有 Book A 手機 10%、電腦 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.29。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.27 取消 V6.0.21 強制 Playback，恢復原本預設 Web Audio 模式；V6.0.28 所有 Book A 手機 10%、電腦 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.30。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
