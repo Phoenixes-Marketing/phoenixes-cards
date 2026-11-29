@@ -22,3 +22,7 @@ Scope: codex/v6.0-how-to-play-draft only. Production main remains unchanged.
 - Guide commit: 1b5487ad84f4017a56c607f6b24716d6892a9b6f
 - Keep one feature heading, move compact two-deck illustration to preparation section, retain existing four setup stats and rules. Remove header max-width constraint. Hero and assets unchanged.
 - JS syntax checked; browser visual validation pending.
+
+## Draft 05.3 — heading hierarchy and hero reveal
+- Guide commit: 858570c8bbbdda9b117c074abada9b1598c03c1b
+- DUEL STRATEGY / 戰術的無限可能; smaller H2/H3 and English labels, subtle divider. Coordinate image decode with 950ms reveal and 3500ms fallback; defer particle and energy initialization until reveal. Existing assets unchanged; no compression or browser performance measurements. JS syntax checked.
