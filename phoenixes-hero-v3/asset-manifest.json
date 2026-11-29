@@ -1,0 +1,242 @@
+{
+  "version": "hero-v3",
+  "generatedAt": "2026-11-29",
+  "assets": {
+    "PROMPTS.md": {
+      "bytes": 2049,
+      "sha256": "24af18e432d29dbb64ad6d1448a6ac9944e57b49523cc8c55f7b2907a369e1b6"
+    },
+    "QA_REPORT.md": {
+      "bytes": 1267,
+      "sha256": "412564ede77a35fda1d4c74b039281b596fd0173a432ce505807897096a5f69e"
+    },
+    "README.md": {
+      "bytes": 1381,
+      "sha256": "f48c893aa3e5710bb490940f04510a60b91e2a9b9a714d5afe6505aa7b6cf5b5"
+    },
+    "background/gallery-starfield.webp": {
+      "bytes": 1692324,
+      "sha256": "0ca274e134b80859f6738d645f16da1e4396145327236e425d5a4ee1ec6a22d9",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "hasAlpha": false
+    },
+    "cards/card-back-original.png": {
+      "bytes": 2299140,
+      "sha256": "778cd0aeca7fdac6467cab14213ee590031acb52c2517573e4fac54dc9c8efaa",
+      "width": 1001,
+      "height": 1462,
+      "format": "png",
+      "hasAlpha": false
+    },
+    "cards/card-back.webp": {
+      "bytes": 454474,
+      "sha256": "9c9542cf56dcc7544f6a6aacdb6d7bd4f1113392e6158fef11b796366c4e3f4a",
+      "width": 1001,
+      "height": 1462,
+      "format": "webp",
+      "hasAlpha": false
+    },
+    "characters/king.webp": {
+      "bytes": 246392,
+      "sha256": "bd28d4ed583a1ca237541b02d02d1d520414d81d970b91c054cb286173dacb73",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 509872,
+        "opaquePixels": 674948
+      }
+    },
+    "characters/north-glasses-male.webp": {
+      "bytes": 274532,
+      "sha256": "b00fd3518b40be95c98c9b4cfa4c537302c44590776bf23c9aed0824bbbe6fe2",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 572216,
+        "opaquePixels": 604148
+      }
+    },
+    "characters/north-mask-male.webp": {
+      "bytes": 259480,
+      "sha256": "89c474fc2e33c33de397c3b6d3790788541f6a7a7af33b2ae2e77f5fb53da1d8",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 651681,
+        "opaquePixels": 524896
+      }
+    },
+    "characters/north.webp": {
+      "bytes": 305138,
+      "sha256": "4d4a6eb9a9f86cf2a1f61189015294045a67ad5a2c7a0acee171c0356dd6d222",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 512462,
+        "opaquePixels": 673509
+      }
+    },
+    "characters/queen-hat-male.webp": {
+      "bytes": 273564,
+      "sha256": "c884b05cd3fc53a46aa564edff44d2f2c5d4645caa05e302d7526e4aea3f4fbd",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 590917,
+        "opaquePixels": 590833
+      }
+    },
+    "characters/queen-middle-male.webp": {
+      "bytes": 234420,
+      "sha256": "573f949314c51b0dca65365b0315df4272537eed301f742ef665b564ff26c0b5",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 586597,
+        "opaquePixels": 600781
+      }
+    },
+    "characters/queen.webp": {
+      "bytes": 262762,
+      "sha256": "dbe7aa28663ffa122ccf5975e5f29c31f241a18dcf317bb00cf1c8c6999d0343",
+      "width": 900,
+      "height": 1350,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 900,
+        "height": 1350,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 255,
+        "transparentPixels": 417863,
+        "opaquePixels": 762602
+      }
+    },
+    "effects/gold-star-glints.webp": {
+      "bytes": 131532,
+      "sha256": "f7fc9c9f0ba98d8cc682a341bbe3ae2df8c896458ce7d5ea002a53e41fd088dd",
+      "width": 1279,
+      "height": 720,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 1279,
+        "height": 720,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 252,
+        "transparentPixels": 684065,
+        "opaquePixels": 132
+      }
+    },
+    "effects/gold-violet-halo.webp": {
+      "bytes": 16272,
+      "sha256": "baa0f097d189c21cd2e5849d04e0d6a6982dc49a49d268ff47ce1ada43d9f81a",
+      "width": 640,
+      "height": 640,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 640,
+        "height": 640,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 150,
+        "transparentPixels": 210871,
+        "opaquePixels": 0
+      }
+    },
+    "effects/light-ribbons-red-blue.webp": {
+      "bytes": 224696,
+      "sha256": "2feeb88c3d341db77751085d5805fd364945898818ca3919fbb9a1c4a0f8934a",
+      "width": 1279,
+      "height": 720,
+      "format": "webp",
+      "hasAlpha": true,
+      "alpha": {
+        "width": 1279,
+        "height": 720,
+        "channels": 4,
+        "hasAlpha": true,
+        "alphaMin": 0,
+        "alphaMax": 249,
+        "transparentPixels": 400113,
+        "opaquePixels": 0
+      }
+    },
+    "layout.json": {
+      "bytes": 1750,
+      "sha256": "6a5b417c21303576bcaf549af639acdd0c7bdff3e02a88114cc386add5d1be28"
+    },
+    "preview/hero-v3-composite.jpg": {
+      "bytes": 739461,
+      "sha256": "33dae6dbefb478a697155816b1f65334a7959b76b3143beb1ca35884b13555f8",
+      "width": 1672,
+      "height": 941,
+      "format": "jpeg",
+      "hasAlpha": false
+    },
+    "preview/hero-v3-composite.webp": {
+      "bytes": 468688,
+      "sha256": "5fd8c859ee16a05ed83518bdcf218138c7c529a0c3e6ff17d675d606bb43019c",
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "hasAlpha": false
+    }
+  }
+}
