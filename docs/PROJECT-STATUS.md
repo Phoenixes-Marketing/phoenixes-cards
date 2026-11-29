@@ -1,28 +1,31 @@
-# Phoenixes Cards｜V6.0.37 翻牌與指南桌機主視覺修正版
+# Phoenixes Cards｜V6.0.38 FINAL COMPLETE
 
 日期：2026-11-30（台灣時間）
-狀態：使用者回報 V6.0.36 整體可接受，提出翻牌最窄處黑色殘影及桌機指南立繪過小；授權直接發布 V6.0.37 供實機驗收，尚未指定本版 FINAL COMPLETE。V6.0.30 為可回復的已定案完成版。
+狀態：使用者確認 V6.0.37 整體可接受，要求最後微調指南文字光暈、內部細分隔線及同型卡面展示尺寸後直接發布，並指定 V6.0.38 為最終完成版（FINAL COMPLETE）。此為使用者定案里程碑，不等同完整跨裝置實機回歸已完成。
 
 ## 1. 現行版本與回復點
 
 | 項目 | 依據 |
 | --- | --- |
 | 正式入口 | [抽卡](https://phoenixes-marketing.github.io/phoenixes-cards/) ／ [指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| 現行程式 | V6.0.37 |
+| 現行程式 | V6.0.38 FINAL COMPLETE |
+| 本次完成版快照 | [baseline/v6.0.38-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.38-final-complete) |
 | 上一個完成版快照 | [baseline/v6.0.30-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) |
 | 清理前完整封存 | [archive/v6.0.30-pre-cleanup](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/archive/v6.0.30-pre-cleanup) → `2bb6764710f398e8e9484b6b70bc8ae8c822e697` |
 | V6.0.30 程式修改 commit | `fd26e5f291226a24ef75dadc39fb4d39d9ab294e` |
-| index.html blob | `9aeaba81c079b8fc3873934cf3a81eaff5a8bdb6` |
-| guide.html blob | `c7b1f6e3f6656c0148b29bef8a41a1be51356b9b` |
+| index.html blob | `ffc1fa9c3fcf8b340615c0a7065865060ac3fcdf` |
+| guide.html blob | `b16377bffaaca310bbe60413c92170cdb7daba74` |
 | audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232` |
 | preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
 | 清理前 Pages | [成功 run 46282267157](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46282267157) |
-| V6.0.37 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
+| V6.0.38 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
 | 正式資產與檢查 | [PRODUCTION-ASSETS.json](PRODUCTION-ASSETS.json)、[維護指南](REPOSITORY-GUIDE.md) |
 
 完成版及 archive 分支按管理約定保留不動，未宣稱已設定 branch protection。舊版本 V6.0.28、V6.0.20、V5.4.6 等全部保留，見 [HISTORY](HISTORY.md)。
 
 ## 2. 最新變更與既有定案
+
+- V6.0.38 FINAL COMPLETE：指南勝利條件及 DUEL START. 的背景光暈以明確橢圓半徑在區塊邊界前淡出，文字陰影、色彩及原字級不變。閱讀欄在所有尺寸建立 inline-size 查詢容器，七條細分隔線統一按內容寬度72%，不得以 viewport 取代；主分隔線維持原寬。出勤規則與卡牌表示採相同650px 三欄格線、共享單卡寬度（65–132px 自適應，窄欄可低於65px以容納橫放卡）、正方形展示槽；守備卡保持原90度旋轉與原卡比例。認識卡牌桌機三欄式共用卡寬；手機異形橫排卡片、牌組堆疊、反轉範例及互動計算保留原設計。原圖、原文字、主視覺放大、抽卡頁（僅版本號更新）、所有 JS 邏輯與音效不變。驗證 CSS 尺寸公式、原圖引用與內嵌 JavaScript；實際瀏覽器視覺仍需使用者確認。
 
 - V6.0.37：一般／快速翻牌、SR 特寫初次揭曉與檢視正背面切換採單面、透明最窄交界切換。桌機保留兩段 3D 旋轉（最窄 ±87°，避免精確 90°），手機維持單面 scaleX；原 550／420ms、檢視 130ms 外框淡出與 210／240ms 旋轉、音效及收藏觸發不變。半段最後與次段起始透明，避免雙面合成黑色殘影；SR 外框於正面切換後開始原漸亮時序。已模擬四種翻牌時長及單面交界，真實瀏覽器合成仍待驗收。
 - 指南：寬度 ≥1280px 的細指標、hover 桌機主視覺獨立於 1220px 閱讀欄，依 viewport 寬高等比例成長，寬度最多 2880px，保留七立繪原始比例及相對位置、光暈／漂浮卡牌。略放大主視覺標題與副標；下方教學及手機、平板規則不變。無觸控滑鼠桌機不因初始小視窗被永久判為 mobile，保持桌機高解析圖層。驗證 CSS 尺寸公式，尚無實機／瀏覽器截圖驗收。V6.0.36 背景排程、爆發光線、卡包及素材不改。
@@ -32,12 +35,12 @@
 - V6.0.35：依使用者決策徹底移除**卡包開口冒出的金紫煙霧**（著色器分支、專用紋理上傳、逐幀進度及消散運算、舊空畫布與回呼）；不再新增煙霧備援，不恢復淘汰色帶。**背景底部煙霧及三道光流保留**。
 - 背景採 V6.0.31 已由使用者回報改善破圖的預乘 Alpha 路徑，優先 highp；沿用 V6.0.32 時鐘與輪替更新修正、平板獨立像素預算；裝置降載優先調整更新頻率。背景素材、原始版面 CSS 不變。
 - 開包爆發光線獨立成 burst-only WebGL；保留 V6.0.30 原始光線著色公式與固定種子紋理，僅在 tear 期間繪製，預計算縱向紋理因子；預乘 Alpha/highp 優先，無法建立或失去 WebGL 時使用既有 rays.webp 動畫備援。保留蓄力光芒、粒子、尺寸、飛卡、指南、收藏與音訊。V6.0.31–34 煙霧實驗未採用。
-- V6.0.35 移除開口冒煙後使用者回報整體可接受，V6.0.36 背景流暢度回報可接受；V6.0.37 翻牌及桌機指南待實機驗收。
+- V6.0.35 移除開口冒煙後使用者回報整體可接受，V6.0.36 背景流暢度回報可接受；V6.0.37 整體回報可接受，V6.0.38 最後指南微調由使用者定案；仍未完成全面跨裝置回歸。
 
 - V6.0.30：撤回 V6.0.29 極簡光曜及 23 款 Button Lab；恢復 V6.0.28 金框按鈕與橫幅、指南回到頂端按鈕。暫停改按鈕外觀。
 - 主要操作與導航使用指南 Cinzel / Noto Serif TC 600，桌機 15px、手機 13px／小螢幕 12px、開包 15–18px、字距 .05–.08em；戰場及戰鬥計算按鈕 500、.035em。維持原外框、功能與 serif fallback。
 - V6.0.22–23 手機縮放、旋轉、圖層載入與記憶體保護；V6.0.27 回復預設 Web Audio、遵循手機靜音；V6.0.28 手機 Book A 10%、桌機 30%。
-- 本次整理為 repo 維護：不升遊戲版本、不改正式執行程式、素材路徑、收藏鍵、卡牌資料或音訊混音。未引用舊檔及原型移出 main，完整留存封存分支。
+- V6.0.30 整理為 repo 維護：不升遊戲版本、不改正式執行程式、素材路徑、收藏鍵、卡牌資料或音訊混音。未引用舊檔及原型移出 main，完整留存封存分支。
 
 ## 3. 正式功能及不可破壞的規格
 
@@ -61,7 +64,7 @@
 - 實體玩法：相同40張固定牌組、8000生命值、起手5張；通常出勤每回合一次，四星以下免祭品，五至六星解放1個祭品，特殊出勤依效果無次數限制，唯一七星依效果特殊出勤。先攻抽牌但不可戰鬥。規則以實際指南文字為準，不自行調整。
 - 術語：同仁、出勤、工作區、魔陷區、牌組區、休假區、辭退區、裏側；教學我方／對方。場地座標參考 `guide-ui/field/field-layout-v2.json`，不任意重排。
 - 四步驟 WebP 輪播：抽牌、戰術部署、進入戰鬥、回合交替；滑動、拖曳、箭頭、圓點，不自動播放。部署插圖無匕首。
-- 章節金色菱形分隔線、主區全寬1px、細線72%；桌機留白32/24/14px、手機22/16/10px。戰鬥計算三情境、ATK/DEF比較、LP變動；補充四項可收合。勝利條件：對方 LP 歸零或應抽牌時無牌可抽。
+- 章節金色菱形分隔線、主區全寬1px、細線為閱讀欄72%；桌機留白32/24/14px、手機22/16/10px。三欄單卡展示尺寸統一，出勤與卡牌表示的橫／直卡維持相同卡面比例，窄視窗自適應。戰鬥計算三情境、ATK/DEF比較、LP變動；補充四項可收合。勝利條件：對方 LP 歸零或應抽牌時無牌可抽。
 - 實體印製圖檔私下索取、自行印製；非官方二創內部交流。指南頁尾沿用抽卡字體500、暖金 #e4c99a。
 
 ## 5. 正式音訊 H
@@ -89,7 +92,7 @@
 
 ## 6. 驗收與限制
 
-- V6.0.30 已定案；V6.0.35 經授權直接發布供驗收。V6.0.35 原始素材及音訊不變，靜態差異及內嵌 JavaScript 語法已檢查。Pages run 以實際 commit 核對；實際 WebGL 著色器編譯、Safari、實機旋轉／縮放／音訊、平板與 2K 畫質／效能另行驗證。
+- V6.0.38 由使用者定案 FINAL COMPLETE；原始素材、音訊及遊戲邏輯不變，靜態差異、CSS 尺寸計算及內嵌 JavaScript 語法已檢查。未進行真實瀏覽器截圖或完整實機回歸。Pages run 以實際 commit 核對；實際 WebGL 著色器編譯、Safari、實機旋轉／縮放／音訊、平板與 2K 畫質／效能另行驗證。
 - 舊 V5.4.6／V6.0 的歷史測試證據保存在封存，不可推定最新版重新通過。
 - 已知限制：iPhone 進出／滑掉瀏覽器偶有輕微「搭」聲，根因未確定；iOS 旋轉、極端縮放及長時間效能未完整實機回歸。暫不為此犧牲已定案音質或視覺。
 - 修改前先讀本文件、維護指南及實際程式；建立候選、檢查及經使用者當次確認後發布。回復採正常新提交，不 force-push、不移動完成版／封存分支。

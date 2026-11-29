@@ -22,6 +22,9 @@ for(const e of inventory.files){
 const index=read('index.html'),guide=read('guide.html'),audio=read('audio-v54/audio.js'),preset=JSON.parse(read('audio-v54/preset.json'));
 assert(index.includes(expected),'Main version missing');
 assert(guide.includes(expected),'Guide version missing');
+assert(guide.includes('main{container-type:inline-size}\nmain .guide-minor-divider')&&guide.includes('width:72cqw;max-width:100%'),'Guide divider reference regression');
+assert(guide.includes('id="v6038-guide-final-polish"')&&guide.includes('--guide-demo-card-width:clamp(65px,14vw,132px)'),'Guide shared teaching card scale missing');
+assert((guide.match(/class="guide-demo-card-art"/g)||[]).length===3&&(guide.match(/class="q70-position-art guide-demo-card-art"/g)||[]).length===3,'Guide teaching card wrappers missing');
 assert(index.includes('flipSingleFace(slot,')&&index.includes('flipSingleFace(hero,')&&index.includes('flipHalfFrames(false,true,side)'),'Single-plane flip regression');
 assert(guide.includes('id="v6037-desktop-hero-fit"')&&guide.includes('--guide-hero-width:min('),'Desktop guide responsive hero regression');
 assert(!index.includes('openingTurn')&&!index.includes('if(opening&&i>1'),'Fixed opening-time background throttling reintroduced');
