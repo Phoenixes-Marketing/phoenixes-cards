@@ -1,5 +1,5 @@
 {
-  "version": "V6.0.31",
+  "version": "V6.0.32",
   "preCleanupCommit": "2bb6764710f398e8e9484b6b70bc8ae8c822e697",
   "policy": "Includes direct references and conservative dynamic groups. Hashes are Git blob SHA-1, not file SHA-256. Update inventory when production files change.",
   "files": [
@@ -846,12 +846,12 @@
     {
       "path": "guide.html",
       "bytes": 169801,
-      "gitBlob": "0e4fae711d5f44a27ceb6dda33c345e5d7a87788"
+      "gitBlob": "7506c6868cef1a4803ce4aca6752ab135449bdba"
     },
     {
       "path": "index.html",
-      "bytes": 184618,
-      "gitBlob": "fcfc72cf55aec068af7bec852ec3e45e603ec5aa"
+      "bytes": 190690,
+      "gitBlob": "dacdf1254156b090024201e4ea9e941d0ffa73b7"
     },
     {
       "path": "manifest.webmanifest",
@@ -984,5 +984,5 @@
       "gitBlob": "dd82342278a4cf7f9c5bbcf0c48c0f3d49deff19"
     }
   ],
-  "candidateBaseCommit": "75899a50e5812909ba3f9d1017f005ae970fbea9"
+  "candidateBaseCommit": "fd76d173a087b8470a281a005d5b4c49cb3c1ccc"
 }
