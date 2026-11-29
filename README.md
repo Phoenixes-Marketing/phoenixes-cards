@@ -2,15 +2,17 @@
 
 非官方二創、公司內部娛樂用途。以封王日常為靈感的抽卡收藏遊戲。
 
-**目前正式版本：V6.0（2026-11-29，正式部署與自動化驗收完成）**
+**目前正式分支版本：V6.0.20 FINAL COMPLETE（2026-11-29，使用者指定最佳完整版；程式與基準已保存，最新 Pages 部署待確認）**
 
-V6.0 新增完整遊玩指南；抽卡、收藏、卡牌檢視與音訊沿用使用者已驗收的 V5.4.6 FINAL COMPLETE。
+V6.0.20 完成指南階段的版面、教學、轉場與頁尾優化；抽卡、收藏、卡牌檢視與音訊沿用 V5.4.6 基礎。網站提供抽卡收藏與實體卡牌玩法指南，沒有線上對戰系統。
 
 - [正式遊戲](https://phoenixes-marketing.github.io/phoenixes-cards/)
 - [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html)
 - [現行版本／規格／已知問題](docs/PROJECT-STATUS.md) — 接手必讀，優先於所有歷史紀錄。
 - [專案結構／測試／維護與發布流程](docs/REPOSITORY-GUIDE.md) — 修改前查閱。
-- [V6.0 正式快照](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0-final) — 正式發布版本，不得移動或覆寫。
+- [V6.0.20 最新完整修改紀錄](docs/HANDOFF-V6.0.20-FINAL.md) — 接手必讀。
+- [V6.0.20 最佳完整版快照](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) — 保留不動。
+- [V6.0 原始正式快照](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0-final) — 正式發布版本，不得移動或覆寫。
 - [V5.4.6 完成版快照](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v5.4.6-final-complete) — 前一個使用者已驗收版本，保留不動。
 - [V5.4.5 歷史完成版快照](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v5.4.5-final-complete) — 保留不動。
 
