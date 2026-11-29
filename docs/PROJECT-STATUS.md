@@ -84,3 +84,8 @@
 - 特色：戰術的無限可能；三張已選定根目錄 WebP（comeback.webp、card-combination.webp、mind-game.webp），4:3，分別女王逆轉王者、心變控制葉、明啊遭緊急停止。Draft 05.5 已套用；示範卡牌使用 card-preview/19、01、25、03、02、36.webp，特色區不提供放大。其他教學區保留原有互動。示範縮圖未另外二次壓縮。
 - Draft 05.6：依使用者提供文案更新三特色；插畫最大寬405px、手機340px，徑向透明遮罩融入背景；手機示範卡牌置中；導覽使用不透明背景、動態量測 header/nav 高度與 scroll-margin，按章節位置更新 active。主視覺、正式 index.html、收藏及音訊不變。
 - 驗證：所有 inline JS 語法檢查通過；尚未實際瀏覽器或手機渲染驗收。下一步由使用者確認圖片融合、大小、手機導覽不重疊、卡牌置中及三特色文案，再繼續快速入門／對戰示範打磨。正式發布必須另行取得當次明確確認。
+
+### Draft 05.7（2026-11-29）
+- 使用者肯定 05.6 圖文比例，保留尺寸與文案；四邊改為相交線性透明遮罩，避免橢圓遮罩留下直線。左右各13%、上下各15%淡出。
+- 依使用者要求移除主視覺紅藍光流 picture 及 WebGL 光流 canvas／shader／計時器；保留人物、光暈、粒子、霧及整體漸入。原素材保留於 repo，測試頁不再引用光流圖片。
+- 程式 commit `7ce8033241fdb46cd1ef155004966140f0be06f2`；預覽 https://raw.githack.com/Phoenixes-Marketing/phoenixes-cards/7ce8033241fdb46cd1ef155004966140f0be06f2/guide.html 。回復點 05.6 `e79deddfa55b04c6634f033b1bfee4fe389f4344`。inline JS 語法及光流引用靜態檢查通過；實際畫面、下載量及效能待使用者驗收。正式站不變。
