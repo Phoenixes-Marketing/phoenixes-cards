@@ -28,6 +28,7 @@ Scope: codex/v6.0-how-to-play-draft only. Production main remains unchanged.
 - DUEL STRATEGY / 戰術的無限可能; smaller H2/H3 and English labels, subtle divider. Coordinate image decode with 950ms reveal and 3500ms fallback; defer particle and energy initialization until reveal. Existing assets unchanged; no compression or browser performance measurements. JS syntax checked.
 
 ## Draft 05.4 — responsive hero assets and compact feature rhythm
+- Guide commit: `6bdeb75d39e8d12e82bde0ab3ec4ea1fd6a2a74d`
 - Base: Draft 05.3 guide commit `858570c8bbbdda9b117c074abada9b1598c03c1b`; accepted Draft 04.17 baseline remains `09ae3e316faf8af325da7ec6cebef7f63b3a843e`.
 - Preserve every original hero asset. Add desktop/mobile WebP derivatives only for the starfield, seven portraits, floating card back, light ribbons and star glints. The 16,272-byte halo remains unchanged because a second version would not materially help.
 - Hero image set comparison (unique files, not a browser transfer measurement): original 4,359,416 bytes; desktop derivatives 1,179,444 bytes (-72.9%); mobile derivatives 544,318 bytes (-87.5%). Fonts, HTML, CSS, canvas effects and below-fold assets are excluded.
