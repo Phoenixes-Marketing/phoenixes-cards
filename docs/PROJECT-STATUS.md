@@ -1,9 +1,9 @@
-# 現行版本狀態｜V6.0
+# 現行版本狀態｜V6.0.20 FINAL COMPLETE
 
-> **V6.0 已完成正式部署與 Chrome 桌面／手機模擬驗收。** 遊戲主體沿用使用者已驗收的 V5.4.6 FINAL COMPLETE；本版新增正式遊玩指南與主頁入口，沒有修改抽卡規則、卡牌、收藏鍵或 H 音訊定案。
+> **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
-狀態：**V6.0 正式部署完成／等待使用者實際體驗確認**。V5.4.6 的使用者驗收結論仍保留。
+最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
 
 ## 1. 版本識別與恢復依據
 
@@ -11,19 +11,25 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| 頁尾版本 | V6.0 |
-| 正式基準 | [baseline/v6.0-final](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0-final) |
-| 正式整合 commit | `9380017fa95fcc6fe1832ab43b5a41eb9e883086` |
-| 正式 index.html blob | `4f63febe2be70ad1c4204b7afcb4c08fd9637bb3` |
-| 正式 guide.html blob | `bf52b381b341ffe0fabf630c1115a445d88eb018` |
-| 正式 audio-v54/audio.js blob | `009ea8a9f1621e161b707fafa566d6cde68a6b2b` |
-| 正式 audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
-| Pages 部署 | [46250338972](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46250338972)，success；deployment `8143419676` |
-| 上一版回復點 | `baseline/v5.4.6-final-complete` → `bcae55b2e0a5791105fb8c66a5511fa2d8a49379` |
+| main 程式頁尾版本 | V6.0.20 |
+| 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
+| 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
+| 正式分支 index.html blob | `b6751da7b3e9af74419cae89094dfb629ef80728` |
+| 正式分支 guide.html blob | `dde9b7d26530328c840d7e7444ccdd38b8dbc2f5` |
+| audio-v54/audio.js blob | `009ea8a9f1621e161b707fafa566d6cde68a6b2b`（與 V6.0 相同） |
+| audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
+| 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
+| 修改前 V6.0.19 | `8824ef55cca8ffbc6ea3a455e957a31068d117c8` |
+| 原 V6.0 正式快照 | `baseline/v6.0-final` → `9380017fa95fcc6fe1832ab43b5a41eb9e883086` |
+| V5.4.6 完成版快照 | `baseline/v5.4.6-final-complete` → `bcae55b2e0a5791105fb8c66a5511fa2d8a49379` |
 
-`baseline/v6.0-final` 與既有基準分支皆為管理約定下的唯讀快照（目前未設定 GitHub branch protection）；不得覆寫、移動或刪除。正式 Pages 的 index.html 與 guide.html 已以 Git blob 比對，和 V6.0 整合 commit 一致。
+以上三個基準均已讀回核對。基準分支是管理約定下的唯讀快照，不得移動、覆寫或刪除；不宣稱已設定 branch protection。V6.0.20 的後續文件更新另提交 main，不變更完整程式快照。原始 V6.0 Pages run 46250338972 與部署 8143419676 的成功記錄見 [HANDOFF-V6-RELEASE.md](HANDOFF-V6-RELEASE.md)，不代表最新版本已部署。
 
-## 2. 已驗收的遊戲功能與視覺
+本階段已定案指南：七角色主視覺、三項特色、六區快速入門、三情境戰鬥計算、勝利條件、實體卡牌邀請及統一分隔線。尚未選定的紫色魔法風按鈕造型列下一階段，不改本版素材。網站僅抽卡收藏與實體卡牌指南，沒有線上對戰系統。
+
+## 2. 原有遊戲功能與視覺維護基準
+
+以下抽卡、檢視及音訊規格承接原 V5.4.6／V6.0 驗收；最新指南及導航優先以 V6.0.20 交接文件為準，不宣稱已重跑全部測試。
 
 | 子系統 | 已完成內容／保留規則 |
 | --- | --- |
@@ -34,13 +40,13 @@
 | 圖鑑 | 神殿背景、四邊流動光框及星塵；未解鎖問號、收藏計數、開啟 650ms／關閉 450ms；維持安全區及手機降載。 |
 | 開場 | 黑幕中央 Duel Start.；文字 0–400ms 淡入、1400–2000ms 淡出；2050–3050ms 舞台淡入，名義 3200ms 解除遮罩。素材等待上限 2800ms、lead 最多1200ms、8000ms fail-open、reduced motion 150ms。每次重新載入播放，不略過；開場音效關閉。 |
 | UI／識別 | 維持現行 Logo、金紫按鈕、左下版本、中央收藏數、右下 INTERNAL EDITION；title/description、favicon、OG、主畫面圖示與 manifest 沿用，不任意改動。 |
-| 遊玩指南 | 主頁收藏圖鑑旁新增入口，以同頁全螢幕層開啟 `guide.html`；返回時不重載遊戲，收藏與抽卡狀態保留。背景音樂使用父頁既有音訊生命週期，不重播或重複建立。指南亦可直接開啟並返回抽卡頁。 |
+| 遊玩指南 | 抽卡／圖鑑／指南三頁互通；同頁 iframe 預載、暗幕轉場、角色解碼後漸入；取消固定章節導航，保留頂部雙按鈕。完整規格見 [V6.0.20 交接](HANDOFF-V6.0.20-FINAL.md)。背景音樂及收藏生命週期依原設計，最新回歸待測。 |
 
 收藏資料為同源瀏覽器的 localStorage：`phoenixes-portable`（收藏計數）與 `phoenixes-round`（循環紀錄）。不可刪除、換鍵或由測試頁讀寫正式收藏；不宣稱有跨裝置同步或帳號後端。
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊版本仍為 V5.4.5，遊戲版本為 V5.4.6。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊引擎版本仍為 V5.4.5，遊戲正式分支版本為 V6.0.20。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
@@ -63,11 +69,13 @@
 
 分頁隱藏 120ms 輸出淡出、160ms 清除舊 SFX、返回 320ms 淡入，不主動 suspend/close；保留單一 BGM 音源。這是目前定案策略，不保證 OS 強制關閉時完全無聲。
 
-## 4. 驗收證據與已知限制
+## 4. 歷史驗收證據與已知限制
+
+下表為 V5.4.6 及較早版紀錄。V6.0 的測試另見 [HANDOFF-V6-RELEASE](HANDOFF-V6-RELEASE.md)；V6.0.20 只做局部靜態核對與保存快照，Pages 與完整回歸待確認。
 
 | 類型 | 狀態 |
 | --- | --- |
-| V5.4.6 正式部署 | GitHub Pages success；上述 run 為已驗收程式。 |
+| V5.4.6 正式部署 | 歷史正式部署成功，使用者已驗收；原始證據見歷史交接文件。 |
 | 使用者體驗 | 2026-11-28 明確確認 V5.4.6「讚 5.4.6才是真正的 FINAL COMPLETE」。這是本階段結案依據；V5.4.5 先前驗收歷史保留。 |
 | 程式檢核 | V5.4.5 JS 語法、preset 一致、舊色帶路徑移除、檢視外框時序與收藏鍵靜態檢查通過；V5.4.4 手機／桌面 Web Audio 模擬通過；V5.4.6 JS 語法、翻面狀態及門檻模擬、素材／音訊及收藏鍵不變比對通過。 |
 | 尚未驗證 | V5.4.6 完整 Playwright 跨瀏覽器回歸、獨立 Safari 渲染及實體 Android、多裝置長時間效能及記憶體未重新量測。既有歷史測試報告不等於此版全套測試。 |
@@ -76,9 +84,11 @@
 
 ## 5. 下一次接手
 
-從本文件及 [REPOSITORY-GUIDE](REPOSITORY-GUIDE.md) 開始，核對 main、正式部署與 baseline 快照；不要從 V5.3.3 或舊 lab 開發頁覆蓋 V5.4.6。確定單次修改範圍後由獨立分支測試，正式部署需使用者當次明確確認。日後新增功能／細部優化應保留本版完成基準，不動舊分支。
+從本文件、[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md) 及 [REPOSITORY-GUIDE](REPOSITORY-GUIDE.md) 開始，核對 main、正式部署與最新 baseline 快照；不要從舊測試頁或歷史版本覆蓋現行程式。確定單次修改範圍後由獨立分支測試，正式部署需使用者當次明確確認。日後新增功能／細部優化應保留本版完成基準，不動舊分支。
 
-## 6. V6 HOW TO PLAY 獨立測試分支交接（2026-11-29）
+## 6. 歷史紀錄：V6 HOW TO PLAY 獨立測試分支（2026-11-29）
+
+以下保留原始草稿開發紀錄；已被 V6.0.20 正式基準取代，不是現行待辦。
 
 - 分支 `codex/v6.0-how-to-play-draft`，入口 `guide.html`，最新候選 Draft 05.6，程式 commit `e79deddfa55b04c6634f033b1bfee4fe389f4344`；回復點 Draft 05.5 `dc2c93e3142eb84dae554dd919c0a1cf8cf23608`。固定預覽：https://raw.githack.com/Phoenixes-Marketing/phoenixes-cards/e79deddfa55b04c6634f033b1bfee4fe389f4344/guide.html 。此分支未部署正式站。
 - 目標：04 固定雙方各40張、8000 LP、起手5張、先攻首回合抽牌但不可戰鬥。術語：同仁、出勤、工作區、魔陷區、休假區、辭退。保留快速入門、場地互動、回合與戰鬥示範。
