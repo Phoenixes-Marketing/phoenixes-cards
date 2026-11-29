@@ -1,9 +1,17 @@
-# 現行版本狀態｜V6.0.26（V6.0.20 FINAL COMPLETE 基準）
+# 現行版本狀態｜V6.0.27（V6.0.20 FINAL COMPLETE 基準）
 
 > **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.27｜恢復預設音訊模式與統一手機 Book A 音量（2026-11-29）
+
+- 使用者同意取消 V6.0.21 強制 iOS Audio Session Playback 設定，恢復 V6.0.20 預設 Web Audio 行為，遵循手機靜音模式；不再強制繞過靜音。移除相關設定與診斷欄位。原先的可信操作解鎖、前背景生命週期與淡入淡出均保留。系統媒體播放提示是否消失及重開瀏覽器後音訊穩定性仍須實機驗證。
+- 所有 Book A 播放（含指南按鈕、頁面切換與其他觸發情境）統一在音訊引擎依既有 mobileMix 使用手機 20%、電腦 30%；取消 V6.0.26 指南專用 emitGuideControl。Book A 原始素材、速率 0.8、EQ、其他音效、Master 90、BGM 110 及 preset.json 不變。
+- 驗證：移除先前相容性設定及指南專用覆寫後，音訊引擎與 V6.0.20 baseline 完全相同；僅新增 Book A 手機增益判斷。26 項音效／裝置音量邏輯模擬通過，原 preset 內容一致。手機縮放／旋轉修正、版面、指南與其他遊戲功能保留。
+- 程式 commit `c9d2795b75718334b4c8cb0c0e017471d3eaa0ac`；audio.js blob `7b9173d09632a88327c9e6182226eb8535e1fbb6`；index blob `b6b3fa29102d0d616ad29c5a4a9452f577052692`；guide blob `7d4fc7d19f6e7a5469191ca9f5047bba269529e9`。版本與音訊快取鍵更新。已讀回核對；尚未進行手機實機聆聽與 Pages 部署驗證。
+- 回復點 V6.0.26 `0da0dde4756a71706321affaa0975bca7efe70be`；V6.0.20 FINAL COMPLETE 保留。
 
 ## V6.0.26｜指南手機／電腦獨立點擊音量（2026-11-29）
 
@@ -65,12 +73,12 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.26 |
+| main 程式頁尾版本 | V6.0.27 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `04a16ea63e40a13df0febe4b417bba81682953d3` |
-| 正式分支 guide.html blob | `f672d2f48016cc343e2849398a1aaa7b6fa73dc8` |
-| audio-v54/audio.js blob | `aaddcea428d6a5090d4c5945f63ed92081db47cf`（V6.0.26 指南裝置獨立音量，保留 iOS 相容性修正） |
+| 正式分支 index.html blob | `b6b3fa29102d0d616ad29c5a4a9452f577052692` |
+| 正式分支 guide.html blob | `7d4fc7d19f6e7a5469191ca9f5047bba269529e9` |
+| audio-v54/audio.js blob | `7b9173d09632a88327c9e6182226eb8535e1fbb6`（V6.0.27 恢復原音訊模式，手機 Book A 20%） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
 | 修改前 V6.0.19 | `8824ef55cca8ffbc6ea3a455e957a31068d117c8` |
@@ -100,7 +108,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；V6.0.26 指南操作 Book A 手機 20%、電腦 30%；頁面切換 Book A 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.26。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.27 取消 V6.0.21 強制 Playback，恢復原本預設 Web Audio 模式；所有 Book A 手機 20%、電腦 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.27。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
