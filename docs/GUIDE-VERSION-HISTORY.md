@@ -17,3 +17,8 @@ Scope: codex/v6.0-how-to-play-draft only. Production main remains unchanged.
 - Guide commit: 5240175a2f495d76c406840acb07466bbf7567c6
 - Rename tab to 特色介紹; transparent navigation and intro, tighter spacing, three-column mobile navigation. Existing assets and hero unchanged.
 - JavaScript syntax checked; visual validation pending.
+
+## Draft 05.2 — streamlined features
+- Guide commit: 1b5487ad84f4017a56c607f6b24716d6892a9b6f
+- Keep one feature heading, move compact two-deck illustration to preparation section, retain existing four setup stats and rules. Remove header max-width constraint. Hero and assets unchanged.
+- JS syntax checked; browser visual validation pending.
