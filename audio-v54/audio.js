@@ -230,10 +230,23 @@ async function unlock({timeout=700}={}){
   resume.then(()=>{if(ctx.state==='running')onRunning()}).catch(()=>{});
   await Promise.race([resume.catch(()=>false),wait(timeout)]);if(ctx.state==='running'&&foreground()){onRunning();return true}return false;
 }
-function debug(){return {context:ctx?.state||'missing',preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,lifecycle:lifecycleRefined?{gestureSeen,contextCreated:!!ctx,fadeInSeconds:1.8,gateTarget,explicitSuspend:false}:null,targeted:targeted?{mode:'H',settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
+function debug(){return {context:ctx?.state||'missing',audioSessionStatus,preset,active:[...active].map(node=>({cue:node.cue,ended:node.ended,loop:!!node.source.loop,progress:node.progress??null,direction:node.direction??0})),history:history.map(item=>({...item})),chargeGesture,bgmPlaying:!!bgmSource,bgmStarting:!!bgmStarting,introPlayed,introActive:!!introWindow,resumeAttempts,lifecycle:lifecycleRefined?{gestureSeen,contextCreated:!!ctx,fadeInSeconds:1.8,gateTarget,explicitSuspend:false}:null,targeted:targeted?{mode:'H',settings:targetEQ,balanced,overlapControl,openingTarget,openingCount:openingCount()}:null,mix:{...mix,gateTarget,backgrounded,limiterThreshold:limiter?.threshold.value,limiterRatio:limiter?.ratio.value,masterGain:master?.gain.value},formats:[...buffers.entries()].map(([key,value])=>({key,format:value.format,url:value.url}))}}
 
 window.phoenixesAudio={preset,unlock,emit,charge,releaseCharge,introStart,introEnd,debug};
-const trustedUnlock=event=>{if(!event.isTrusted)return;if(lifecycleRefined){if(event.type==='pointerdown'&&event.pointerType!=='mouse')return;gestureSeen=true}unlock({timeout:1200})};
+let audioSessionStatus='not-attempted';
+// V6.0.21: only on a trusted iOS gesture, before creating/resuming Web Audio.
+function configureIOSPlayback(nav){
+  if(audioSessionStatus!=='not-attempted')return;
+  try{
+    const ios=/iPhone|iPad|iPod/i.test(nav.userAgent)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+    if(!ios){audioSessionStatus='not-ios';return}
+    const session=nav.audioSession;
+    if(!session){audioSessionStatus='unsupported';return}
+    session.type='playback';
+    audioSessionStatus=session.type==='playback'?'playback':'not-applied';
+  }catch{audioSessionStatus='failed'}
+}
+const trustedUnlock=event=>{if(!event.isTrusted)return;if(lifecycleRefined){if(event.type==='pointerdown'&&event.pointerType!=='mouse')return;gestureSeen=true;if(foreground())configureIOSPlayback(navigator)}unlock({timeout:1200})};
 for(const type of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(type,trustedUnlock,{capture:true,passive:true});
 document.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.closest('.slot')||button.id==='pack')return;emit('click')},true);
 document.addEventListener('visibilitychange',()=>setBackground(document.hidden));
