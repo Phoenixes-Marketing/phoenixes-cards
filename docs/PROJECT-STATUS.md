@@ -1,9 +1,20 @@
-# 現行版本狀態｜V6.0.20 FINAL COMPLETE
+# 現行版本狀態｜V6.0.21（V6.0.20 FINAL COMPLETE 基準）
 
 > **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.21｜iOS 靜音模式相容性修正（2026-11-29）
+
+- 使用者回報手機靜音時無聲、解除靜音即正常；前一天靜音模式仍可播放。原因尚未在實機確認，不認定為指南整合回歸。
+- 使用者明確授權直接發布。於既有可信手勢解鎖事件、建立／恢復 Web Audio 前，對 iPhone/iPad/iPod（含 iPad 桌面 UA 判斷）且支援 Audio Session API 的瀏覽器請求 `navigator.audioSession.type = 'playback'`。只嘗試一次；不支援、例外或未套用時沿用原路徑。除錯資訊新增 audioSessionStatus。
+- 音訊素材、H preset（含 master 90、BGM 110）、EQ、增益、OGG/AAC 備援、1.8s BGM 漸入、背景淡出及生命週期均未修改。Android、桌面不請求新模式。
+- 版本與快取：index/guide V6.0.21，音訊 script cache key 6.0.21，音檔 cache key 5.4.2 不變。
+- 實際模擬測試：iPhone、iPad 桌面 UA、Android、桌面 Mac、不支援 API、setter 例外、setter 未生效、重複觸控僅設定一次，8 項通過；嵌入 preset 與 preset.json settings 比對一致。非實體 iOS、非完整瀏覽器回歸。
+- main 程式提交 `cc35e1a7f0a7b95e395e963cdcc0723841763f16`；index blob `98c6358cfd78189d8b9d1efd115e4c8dc6fdc28a`；guide blob `06b72e655dc7d780c48265e2f73b0b68fa774d89`；audio.js blob `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`。已讀回核對。
+- 待驗收：靜音模式首次觸控後是否發聲、切換 App／鎖屏／返回網頁、原有輕微爆音、與 Spotify／Apple Music 等其他媒體播放的互斥情況。Playback 可能中斷其他 App 音樂；不保證各 iOS 版本均能繞過靜音。正式 Pages 部署尚未獨立驗證。
+- 回復點仍為 `baseline/v6.0.20-final-complete` → `b3db20cd0e4797efdda2280231a97ffd81df339c`；不移動或覆寫。V6.0.21 為相容性修正版，尚未取代使用者已指定的最佳完整版。
 
 ## 1. 版本識別與恢復依據
 
@@ -11,12 +22,12 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.20 |
+| main 程式頁尾版本 | V6.0.21 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `b6751da7b3e9af74419cae89094dfb629ef80728` |
-| 正式分支 guide.html blob | `dde9b7d26530328c840d7e7444ccdd38b8dbc2f5` |
-| audio-v54/audio.js blob | `009ea8a9f1621e161b707fafa566d6cde68a6b2b`（與 V6.0 相同） |
+| 正式分支 index.html blob | `98c6358cfd78189d8b9d1efd115e4c8dc6fdc28a` |
+| 正式分支 guide.html blob | `06b72e655dc7d780c48265e2f73b0b68fa774d89` |
+| audio-v54/audio.js blob | `a5a37cf760fda393d0d2886bda1a3e6f543a63ae`（V6.0.21 iOS 相容性修正） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
 | 修改前 V6.0.19 | `8824ef55cca8ffbc6ea3a455e957a31068d117c8` |
@@ -46,7 +57,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊引擎版本仍為 V5.4.5，遊戲正式分支版本為 V6.0.20。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.21 僅加入 iOS Audio Session 相容性設定；遊戲正式分支版本為 V6.0.21。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
