@@ -12,3 +12,8 @@ Scope: codex/v6.0-how-to-play-draft only. Production main remains unchanged.
 - Merge features and strategy into 決鬥魅力; retain quick start and battle demonstration.
 - Existing portraits, temple background and card previews only; no new assets or continuous strategy animation. Three static examples; retain click-to-enlarge cards.
 - Next: user review, refine artwork and responsive layout. JS syntax checked; browser visual and performance validation pending.
+
+## Draft 05.1 — compact feature layout
+- Guide commit: 5240175a2f495d76c406840acb07466bbf7567c6
+- Rename tab to 特色介紹; transparent navigation and intro, tighter spacing, three-column mobile navigation. Existing assets and hero unchanged.
+- JavaScript syntax checked; visual validation pending.
