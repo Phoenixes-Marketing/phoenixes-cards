@@ -1,9 +1,17 @@
-# 現行版本狀態｜V6.0.28（V6.0.20 FINAL COMPLETE 基準）
+# 現行版本狀態｜V6.0.29（V6.0.28 FINAL COMPLETE 基準）
 
-> **使用者指定 V6.0.20 為目前最佳完整版。** 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
+> **使用者最新指定 V6.0.28 為目前最佳完整版。** 原 V6.0.20 基準亦完整保留。 已完成正式分支提交、版本更新及完整程式快照保存。最新 Pages 部署與實際視覺驗收尚待確認；V6.0 原始整合的正式部署與 Chrome 測試結果屬歷史驗證。
 
 更新：2026-11-29（台灣時間）
 最新完整修改紀錄與維護規格：[V6.0.20 FINAL COMPLETE](HANDOFF-V6.0.20-FINAL.md)。下次接手先讀此文件，再讀實際正式程式；不要沿用舊版「待驗收」或「下一步」。
+
+## V6.0.29｜A 極簡光曜按鈕與橫幅（2026-11-29）
+
+- 使用者確認 V6.0.28 為目前最佳版本，已保存完整基準分支 `baseline/v6.0.28-final-complete`（`fd5012ad6e4ea159ef30c308a616d04f88f00acc`），舊 V6.0.20 FINAL COMPLETE 不移動。
+- 使用者選定簡約提案 A「極簡光曜」，授權套用。以純 CSS 疊合切角細框、深紫玻璃漸層、細緻斜光；主操作按鈕略亮，hover、active、focus-visible 與停用狀態獨立。保留原按鈕尺寸、字體、事件及手機導覽配置，不新增圖片、常駐動畫或 JavaScript。
+- 抽卡/圖鑑共用主頁導航按鈕、開啟卡包按鈕，指南導航與回到頂端按鈕採用相同外觀。上下橫幅改成銀紫 1px 光線與低調中央光暈，保留既有橫幅幾何與 safe area；不修改教學區域內的操作按鈕、章節分隔、卡包、背景或立繪。舊按鈕圖檔仍保留。
+- 樣式集中於兩頁 `v6029-minimal-lumina-ui` style block，index/guide 頁尾版本升至 V6.0.29，iframe 快取隨版本更新；audio.js 及音訊快取鍵維持 V6.0.28（手機 Book A 10%、電腦 30%）。
+- 程式 commit `c84c8cf89aad609ed8d1a192646877996747e572`；index blob `257f662e98a992157325d7ef54ace685409229e7`；guide blob `7eb46cf306f547b0743edba5c0a97db56d0139b0`；audio.js blob `ca3f025d657908810a946569ab9c44df46fbb232`。已讀回核對，移除新增樣式並復原頁尾版本即可與 V6.0.28 HTML 逐字相同。CSS 屬依概念圖轉譯的實作，不是像素級重製；實際視覺、行動裝置及 Pages 部署待使用者測試。
 
 ## V6.0.28｜手機 Book A 音量微調（2026-11-29）
 
@@ -78,11 +86,11 @@
 | --- | --- |
 | 正式入口 | [遊戲網站](https://phoenixes-marketing.github.io/phoenixes-cards/) |
 | 指南入口 | [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| main 程式頁尾版本 | V6.0.28 |
+| main 程式頁尾版本 | V6.0.29 |
 | 最佳完整版快照 | [baseline/v6.0.20-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.20-final-complete) |
 | 最佳完整版程式 commit | `b3db20cd0e4797efdda2280231a97ffd81df339c` |
-| 正式分支 index.html blob | `a92798bd15f4ae75ab4f3abd0452e4a1b3610b14` |
-| 正式分支 guide.html blob | `daf1c66885e173e0bea4aaa803af71b6210a6e01` |
+| 正式分支 index.html blob | `257f662e98a992157325d7ef54ace685409229e7` |
+| 正式分支 guide.html blob | `7eb46cf306f547b0743edba5c0a97db56d0139b0` |
 | audio-v54/audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232`（V6.0.28 手機 Book A 10%） |
 | audio-v54/preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3`（與 V6.0 相同） |
 | 本次 Pages 部署 | main 已提交；外部讀取失敗，部署狀態及實際畫面待確認 |
@@ -113,7 +121,7 @@
 
 ## 3. 音訊正式定案（H）
 
-唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.27 取消 V6.0.21 強制 Playback，恢復原本預設 Web Audio 模式；V6.0.28 所有 Book A 手機 10%、電腦 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.28。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
+唯一當前音訊設定依據：[`audio-v54/preset.json`](../audio-v54/preset.json) 與 [`audio-v54/audio.js`](../audio-v54/audio.js) 內嵌 preset，兩者必須一致。音訊混音基準為 V5.4.5，V6.0.27 取消 V6.0.21 強制 Playback，恢復原本預設 Web Audio 模式；V6.0.28 所有 Book A 手機 10%、電腦 30%，普通 Click 35%。遊戲正式分支版本為 V6.0.29。A–H 測試頁與 B3 候選面板屬歷史實驗，不是正式設定。
 
 | 音效 | 設定音量 | 版本素材 |
 | --- | ---: | --- |
