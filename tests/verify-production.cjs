@@ -21,6 +21,12 @@ for(const e of inventory.files){
 }
 const index=read('index.html'),guide=read('guide.html'),audio=read('audio-v54/audio.js'),preset=JSON.parse(read('audio-v54/preset.json'));
 assert(index.includes(expected),'Main version missing');
+const navFontHref = index.match(/href="([^"]*family=Noto\+Serif\+TC:wght@600&amp;text=[^"]+)"/)[1];
+const navGlyphs = new URL(navFontHref.replaceAll('&amp;', '&')).searchParams.get('text');
+const navMarkup = index.match(/<div class="header-actions">([\s\S]*?)<\/div>/)[1];
+for (const [, label] of navMarkup.matchAll(/>([^<>]+)<\/(?:button|a)>/g)) {
+  for (const glyph of label) assert(navGlyphs.includes(glyph), 'Missing navigation font glyph: '+glyph);
+}
 assert(guide.includes(expected),'Guide version missing');
 assert(guide.includes('main{container-type:inline-size}\nmain .guide-minor-divider')&&guide.includes('width:72cqw;max-width:100%'),'Guide divider reference regression');
 assert(guide.includes('id="v6038-guide-final-polish"')&&guide.includes('--guide-demo-card-width:clamp(65px,14vw,132px)'),'Guide shared teaching card scale missing');
