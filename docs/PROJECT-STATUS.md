@@ -1,29 +1,31 @@
-# Phoenixes Cards｜V6.0.38 FINAL COMPLETE
+# Phoenixes Cards｜V6.0.39
 
-日期：2026-11-30（台灣時間）
-狀態：使用者確認 V6.0.37 整體可接受，要求最後微調指南文字光暈、內部細分隔線及同型卡面展示尺寸後直接發布，並指定 V6.0.38 為最終完成版（FINAL COMPLETE）。此為使用者定案里程碑，不等同完整跨裝置實機回歸已完成。
+日期：2026-12-01（台灣時間）
+狀態：V6.0.39 新增獨立對戰試玩站導覽。上一次定案版本為 V6.0.38 FINAL COMPLETE。
 
 ## 1. 現行版本與回復點
 
 | 項目 | 依據 |
 | --- | --- |
 | 正式入口 | [抽卡](https://phoenixes-marketing.github.io/phoenixes-cards/) ／ [指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html) |
-| 現行程式 | V6.0.38 FINAL COMPLETE |
-| 本次完成版快照 | [baseline/v6.0.38-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.38-final-complete) |
+| 現行程式 | V6.0.39 |
+| 最近完成版快照 | [baseline/v6.0.38-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.38-final-complete) |
 | 上一個完成版快照 | [baseline/v6.0.30-final-complete](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) |
 | 清理前完整封存 | [archive/v6.0.30-pre-cleanup](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/archive/v6.0.30-pre-cleanup) → `2bb6764710f398e8e9484b6b70bc8ae8c822e697` |
 | V6.0.30 程式修改 commit | `fd26e5f291226a24ef75dadc39fb4d39d9ab294e` |
-| index.html blob | `ffc1fa9c3fcf8b340615c0a7065865060ac3fcdf` |
-| guide.html blob | `b16377bffaaca310bbe60413c92170cdb7daba74` |
+| index.html blob | `097e49029ea4663b02c8581ba0bcc27225a7abdf` |
+| guide.html blob | `adae9cdc588ea524b68e150dd8597ed0fafa4b8b` |
 | audio.js blob | `ca3f025d657908810a946569ab9c44df46fbb232` |
 | preset.json blob | `43e7288a6e98da4c375cc1c97e5ff6bc3957fbd3` |
 | 清理前 Pages | [成功 run 46282267157](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions/runs/46282267157) |
-| V6.0.38 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
+| V6.0.39 Pages | 以 [最新 main Actions](https://github.com/Phoenixes-Marketing/phoenixes-cards/actions?query=branch%3Amain) 對應 commit 查核；不得以舊 run 推定成功。 |
 | 正式資產與檢查 | [PRODUCTION-ASSETS.json](PRODUCTION-ASSETS.json)、[維護指南](REPOSITORY-GUIDE.md) |
 
 完成版及 archive 分支按管理約定保留不動，未宣稱已設定 branch protection。舊版本 V6.0.28、V6.0.20、V5.4.6 等全部保留，見 [HISTORY](HISTORY.md)。
 
 ## 2. 最新變更與既有定案
+
+- V6.0.39：抽卡首頁、收藏圖鑑與遊玩指南均可另開「對戰試玩」。在 520 px 以下，Logo 與三顆等寬按鈕分列兩排。
 
 - V6.0.38 FINAL COMPLETE：指南勝利條件及 DUEL START. 的背景光暈以明確橢圓半徑在區塊邊界前淡出，文字陰影、色彩及原字級不變。閱讀欄在所有尺寸建立 inline-size 查詢容器，七條細分隔線統一按內容寬度72%，不得以 viewport 取代；主分隔線維持原寬。出勤規則與卡牌表示採相同650px 三欄格線、共享單卡寬度（65–132px 自適應，窄欄可低於65px以容納橫放卡）、正方形展示槽；守備卡保持原90度旋轉與原卡比例。認識卡牌桌機三欄式共用卡寬；手機異形橫排卡片、牌組堆疊、反轉範例及互動計算保留原設計。原圖、原文字、主視覺放大、抽卡頁（僅版本號更新）、所有 JS 邏輯與音效不變。驗證 CSS 尺寸公式、原圖引用與內嵌 JavaScript；實際瀏覽器視覺仍需使用者確認。
 

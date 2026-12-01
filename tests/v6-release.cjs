@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
 const url = process.env.PHOENIXES_URL || 'http://127.0.0.1:8394/';
-const expectedVersion = process.env.PHOENIXES_VERSION || 'V6.0.38';
+const expectedVersion = process.env.PHOENIXES_VERSION || 'V6.0.39';
 const output = path.resolve(process.env.PHOENIXES_QA_DIR || 'qa-v6-release');
 const executablePath = process.env.CHROMIUM_PATH;
 const profiles = [
@@ -76,11 +76,12 @@ async function runProfile(browser, name, profile) {
       const rect = document.querySelector(selector).getBoundingClientRect();
       return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
     };
-    return { viewport: innerWidth, logo: box('.brand-logo'), book: box('#book'), guide: box('#guide') };
+    return { viewport: innerWidth, logo: box('.brand-logo'), book: box('#book'), guide: box('#guide'), duel: box('#duel') };
   });
-  assert(header.logo.right <= header.book.left, 'Logo overlaps the collection button');
+  assert(header.logo.right <= header.book.left || header.logo.bottom <= header.book.top, 'Logo overlaps the collection button');
   assert(header.book.right <= header.guide.left + 1, 'Header buttons overlap');
-  assert(header.guide.right <= header.viewport + 1, 'Guide button leaves the viewport');
+  assert(header.guide.right <= header.duel.left + 1, 'Guide and duel links overlap');
+  assert(header.duel.right <= header.viewport + 1 && header.duel.height >= 44, 'Duel link is clipped or too short');
   await page.screenshot({ path: path.join(output, `${name}-home.png`) });
 
   const storageBefore = await page.evaluate(() => [localStorage.getItem('phoenixes-portable'), localStorage.getItem('phoenixes-round')]);

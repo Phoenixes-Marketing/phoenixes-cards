@@ -1,8 +1,8 @@
 # Phoenixes Cards — 封王卡牌收藏遊戲
 
-**V6.0.38 FINAL COMPLETE｜2026-11-30（台灣時間）**
+**V6.0.39｜2026-12-01（台灣時間）**
 
-非官方二創、公司內部娛樂用途；抽卡收藏及實體卡牌遊玩指南，非線上對戰遊戲。
+本專案提供抽卡收藏與實體卡牌遊玩指南，供內部娛樂交流。三個畫面頂部的「對戰試玩」會另開同事的獨立試玩網站。
 
 - [正式遊戲](https://phoenixes-marketing.github.io/phoenixes-cards/)
 - [遊玩指南](https://phoenixes-marketing.github.io/phoenixes-cards/guide.html)
@@ -10,7 +10,7 @@
 - [專案結構、修改與測試流程](docs/REPOSITORY-GUIDE.md) — 修改前必讀。
 - [正式資產索引](docs/PRODUCTION-ASSETS.json) — 檔案與基準雜湊。
 - [歷史里程碑與封存索引](docs/HISTORY.md) — 舊版本、測試頁、原始素材與交接資料。
-- [V6.0.38 FINAL COMPLETE](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.38-final-complete) — 本次定案基準，後續修改須另升版。
+- [V6.0.38 FINAL COMPLETE](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.38-final-complete) — 上一個定案基準。
 - [V6.0.30 FINAL COMPLETE](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/baseline/v6.0.30-final-complete) — 定案基準，保留不動。
 - [清理前完整封存](https://github.com/Phoenixes-Marketing/phoenixes-cards/tree/archive/v6.0.30-pre-cleanup) — 所有原始檔案與紀錄仍可取回。
 

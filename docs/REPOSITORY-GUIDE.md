@@ -1,4 +1,4 @@
-# 專案結構與維護手冊｜V6.0.38 FINAL COMPLETE
+# 專案結構與維護手冊｜V6.0.39
 
 唯一正式工作入口：`main`。先讀 [PROJECT-STATUS](PROJECT-STATUS.md)，核對 main 與最新 Pages run；歷史資料只作追溯。
 
